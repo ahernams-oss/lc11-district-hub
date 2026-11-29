@@ -6,7 +6,7 @@ const lionsLogoUrl = "/lions-logo.png";
 import { useLeaders } from "@/lib/leaders";
 import { useSiteContent, DEFAULT_CONEXAO_SUBMENU, type ConexaoMenuItem } from "@/lib/content";
 import { BreakableText } from "@/components/BreakableText";
-import { SubpageMenuLinks, SubpageDropdown } from "@/components/SubpageMenuLinks";
+import { SubpageMenuLinks, SubpageDropdown, BuiltinSubpageBranch } from "@/components/SubpageMenuLinks";
 import { ProtocolMenu } from "@/components/ProtocolMenu";
 import { Button } from "@/components/ui/button";
 
@@ -105,7 +105,7 @@ function ConexaoSubmenuItems({
             {labelNode}
           </a>
         ) : (
-          <Link
+          <BuiltinSubpageBranch key={s.to} parentKey={s.to} onClick={onClick}><Link
             key={s.to}
             to={s.to as any}
             onClick={onClick}
@@ -113,7 +113,7 @@ function ConexaoSubmenuItems({
             activeProps={{ className: "text-primary bg-surface" }}
           >
             {labelNode}
-          </Link>
+          </Link></BuiltinSubpageBranch>
         );
       })}
     </>
@@ -154,14 +154,14 @@ function DesktopNav() {
           <div className="absolute left-0 top-full w-64 rounded-md border border-border bg-background py-2 shadow-card">
             <SubpageMenuLinks menu="inicio" />
             {inicioSubmenu.map((s) => (
-              <Link
+              <BuiltinSubpageBranch key={s.to} parentKey={s.to}><Link
                 key={s.to}
                 to={s.to}
                 className="block px-4 py-2 text-sm text-foreground/80 hover:bg-surface hover:text-primary"
                 activeProps={{ className: "text-primary bg-surface" }}
               >
                 {s.label}
-              </Link>
+              </Link></BuiltinSubpageBranch>
             ))}
             <ProtocolMenu />
           </div>
@@ -183,43 +183,43 @@ function DesktopNav() {
           <div className="absolute left-0 top-full w-72 rounded-md border border-border bg-background py-2 shadow-card">
             <SubpageMenuLinks menu="lideres" />
             <div className="group/gov relative">
-              <Link
+              <BuiltinSubpageBranch parentKey="/governador"><Link
                 to="/governador"
                 className="flex items-center justify-between px-4 py-2 text-sm text-foreground/80 hover:bg-surface hover:text-primary"
                 activeProps={{ className: "text-primary bg-surface" }}
               >
                 Governador <ChevronDown className="h-3.5 w-3.5 -rotate-90" />
-              </Link>
+              </Link></BuiltinSubpageBranch>
               <div className="absolute left-full top-0 hidden w-56 rounded-md border border-border bg-background py-2 shadow-card group-hover/gov:block">
                 {equipeGovernadorSubmenu.map((s) => (
-                  <Link
+                  <BuiltinSubpageBranch key={s.to} parentKey={s.to}><Link
                     key={s.to}
                     to={s.to}
                     className="block px-4 py-2 text-sm text-foreground/80 hover:bg-surface hover:text-primary"
                     activeProps={{ className: "text-primary bg-surface" }}
                   >
                     {s.label}
-                  </Link>
+                  </Link></BuiltinSubpageBranch>
                 ))}
               </div>
             </div>
             {lideresSubmenu.slice(1).map((s) => (
-              <Link
+              <BuiltinSubpageBranch key={s.to} parentKey={s.to}><Link
                 key={s.to}
                 to={s.to}
                 className="block px-4 py-2 text-sm text-foreground/80 hover:bg-surface hover:text-primary"
                 activeProps={{ className: "text-primary bg-surface" }}
               >
                 {s.label}
-              </Link>
+              </Link></BuiltinSubpageBranch>
             ))}
             <div className="mt-2 border-t border-border pt-2" aria-label="Lideranças institucionais">
               {lideresInstitucionaisSubmenu.map((s) => (
-                <Link key={s.to} to={s.to}
+                <BuiltinSubpageBranch key={s.to} parentKey={s.to}><Link key={s.to} to={s.to}
                   className="block px-4 py-2 text-sm text-foreground/80 hover:bg-surface hover:text-primary"
                   activeProps={{ className: "text-primary bg-surface" }}>
                   {s.label}
-                </Link>
+                </Link></BuiltinSubpageBranch>
               ))}
             </div>
           </div>
@@ -240,35 +240,35 @@ function DesktopNav() {
         {clubesOpen && (
           <div className="absolute left-0 top-full w-56 rounded-md border border-border bg-background py-2 shadow-card">
             <SubpageMenuLinks menu="clubes" />
-            <Link
+            <BuiltinSubpageBranch parentKey="/clubes/grandes-leoes"><Link
               to="/clubes/grandes-leoes"
               className="block px-4 py-2 text-sm text-foreground/80 hover:bg-surface hover:text-primary"
               activeProps={{ className: "text-primary bg-surface" }}
             >
               Grandes Leões
-            </Link>
-            <Link
+            </Link></BuiltinSubpageBranch>
+            <BuiltinSubpageBranch parentKey="/clubes"><Link
               to="/clubes"
               className="block px-4 py-2 text-sm text-foreground/80 hover:bg-surface hover:text-primary"
               activeProps={{ className: "text-primary bg-surface" }}
               activeOptions={{ exact: true }}
             >
               Geral
-            </Link>
-            <Link
+            </Link></BuiltinSubpageBranch>
+            <BuiltinSubpageBranch parentKey="/clubes/es"><Link
               to="/clubes/es"
               className="block px-4 py-2 text-sm text-foreground/80 hover:bg-surface hover:text-primary"
               activeProps={{ className: "text-primary bg-surface" }}
             >
               Clubes do ES
-            </Link>
-            <Link
+            </Link></BuiltinSubpageBranch>
+            <BuiltinSubpageBranch parentKey="/clubes/rj"><Link
               to="/clubes/rj"
               className="block px-4 py-2 text-sm text-foreground/80 hover:bg-surface hover:text-primary"
               activeProps={{ className: "text-primary bg-surface" }}
             >
               Clubes do RJ
-            </Link>
+            </Link></BuiltinSubpageBranch>
             <div className="group/regiao relative">
               <button
                 type="button"
@@ -278,14 +278,14 @@ function DesktopNav() {
               </button>
               <div className="absolute left-full top-0 hidden w-44 rounded-md border border-border bg-background py-2 shadow-card group-hover/regiao:block">
                 {regioesSubmenu.map((r) => (
-                  <Link
+                  <BuiltinSubpageBranch key={r.to} parentKey={r.to}><Link
                     key={r.to}
                     to={r.to as any}
                     className="block px-4 py-2 text-sm text-foreground/80 hover:bg-surface hover:text-primary"
                     activeProps={{ className: "text-primary bg-surface" }}
                   >
                     {r.label}
-                  </Link>
+                  </Link></BuiltinSubpageBranch>
                 ))}
               </div>
             </div>
@@ -317,14 +317,14 @@ function DesktopNav() {
               </button>
               <div className="absolute left-full top-0 hidden w-56 rounded-md border border-border bg-background py-2 shadow-card group-hover/atos:block">
                 {atosGovernadorSubmenu.map((s) => (
-                  <Link
+                  <BuiltinSubpageBranch key={s.to} parentKey={s.to}><Link
                     key={s.to}
                     to={s.to as any}
                     className="block px-4 py-2 text-sm text-foreground/80 hover:bg-surface hover:text-primary"
                     activeProps={{ className: "text-primary bg-surface" }}
                   >
                     {s.label}
-                  </Link>
+                  </Link></BuiltinSubpageBranch>
                 ))}
               </div>
             </div>
@@ -346,14 +346,14 @@ function DesktopNav() {
                     </button>
                     <div className="absolute left-full top-0 hidden w-48 rounded-md border border-border bg-background py-2 shadow-card group-hover/rgdy:block">
                       {g.items.map((s) => (
-                        <Link
+                        <BuiltinSubpageBranch key={s.to} parentKey={s.to}><Link
                           key={s.to}
                           to={s.to as any}
                           className="block px-4 py-2 text-sm text-foreground/80 hover:bg-surface hover:text-primary"
                           activeProps={{ className: "text-primary bg-surface" }}
                         >
                           {s.label}
-                        </Link>
+                        </Link></BuiltinSubpageBranch>
                       ))}
                     </div>
                   </div>
@@ -361,14 +361,14 @@ function DesktopNav() {
               </div>
             </div>
             {documentosSubmenu.map((s) => (
-              <Link
+              <BuiltinSubpageBranch key={s.to} parentKey={s.to}><Link
                 key={s.to}
                 to={s.to as any}
                 className="block px-4 py-2 text-sm text-foreground/80 hover:bg-surface hover:text-primary"
                 activeProps={{ className: "text-primary bg-surface" }}
               >
                 {s.label}
-              </Link>
+              </Link></BuiltinSubpageBranch>
             ))}
           </div>
         )}
@@ -419,9 +419,9 @@ function DesktopNav() {
       >
         LCIF
       </Link></SubpageDropdown>
-      <Button asChild variant="outline" className="border-2 border-primary bg-gold text-gold-foreground shadow-sm hover:bg-gold/90">
+      <SubpageDropdown menu="idll"><Button asChild variant="outline" className="border-2 border-primary bg-gold text-gold-foreground shadow-sm hover:bg-gold/90">
         <Link to="/idll" activeProps={{ className: "ring-2 ring-primary/30" }}>IDLL</Link>
-      </Button>
+      </Button></SubpageDropdown>
     </nav>
   );
 }
@@ -536,7 +536,7 @@ export function SiteHeader() {
           <div className="ml-3 flex flex-col gap-2 border-l border-border pl-3">
             <SubpageMenuLinks menu="inicio" onClick={() => setOpen(false)} />
             {inicioSubmenu.map((s) => (
-              <Link
+              <BuiltinSubpageBranch key={s.to} parentKey={s.to} onClick={() => setOpen(false)}><Link
                 key={s.to}
                 to={s.to}
                 onClick={() => setOpen(false)}
@@ -544,24 +544,24 @@ export function SiteHeader() {
                 activeProps={{ className: "text-primary bg-surface" }}
               >
                 {s.label}
-              </Link>
+              </Link></BuiltinSubpageBranch>
             ))}
             <ProtocolMenu mobile onNavigate={() => setOpen(false)} />
           </div>
           <div className="mt-2 px-3 py-2 text-base font-medium text-foreground">Líderes</div>
           <div className="ml-3 flex flex-col gap-2 border-l border-border pl-3">
             <SubpageMenuLinks menu="lideres" onClick={() => setOpen(false)} />
-            <Link
+            <BuiltinSubpageBranch parentKey="/governador" onClick={() => setOpen(false)}><Link
               to="/governador"
               onClick={() => setOpen(false)}
               className="rounded-md px-3 py-2 text-sm font-medium text-foreground/80 hover:bg-surface"
               activeProps={{ className: "text-primary bg-surface" }}
             >
               Governador
-            </Link>
+            </Link></BuiltinSubpageBranch>
             <div className="ml-3 flex flex-col gap-2 border-l border-border pl-3">
               {equipeGovernadorSubmenu.map((s) => (
-                <Link
+                <BuiltinSubpageBranch key={s.to} parentKey={s.to} onClick={() => setOpen(false)}><Link
                   key={s.to}
                   to={s.to}
                   onClick={() => setOpen(false)}
@@ -569,11 +569,11 @@ export function SiteHeader() {
                   activeProps={{ className: "text-primary bg-surface" }}
                 >
                   {s.label}
-                </Link>
+                </Link></BuiltinSubpageBranch>
               ))}
             </div>
             {lideresSubmenu.slice(1).map((s) => (
-              <Link
+              <BuiltinSubpageBranch key={s.to} parentKey={s.to} onClick={() => setOpen(false)}><Link
                 key={s.to}
                 to={s.to}
                 onClick={() => setOpen(false)}
@@ -581,30 +581,30 @@ export function SiteHeader() {
                 activeProps={{ className: "text-primary bg-surface" }}
               >
                 {s.label}
-              </Link>
+              </Link></BuiltinSubpageBranch>
             ))}
             <div className="mt-2 flex flex-col gap-2 border-t border-border pt-2" aria-label="Lideranças institucionais">
               {lideresInstitucionaisSubmenu.map((s) => (
-                <Link key={s.to} to={s.to} onClick={() => setOpen(false)}
+                <BuiltinSubpageBranch key={s.to} parentKey={s.to} onClick={() => setOpen(false)}><Link key={s.to} to={s.to} onClick={() => setOpen(false)}
                   className="rounded-md px-3 py-2 text-sm text-foreground/80 hover:bg-surface"
                   activeProps={{ className: "text-primary bg-surface" }}>
                   {s.label}
-                </Link>
+                </Link></BuiltinSubpageBranch>
               ))}
             </div>
           </div>
           <div className="mt-1 px-3 py-2 text-base font-medium text-foreground">Clubes e Leões</div>
           <div className="ml-3 flex flex-col gap-1 border-l border-border pl-3">
             <SubpageMenuLinks menu="clubes" onClick={() => setOpen(false)} />
-            <Link
+            <BuiltinSubpageBranch parentKey="/clubes/grandes-leoes" onClick={() => setOpen(false)}><Link
               to="/clubes/grandes-leoes"
               onClick={() => setOpen(false)}
               className="rounded-md px-3 py-2 text-sm text-foreground/80 hover:bg-surface"
               activeProps={{ className: "text-primary bg-surface" }}
             >
               Grandes Leões
-            </Link>
-            <Link
+            </Link></BuiltinSubpageBranch>
+            <BuiltinSubpageBranch parentKey="/clubes" onClick={() => setOpen(false)}><Link
               to="/clubes"
               onClick={() => setOpen(false)}
               className="rounded-md px-3 py-2 text-sm text-foreground/80 hover:bg-surface"
@@ -612,27 +612,27 @@ export function SiteHeader() {
               activeOptions={{ exact: true }}
             >
               Geral
-            </Link>
-            <Link
+            </Link></BuiltinSubpageBranch>
+            <BuiltinSubpageBranch parentKey="/clubes/es" onClick={() => setOpen(false)}><Link
               to="/clubes/es"
               onClick={() => setOpen(false)}
               className="rounded-md px-3 py-2 text-sm text-foreground/80 hover:bg-surface"
               activeProps={{ className: "text-primary bg-surface" }}
             >
               Clubes do ES
-            </Link>
-            <Link
+            </Link></BuiltinSubpageBranch>
+            <BuiltinSubpageBranch parentKey="/clubes/rj" onClick={() => setOpen(false)}><Link
               to="/clubes/rj"
               onClick={() => setOpen(false)}
               className="rounded-md px-3 py-2 text-sm text-foreground/80 hover:bg-surface"
               activeProps={{ className: "text-primary bg-surface" }}
             >
               Clubes do RJ
-            </Link>
+            </Link></BuiltinSubpageBranch>
             <div className="mt-1 px-3 py-1 text-sm font-medium text-foreground/70">Região</div>
             <div className="ml-3 flex flex-col gap-1 border-l border-border pl-3">
               {regioesSubmenu.map((r) => (
-                <Link
+                <BuiltinSubpageBranch key={r.to} parentKey={r.to} onClick={() => setOpen(false)}><Link
                   key={r.to}
                   to={r.to as any}
                   onClick={() => setOpen(false)}
@@ -640,7 +640,7 @@ export function SiteHeader() {
                   activeProps={{ className: "text-primary bg-surface" }}
                 >
                   {r.label}
-                </Link>
+                </Link></BuiltinSubpageBranch>
               ))}
             </div>
           </div>
@@ -657,7 +657,7 @@ export function SiteHeader() {
             <div className="px-3 py-1 text-sm font-medium text-foreground/70">Atos do(a) Governador(a)</div>
             <div className="ml-3 flex flex-col gap-1 border-l border-border pl-3">
               {atosGovernadorSubmenu.map((s) => (
-                <Link
+                <BuiltinSubpageBranch key={s.to} parentKey={s.to} onClick={() => setOpen(false)}><Link
                   key={s.to}
                   to={s.to as any}
                   onClick={() => setOpen(false)}
@@ -665,7 +665,7 @@ export function SiteHeader() {
                   activeProps={{ className: "text-primary bg-surface" }}
                 >
                   {s.label}
-                </Link>
+                </Link></BuiltinSubpageBranch>
               ))}
             </div>
             <div className="px-3 py-1 text-sm font-medium text-foreground/70">RGDs e Convenção</div>
@@ -675,7 +675,7 @@ export function SiteHeader() {
                   <div className="px-3 py-1 text-xs font-medium uppercase tracking-wide text-foreground/60"><BreakableText text={g.label} /></div>
                   <div className="ml-3 flex flex-col gap-1 border-l border-border pl-3">
                     {g.items.map((s) => (
-                      <Link
+                      <BuiltinSubpageBranch key={s.to} parentKey={s.to} onClick={() => setOpen(false)}><Link
                         key={s.to}
                         to={s.to as any}
                         onClick={() => setOpen(false)}
@@ -683,14 +683,14 @@ export function SiteHeader() {
                         activeProps={{ className: "text-primary bg-surface" }}
                       >
                         {s.label}
-                      </Link>
+                      </Link></BuiltinSubpageBranch>
                     ))}
                   </div>
                 </div>
               ))}
             </div>
             {documentosSubmenu.map((s) => (
-              <Link
+              <BuiltinSubpageBranch key={s.to} parentKey={s.to} onClick={() => setOpen(false)}><Link
                 key={s.to}
                 to={s.to as any}
                 onClick={() => setOpen(false)}
@@ -698,7 +698,7 @@ export function SiteHeader() {
                 activeProps={{ className: "text-primary bg-surface" }}
               >
                 {s.label}
-              </Link>
+              </Link></BuiltinSubpageBranch>
             ))}
           </div>
           {nav.map((item) => (
@@ -745,6 +745,7 @@ export function SiteHeader() {
           <Button asChild variant="outline" className="border-2 border-primary bg-gold text-gold-foreground hover:bg-gold/90">
             <Link to="/idll" onClick={() => setOpen(false)}>IDLL</Link>
           </Button>
+          <SubpageMenuLinks menu="idll" onClick={() => setOpen(false)} />
           <Link
             to="/doar"
             onClick={() => setOpen(false)}

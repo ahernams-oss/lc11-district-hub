@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Atualizar filtros por menu, submenu, status e busca; permitir submenus aninhados e ordenação entre irmãos, com menus principais protegidos. Cadastro de três níveis, reordenação após recarregar, bloqueio de ciclos e exclusão de pais, navegação pública no computador/celular e limpeza dos testes verificados; 20 testes passaram.
 - [x] Permitir definir a posição numérica de uma subpágina ao criar ou editar, reordenar os itens do menu escolhido e manter os ajustes por setas; criação na primeira posição, edição, leitura após recarregar e limpeza verificadas com sessão administrativa, 6 testes passaram.
 - [x] Permitir remover páginas de submenu de Protocolo Leonístico, retirando o link e o conteúdo público, sem remover menus principais; cancelamento, remoção persistente, menu público e restauração verificados com sessão administrativa no computador e celular, sem alterar os dados originais.
 

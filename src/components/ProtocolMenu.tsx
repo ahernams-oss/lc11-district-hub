@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
+import { SubpageMenuLinks, BuiltinSubpageBranch } from "./SubpageMenuLinks";
 import { Button } from "@/components/ui/button";
 import { useProtocolMenuTopics, visibleProtocolTopics } from "@/lib/protocol-content";
 
@@ -29,13 +30,14 @@ export function ProtocolMenu({ mobile = false, onNavigate }: { mobile?: boolean;
           className={mobile
             ? "ml-3 flex flex-col border-l border-border pl-3"
             : "absolute left-full top-0 z-50 max-h-[calc(100dvh-14rem)] w-80 overflow-y-auto rounded-md border border-border bg-background py-2 shadow-card"}>
+          <SubpageMenuLinks menu="protocolo" onClick={onNavigate} />
           {items.map((item) => (
-            <Link key={item.slug} to="/protocolo-leonistico/$slug" params={{ slug: item.slug }}
+            <BuiltinSubpageBranch key={item.slug} parentKey={`/protocolo-leonistico/${item.slug}`} onClick={onNavigate}><Link to="/protocolo-leonistico/$slug" params={{ slug: item.slug }}
               onClick={() => { setExpanded(false); setHovered(false); onNavigate?.(); }}
               className="block whitespace-normal break-words px-4 py-2 text-sm text-foreground/80 hover:bg-surface hover:text-primary"
               activeProps={{ className: "text-primary bg-surface" }}>
               {item.label}
-            </Link>
+            </Link></BuiltinSubpageBranch>
           ))}
         </div>
       )}

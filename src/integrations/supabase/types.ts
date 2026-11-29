@@ -2461,6 +2461,7 @@ export type Database = {
           image_url: string
           menu_key: string
           menu_label: string
+          parent_key: string | null
           published: boolean
           slug: string
           sort_order: number
@@ -2475,6 +2476,7 @@ export type Database = {
           image_url?: string
           menu_key: string
           menu_label: string
+          parent_key?: string | null
           published?: boolean
           slug: string
           sort_order?: number
@@ -2489,6 +2491,7 @@ export type Database = {
           image_url?: string
           menu_key?: string
           menu_label?: string
+          parent_key?: string | null
           published?: boolean
           slug?: string
           sort_order?: number

@@ -1,6 +1,6 @@
 import { describe, test } from "node:test";
 import { deepStrictEqual, strictEqual } from "node:assert";
-import { pageSlug, pagesForMenu, placePageAtPosition, type SitePage } from "./site-pages";
+import { pageSlug, pagesForMenu, placePageAtPosition, samePageGroup, parentOptions, filterSitePages, PAGE_MENUS, type SitePage } from "./site-pages";
 
 const page = (values: Partial<SitePage>): SitePage => ({ id: "1", title: "Título", slug: "titulo", menu_key: "inicio", menu_label: "Título", description: "", body: "", image_url: "", sort_order: 0, published: false, ...values });
 describe("Subpáginas nos menus principais", () => {
@@ -36,5 +36,30 @@ describe("Subpáginas nos menus principais", () => {
   });
   test("endereço normaliza acentos e espaços", () => {
     strictEqual(pageSlug("Ações do Distrito LC-11"), "acoes-do-distrito-lc-11");
+  });
+});
+describe("Submenus aninhados e filtros", () => {
+  test("submenus internos aparecem apenas dentro do pai escolhido", () => {
+    const pages = [page({ id: 'pai', published: true }), page({ id: 'filho', published: true, parent_key: 'page:pai' })];
+    deepStrictEqual(pagesForMenu(pages, 'inicio').map(p => p.id), ['pai']);
+    deepStrictEqual(pagesForMenu(pages, 'inicio', 'page:pai').map(p => p.id), ['filho']);
+  });
+  test("ordenação altera somente irmãos do mesmo submenu", () => {
+    const child = page({ id: 'filho', parent_key: 'page:pai' });
+    const pages = [page({ id: 'raiz' }), child, page({ id: 'outro', parent_key: 'page:pai', sort_order: 1 })];
+    deepStrictEqual(placePageAtPosition(pages, child, 2).map(p => p.id), ['outro', 'filho']);
+    strictEqual(samePageGroup(child, pages[0] ?? child), false);
+  });
+  test("a seleção de pai exclui a própria página e todos os descendentes", () => {
+    const pages = [page({ id: 'pai' }), page({ id: 'filho', parent_key: 'page:pai' }), page({ id: 'neto', parent_key: 'page:filho' }), page({ id: 'outro' })];
+    deepStrictEqual(parentOptions(pages, 'inicio', 'pai').filter(p => p.key.startsWith('page:')).map(p => p.key), ['page:outro']);
+  });
+  test("filtros combinam menu, submenu, publicação e busca", () => {
+    const pages = [page({ id: 'certo', title: 'Ata', published: true, menu_key: 'documentos', parent_key: '/documentos/estatuto-dmlc' }), page({ id: 'rascunho', title: 'Ata', menu_key: 'documentos', parent_key: '/documentos/estatuto-dmlc' }), page({ id: 'outro', title: 'Ata', published: true })];
+    deepStrictEqual(filterSitePages(pages, 'documentos', '/documentos/estatuto-dmlc', 'published', 'ata').map(p => p.id), ['certo']);
+  });
+  test("IDLL e Protocolo estão disponíveis nos filtros e destinos", () => {
+    strictEqual(PAGE_MENUS.idll, 'IDLL'); strictEqual(PAGE_MENUS.protocolo, 'Protocolo Leonístico');
+    strictEqual(parentOptions([], 'protocolo').some(p => p.key === '/protocolo-leonistico/hinos'), true);
   });
 });

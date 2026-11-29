@@ -17,7 +17,7 @@ export const getPublicPage = createServerFn({ method: "GET" })
         return fetch(input, { ...init, headers });
       } },
     });
-    const result = await client.from("site_pages").select("id,title,slug,menu_key,menu_label,description,body,image_url,sort_order,published")
+    const result = await client.from("site_pages").select("id,title,slug,menu_key,menu_label,description,body,image_url,sort_order,published,parent_key")
       .eq("slug", data.slug).eq("published", true).maybeSingle();
     if (result.error) throw new Error("Não foi possível carregar a página");
     return result.data as SitePage | null;

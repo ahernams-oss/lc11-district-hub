@@ -13,6 +13,14 @@ import { useAuth } from "@/hooks/use-auth";
 
 
 export const Route = createFileRoute("/admin/documentos/")({
+  head: () => ({ meta: [
+    { title: "Documentos — Painel Distrito LC-11" },
+    { name: "description", content: "Cadastro e publicação de documentos do Distrito LC-11." },
+    { property: "og:title", content: "Documentos — Painel Distrito LC-11" },
+    { property: "og:description", content: "Cadastro e publicação de documentos do Distrito LC-11." },
+    { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" },
+    { name: "robots", content: "noindex" },
+  ] }),
   component: DocumentsList,
 });
 

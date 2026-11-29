@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
 import { uploadContentImage } from "@/lib/leaders";
-import { PAGE_MENUS, pageSlug, type SitePage, type PageMenu } from "@/lib/site-pages";
+import { PAGE_MENUS, pageSlug, placePageAtPosition, type SitePage, type PageMenu } from "@/lib/site-pages";
 
 export const Route = createFileRoute("/admin/subpaginas")({
   head: () => ({ meta: [
@@ -46,12 +46,22 @@ function SubpagesAdmin() {
     if (!values.title.trim() || !values.slug.match(/^[a-z0-9]+(-[a-z0-9]+)*$/)) {
       setMessage("Preencha o título e um endereço válido (letras minúsculas, números e hífens)."); return;
     }
+    const previousPage = id ? pages.find((page) => page.id === id) : undefined;
     await perform(async () => {
       const payload = { ...values, title: values.title.trim(), menu_label: values.menu_label.trim() || values.title.trim(), updated_at: new Date().toISOString() };
-      const result = id ? await supabase.from("site_pages").update(payload).eq("id", id).select("id").single()
-        : await supabase.from("site_pages").insert(payload).select("id").single();
+      const result = id ? await supabase.from("site_pages").update(payload).eq("id", id).select("*").single()
+        : await supabase.from("site_pages").insert(payload).select("*").single();
       if (result.error) throw new Error(result.error.code === "23505" ? "Já existe uma página com esse endereço." : result.error.message);
-      setDraft(null); setMessage("Página salva.");
+      const savedPage = result.data as SitePage;
+      const ordered = placePageAtPosition(pages, savedPage, values.sort_order + 1);
+      for (const item of ordered) await updatePage(item, { sort_order: item.sort_order });
+      if (previousPage && previousPage.menu_key !== savedPage.menu_key) {
+        const oldMenuPages = pages
+          .filter((page) => page.menu_key === previousPage.menu_key && page.id !== savedPage.id)
+          .sort((a, b) => a.sort_order - b.sort_order || a.title.localeCompare(b.title));
+        for (const [sort_order, item] of oldMenuPages.entries()) await updatePage(item, { sort_order });
+      }
+      setDraft(null); setMessage(`Página salva na posição ${ordered.findIndex((item) => item.id === savedPage.id) + 1} do submenu.`);
     });
   }
   async function updatePage(page: SitePage, values: Partial<SitePage>) {
@@ -71,7 +81,7 @@ function SubpagesAdmin() {
   return <div>
     <div className="flex flex-wrap items-center justify-between gap-4">
       <h1 className="font-display text-2xl font-bold">Subpáginas dos Menus</h1>
-      <Button disabled={!canEditContent || busy} onClick={() => { setMessage(""); setDraft({ ...emptyPage(), sort_order: pages.length }); }}><Plus />Nova subpágina</Button>
+      <Button disabled={!canEditContent || busy} onClick={() => { setMessage(""); setDraft({ ...emptyPage(), sort_order: pages.filter((page) => page.menu_key === "inicio").length }); }}><Plus />Nova subpágina</Button>
     </div>
     {message && <p role="status" className="mt-4 rounded-md border border-border p-3 text-sm">{message}</p>}
     {!canEditContent && <p className="mt-4 text-muted-foreground">Sua conta não tem permissão para editar conteúdo.</p>}
@@ -79,8 +89,13 @@ function SubpagesAdmin() {
       <div className="flex items-center justify-between"><h2 className="font-display text-xl font-bold">{draft.id ? "Editar subpágina" : "Nova subpágina"}</h2><Button type="button" variant="ghost" size="icon" title="Fechar edição" disabled={busy} onClick={() => setDraft(null)}><X /></Button></div>
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="text-sm font-medium">Título<input required className={fieldClass} value={draft.title} onChange={(event) => patch({ title: event.target.value, ...(!draft.id && draft.slug === pageSlug(draft.title) ? { slug: pageSlug(event.target.value) } : {}) })} /></label>
-        <label className="text-sm font-medium">Menu principal<select aria-label="Menu principal" className={fieldClass} value={draft.menu_key} onChange={(event) => patch({ menu_key: event.target.value as PageMenu })}>{Object.entries(PAGE_MENUS).map(([key, label]) => <option key={key} value={key}>{label}</option>)}</select></label>
+        <label className="text-sm font-medium">Menu principal<select aria-label="Menu principal" className={fieldClass} value={draft.menu_key} onChange={(event) => {
+          const menuKey = event.target.value as PageMenu;
+          const siblingCount = pages.filter((page) => page.menu_key === menuKey && page.id !== draft.id).length;
+          patch({ menu_key: menuKey, sort_order: Math.min(draft.sort_order, siblingCount) });
+        }}>{Object.entries(PAGE_MENUS).map(([key, label]) => <option key={key} value={key}>{label}</option>)}</select></label>
         <label className="text-sm font-medium">Nome no menu<input className={fieldClass} value={draft.menu_label} placeholder={draft.title} onChange={(event) => patch({ menu_label: event.target.value })} /></label>
+        <label className="text-sm font-medium">Posição no submenu<input aria-label="Posição no submenu" required type="number" min={1} max={pages.filter((page) => page.menu_key === draft.menu_key && page.id !== draft.id).length + 1} className={fieldClass} value={draft.sort_order + 1} onChange={(event) => patch({ sort_order: Number(event.target.value) - 1 })} /><span className="mt-1 block text-xs text-muted-foreground">1 é o primeiro item. Os demais serão reorganizados automaticamente.</span></label>
         <label className="text-sm font-medium">Endereço da página<input required pattern="[a-z0-9]+(-[a-z0-9]+)*" className={fieldClass} value={draft.slug} onChange={(event) => patch({ slug: event.target.value })} /><span className="mt-1 block text-xs text-muted-foreground">/paginas/{draft.slug}</span></label>
       </div>
       <label className="block text-sm font-medium">Descrição<textarea aria-label="Descrição" className={fieldClass} rows={2} value={draft.description} onChange={(event) => patch({ description: event.target.value })} /></label>
@@ -101,7 +116,7 @@ function SubpagesAdmin() {
     {!query.isLoading && !query.error && pages.length === 0 && <p className="mt-8 text-muted-foreground">Nenhuma subpágina cadastrada.</p>}
     <div className="mt-6 divide-y divide-border">
       {pages.filter((page) => !filter || page.menu_key === filter).map((page) => <div key={page.id} className="flex flex-wrap items-center justify-between gap-3 py-4">
-        <div className="min-w-0"><h2 className="break-words font-semibold">{page.title}</h2><p className="text-sm text-muted-foreground">{PAGE_MENUS[page.menu_key]} · /paginas/{page.slug}</p></div>
+        <div className="min-w-0"><h2 className="break-words font-semibold"><span className="mr-2 inline-flex h-6 min-w-6 items-center justify-center rounded-full bg-primary/10 px-1.5 text-xs text-primary">{pages.filter((item) => item.menu_key === page.menu_key).findIndex((item) => item.id === page.id) + 1}º</span>{page.title}</h2><p className="text-sm text-muted-foreground">{PAGE_MENUS[page.menu_key]} · /paginas/{page.slug}</p></div>
         <div className="flex flex-wrap items-center gap-1">
           <Button variant="outline" size="sm" disabled={busy || !canEditContent} onClick={() => void perform(() => updatePage(page, { published: !page.published }))}>{page.published ? "Publicada" : "Rascunho"}</Button>
           {page.published && <Button asChild variant="ghost" size="icon" title="Abrir página"><Link to="/paginas/$slug" params={{ slug: page.slug }} target="_blank"><ExternalLink /></Link></Button>}

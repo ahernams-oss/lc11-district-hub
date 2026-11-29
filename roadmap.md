@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Permitir definir a posição numérica de uma subpágina ao criar ou editar, reordenar os itens do menu escolhido e manter os ajustes por setas; criação na primeira posição, edição, leitura após recarregar e limpeza verificadas com sessão administrativa, 6 testes passaram.
 - [x] Permitir remover páginas de submenu de Protocolo Leonístico, retirando o link e o conteúdo público, sem remover menus principais; cancelamento, remoção persistente, menu público e restauração verificados com sessão administrativa no computador e celular, sem alterar os dados originais.
 
 - [x] Adicionar botão IDLL ao lado de LCIF e cadastro de membros com fotos e currículos; criação com foto, leitura pública, currículo formatado e exclusão verificados com sessão real no computador e celular, sem registros de teste restantes.

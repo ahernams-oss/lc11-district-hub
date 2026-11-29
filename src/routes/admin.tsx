@@ -1,6 +1,7 @@
 import { createFileRoute, Link, Outlet, useNavigate, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useAuth } from "@/hooks/use-auth";
+import { publisherCanAccess } from "@/lib/publisher-access";
 import { supabase } from "@/integrations/supabase/client";
 import { LogOut, FileText, Users, Home, MapPin, Newspaper, Calendar, Sparkles, ShieldCheck, MessageSquare, FolderArchive, Building2, Award, Activity, HeartHandshake, Music, ScrollText} from "lucide-react";
 
@@ -11,7 +12,7 @@ export const Route = createFileRoute("/admin")({
 });
 
 function AdminLayout() {
-  const { user, hasPanelAccess, canViewUsers, isAdmin, isAvancado, isIntermediario, loading, signOut, devBypass } = useAuth();
+  const { user, hasPanelAccess, canViewUsers, isAdmin, isAvancado, isIntermediario, isPublisherOnly, loading, signOut, devBypass } = useAuth();
   const navigate = useNavigate();
   const search = useRouterState({ select: (s) => s.location.search });
   const pathname = useRouterState({ select: (s) => s.location.pathname });
@@ -51,7 +52,7 @@ function AdminLayout() {
       ? "Avançado"
       : isIntermediario
         ? "Intermediário"
-        : "Básico";
+        : isPublisherOnly ? "Publicador" : "Básico";
 
   const navItems = [
     { to: "/admin", label: "Início", icon: Home, exact: true, show: true },
@@ -75,7 +76,7 @@ function AdminLayout() {
 
     { to: "/admin/auditoria", label: "Dashboard de Auditoria", icon: Activity, show: canViewUsers },
     { to: "/admin/usuarios", label: "Usuários & Acessos", icon: ShieldCheck, show: canViewUsers },
-  ].filter((i) => i.show);
+  ].filter((i) => i.show && (!isPublisherOnly || publisherCanAccess(i.to)));
 
   return (
     <div className="mx-auto grid max-w-7xl gap-6 px-4 py-6 sm:py-8 lg:grid-cols-[240px_1fr]">
@@ -113,7 +114,7 @@ function AdminLayout() {
             </Link>
           );
         })}
-        <div className="mt-3 border-t border-border pt-3" aria-label="Lideranças institucionais">
+        {!isPublisherOnly && <div className="mt-3 border-t border-border pt-3" aria-label="Lideranças institucionais">
           {([
             { key: "lions_internacional", label: "Líderes Lions Internacional" },
             { key: "area_iii", label: "Líderes Área III" },
@@ -126,7 +127,7 @@ function AdminLayout() {
               <Users className="h-4 w-4 shrink-0" /> {item.label}
             </Link>
           ))}
-        </div>
+        </div>}
         </div>
 
         <button
@@ -165,7 +166,9 @@ function AdminLayout() {
             </button>
           </div>
         )}
-        <Outlet />
+        {isPublisherOnly && !publisherCanAccess(pathname) ? (
+          <div role="alert"><h1 className="font-display text-2xl font-bold">Acesso negado</h1><p className="mt-3 text-muted-foreground">Seu perfil permite publicar documentos, eventos e notícias.</p><Link to="/admin" className="mt-4 inline-block text-primary">Voltar ao painel</Link></div>
+        ) : <Outlet />}
       </main>
 
     </div>

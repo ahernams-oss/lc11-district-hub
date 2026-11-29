@@ -24,9 +24,11 @@ export const uploadDocumentFile = createServerFn({ method: "POST" })
   .inputValidator(
     z.object({ file: z.string().min(1), filename: z.string().min(1) }),
   )
-  .handler(async ({ data }) => {
+  .handler(async ({ data, context }) => {
+    const { data: canPublish, error: accessError } = await context.supabase.rpc("can_publish_content", { _user_id: context.userId });
+    if (accessError || !canPublish) throw new Error("Acesso negado: seu perfil não permite publicar documentos.");
     const match = data.file.match(/^data:([\w/\-+.]+);base64,(.+)$/);
-    if (!match) throw new Error("Formato base64 inválido");
+    if (!match?.[1] || !match[2]) throw new Error("Formato base64 inválido");
     const mime = match[1];
     const buffer = Buffer.from(match[2], "base64");
 

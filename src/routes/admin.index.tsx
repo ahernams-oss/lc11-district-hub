@@ -9,6 +9,14 @@ import {
 } from "lucide-react";
 
 export const Route = createFileRoute("/admin/")({
+  head: () => ({ meta: [
+    { title: "Início do Painel — Distrito LC-11" },
+    { name: "description", content: "Painel de administração e publicação do Distrito LC-11." },
+    { property: "og:title", content: "Início do Painel — Distrito LC-11" },
+    { property: "og:description", content: "Painel de administração e publicação do Distrito LC-11." },
+    { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" },
+    { name: "robots", content: "noindex" },
+  ] }),
   component: AdminHome,
 });
 
@@ -54,6 +62,24 @@ function StatCard({ label, value, loading }: { label: string; value: number; loa
 }
 
 function AdminHome() {
+  const { isPublisherOnly } = useAuth();
+  if (isPublisherOnly) return <PublisherHome />;
+  return <FullAdminHome />;
+}
+
+function PublisherHome() {
+  return <div><h1 className="font-display text-2xl font-bold">Publicações</h1>
+    <div className="mt-6 grid gap-4 sm:grid-cols-3">
+      {([
+        { to: "/admin/documentos", title: "Documentos", icon: FileText },
+        { to: "/admin/eventos", title: "Eventos", icon: Calendar },
+        { to: "/admin/noticias", title: "Notícias", icon: Newspaper },
+      ] as const).map((item) => <Link key={item.to} to={item.to} className="rounded-md border bg-card p-6 shadow-card hover:bg-surface"><item.icon className="h-8 w-8 text-primary" /><h2 className="mt-3 font-display text-lg font-bold">{item.title}</h2></Link>)}
+    </div>
+  </div>;
+}
+
+function FullAdminHome() {
   const { canViewUsers } = useAuth();
   const CARDS = ALL_CARDS.filter((c) => c.requires === "panel" || (c.requires === "users" && canViewUsers));
   const clubsTotal = useCount("clubs");

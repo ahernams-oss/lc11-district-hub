@@ -2734,6 +2734,7 @@ export type Database = {
         Returns: boolean
       }
       can_edit_content: { Args: { _user_id: string }; Returns: boolean }
+      can_publish_content: { Args: { _user_id: string }; Returns: boolean }
       can_view_users: { Args: { _user_id: string }; Returns: boolean }
       has_panel_access: { Args: { _user_id: string }; Returns: boolean }
       has_role: {
@@ -2761,6 +2762,7 @@ export type Database = {
         | "gestor_associados"
         | "gestor_nominata"
         | "gestor_estrutura"
+        | "publicador"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -2903,6 +2905,7 @@ export const Constants = {
         "gestor_associados",
         "gestor_nominata",
         "gestor_estrutura",
+        "publicador",
       ],
     },
   },

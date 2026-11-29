@@ -2,12 +2,11 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 
-const ROLE_VALUES = ["admin", "avancado", "intermediario", "basico"] as const;
+const ROLE_VALUES = ["admin", "avancado", "intermediario", "basico", "publicador"] as const;
 export type PanelRole = (typeof ROLE_VALUES)[number];
 
-async function getCallerRoles(userId: string): Promise<string[]> {
-  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-  const { data, error } = await supabaseAdmin
+async function getCallerRoles(client: typeof import("@/integrations/supabase/client").supabase, userId: string): Promise<string[]> {
+  const { data, error } = await client
     .from("user_roles")
     .select("role")
     .eq("user_id", userId);
@@ -15,15 +14,15 @@ async function getCallerRoles(userId: string): Promise<string[]> {
   return (data ?? []).map((r: any) => r.role as string);
 }
 
-async function assertCallerCanViewUsers(userId: string) {
-  const roles = await getCallerRoles(userId);
+async function assertCallerCanViewUsers(client: typeof import("@/integrations/supabase/client").supabase, userId: string) {
+  const roles = await getCallerRoles(client, userId);
   if (!roles.includes("admin") && !roles.includes("avancado")) {
     throw new Error("Acesso negado: requer perfil Avançado ou Administrador.");
   }
 }
 
-async function assertCallerIsAdmin(userId: string) {
-  const roles = await getCallerRoles(userId);
+async function assertCallerIsAdmin(client: typeof import("@/integrations/supabase/client").supabase, userId: string) {
+  const roles = await getCallerRoles(client, userId);
   if (!roles.includes("admin")) {
     throw new Error("Acesso negado: apenas administradores podem executar essa ação.");
   }
@@ -41,6 +40,7 @@ export type AdminUserRow = {
 
 const ROLE_RANK: Record<PanelRole, number> = {
   basico: 1,
+  publicador: 1.5,
   intermediario: 2,
   avancado: 3,
   admin: 4,
@@ -49,7 +49,7 @@ const ROLE_RANK: Record<PanelRole, number> = {
 export const listAuthUsers = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }): Promise<AdminUserRow[]> => {
-    await assertCallerCanViewUsers(context.userId);
+    await assertCallerCanViewUsers(context.supabase, context.userId);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
 
     const users: import("@supabase/supabase-js").User[] = [];
@@ -97,11 +97,11 @@ export const setUserRole = createServerFn({ method: "POST" })
   .inputValidator(
     z.object({
       userId: z.string().uuid(),
-      role: z.enum(["admin", "avancado", "intermediario", "basico", "none"]),
+      role: z.enum(["admin", "avancado", "intermediario", "basico", "publicador", "none"]),
     }),
   )
   .handler(async ({ data, context }) => {
-    await assertCallerIsAdmin(context.userId);
+    await assertCallerIsAdmin(context.supabase, context.userId);
 
     if (data.userId === context.userId && data.role !== "admin") {
       throw new Error("Você não pode rebaixar seu próprio perfil de Administrador.");
@@ -137,7 +137,7 @@ export const setUserAdmin = createServerFn({ method: "POST" })
     }),
   )
   .handler(async ({ data, context }) => {
-    await assertCallerIsAdmin(context.userId);
+    await assertCallerIsAdmin(context.supabase, context.userId);
     if (data.userId === context.userId && !data.isAdmin) {
       throw new Error("Você não pode remover seu próprio acesso de administrador.");
     }
@@ -165,7 +165,7 @@ export const deleteAuthUser = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator(z.object({ userId: z.string().uuid() }))
   .handler(async ({ data, context }) => {
-    await assertCallerIsAdmin(context.userId);
+    await assertCallerIsAdmin(context.supabase, context.userId);
     if (data.userId === context.userId) {
       throw new Error("Você não pode excluir sua própria conta.");
     }

@@ -1,4 +1,5 @@
 # Architecture
+- Keep the publication-only role separate from general panel access in database policies; share its route and upload scope, and validate privileged actions against the caller's authenticated role rows.
 
 - Share treasury document destinations between desktop/mobile navigation, public document pages and the submenu parent catalog so year links stay consistent.
 

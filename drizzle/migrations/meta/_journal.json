@@ -57,6 +57,20 @@
       "when": 1795926490343,
       "tag": "0007_nested_site_page_menus",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1795928445715,
+      "tag": "0008_add_publicador_role",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1795928464800,
+      "tag": "0009_scope_publicador_publication",
+      "breakpoints": true
     }
   ]
 }

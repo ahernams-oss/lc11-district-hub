@@ -13,13 +13,21 @@ import { useAuth } from "@/hooks/use-auth";
 
 export const Route = createFileRoute("/admin/usuarios")({
   ssr: false,
-  head: () => ({ meta: [{ title: "Usuários — Painel Admin" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [
+    { title: "Usuários e Perfis — Painel Distrito LC-11" },
+    { name: "description", content: "Administração de usuários e permissões de publicação do Distrito LC-11." },
+    { property: "og:title", content: "Usuários e Perfis — Painel Distrito LC-11" },
+    { property: "og:description", content: "Administração de usuários e permissões de publicação do Distrito LC-11." },
+    { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" },
+    { name: "robots", content: "noindex" },
+  ] }),
   component: AdminUsersPage,
 });
 
 const ROLE_OPTIONS: { value: PanelRole | "none"; label: string }[] = [
   { value: "none", label: "Sem acesso (pendente)" },
   { value: "basico", label: "Básico — apenas visualizar" },
+  { value: "publicador", label: "Publicador — documentos, eventos e notícias" },
   { value: "intermediario", label: "Intermediário — editar conteúdo" },
   { value: "avancado", label: "Avançado — editar + ver usuários" },
   { value: "admin", label: "Administrador — controle total" },
@@ -30,6 +38,7 @@ const ROLE_BADGE: Record<PanelRole, { label: string; cls: string }> = {
   avancado: { label: "Avançado", cls: "bg-amber-500/15 text-amber-700 dark:text-amber-400" },
   intermediario: { label: "Intermediário", cls: "bg-blue-500/15 text-blue-700 dark:text-blue-400" },
   basico: { label: "Básico", cls: "bg-muted text-muted-foreground" },
+  publicador: { label: "Publicador", cls: "bg-accent text-accent-foreground" },
 };
 
 function AdminUsersPage() {
@@ -169,6 +178,7 @@ function UsersTable({ user, canManageUsers }: { user: any; canManageUsers: boole
                         <select
                           disabled={busy}
                           value={currentRole ?? "none"}
+                          aria-label={`Perfil de ${u.email ?? u.id}`}
                           onChange={(e) =>
                             roleMut.mutate({
                               userId: u.id,

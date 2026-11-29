@@ -9,6 +9,7 @@ import {
 import { supabase } from "@/integrations/supabase/client";
 import { useQueryClient } from "@tanstack/react-query";
 import { Plus, Edit, Trash2, FileText, ExternalLink, ShieldCheck, Lock, Tag } from "lucide-react";
+import { useAuth } from "@/hooks/use-auth";
 
 
 export const Route = createFileRoute("/admin/documentos/")({
@@ -16,6 +17,7 @@ export const Route = createFileRoute("/admin/documentos/")({
 });
 
 function DocumentsList() {
+  const { isPublisherOnly } = useAuth();
   const { data = [], isLoading } = useDocuments();
   const { data: categories = [] } = useDocumentCategories({ includeInactive: true });
   const qc = useQueryClient();
@@ -44,7 +46,7 @@ function DocumentsList() {
           <p className="text-xs text-muted-foreground mt-0.5">Gerencie os documentos públicos e restritos do distrito.</p>
         </div>
         <div className="flex items-center gap-2">
-          <Link
+          {!isPublisherOnly && <><Link
             to="/admin/documentos/categorias"
             className="inline-flex items-center gap-1.5 rounded-md border px-3 py-2 text-xs font-semibold text-foreground hover:bg-surface"
           >
@@ -55,7 +57,7 @@ function DocumentsList() {
             className="inline-flex items-center gap-1.5 rounded-md border px-3 py-2 text-xs font-semibold text-foreground hover:bg-surface"
           >
             <ShieldCheck className="h-4 w-4 text-primary" /> Trilha de Auditoria
-          </Link>
+          </Link></>}
 
           <Link
             to="/admin/documentos/$id"

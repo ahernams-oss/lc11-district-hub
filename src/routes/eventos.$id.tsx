@@ -62,7 +62,7 @@ function Section({ icon: Icon, title, children }: { icon: any; title: string; ch
 function EventDetail() {
   const { id } = Route.useParams();
   const { data: event, isLoading } = useEvent(id);
-  const { canEditContent } = useAuth();
+  const { canPublishContent } = useAuth();
 
   if (isLoading) {
     return <p className="mx-auto max-w-7xl px-4 py-16 text-muted-foreground">Carregando...</p>;
@@ -97,7 +97,7 @@ function EventDetail() {
           >
             <ArrowLeft className="h-4 w-4" /> Voltar para Eventos
           </Link>
-          {canEditContent && (
+          {canPublishContent && (
             <Link
               to="/admin/eventos/$id"
               params={{ id: event.id }}

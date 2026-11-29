@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import type { Session, User } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
+import { publisherOnly } from "@/lib/publisher-access";
 
-export type AppRole = "admin" | "avancado" | "intermediario" | "basico" | "user" | "gestor_financeiro" | "gestor_contabil" | "gestor_crm" | "gestor_clubes" | "gestor_clubes_lista" | "gestor_associados" | "gestor_nominata" | "gestor_estrutura" | "gestor_admin";
+export type AppRole = "admin" | "avancado" | "intermediario" | "basico" | "publicador" | "user" | "gestor_financeiro" | "gestor_contabil" | "gestor_crm" | "gestor_clubes" | "gestor_clubes_lista" | "gestor_associados" | "gestor_nominata" | "gestor_estrutura" | "gestor_admin";
 
 export function useAuth() {
   const [session, setSession] = useState<Session | null>(null);
@@ -94,7 +95,9 @@ export function useAuth() {
   const isAvancado = isAdmin || roles.includes("avancado");
   const isIntermediario = isAvancado || roles.includes("intermediario");
   const hasPanelAccess =
-    isAdmin || isAvancado || isIntermediario || roles.includes("basico");
+    isAdmin || isAvancado || isIntermediario || roles.includes("basico") || roles.includes("publicador");
+  const isPublisherOnly = publisherOnly(roles);
+  const canPublishContent = isIntermediario || roles.includes("publicador");
   const canEditContent = isIntermediario; // intermediario, avancado, admin
   const canViewUsers = isAvancado; // avancado, admin
   const canManageUsers = isAdmin;
@@ -132,6 +135,8 @@ export function useAuth() {
     isIntermediario,
     hasPanelAccess,
     canEditContent,
+    canPublishContent,
+    isPublisherOnly,
     canViewUsers,
     canManageUsers,
     // Gestão

@@ -21,7 +21,7 @@ export const Route = createFileRoute("/noticias/$id")({
 function NewsDetail() {
   const { id } = Route.useParams();
   const { data: item, isLoading } = useNewsItem(id);
-  const { canEditContent } = useAuth();
+  const { canPublishContent } = useAuth();
 
   if (isLoading) {
     return <p className="mx-auto max-w-4xl px-4 py-16 text-muted-foreground">Carregando...</p>;
@@ -37,7 +37,7 @@ function NewsDetail() {
         >
           <ArrowLeft className="h-4 w-4" /> Voltar para notícias
         </Link>
-        {canEditContent && (
+        {canPublishContent && (
           <Link
             to="/admin/noticias/$id"
             params={{ id: item.id }}

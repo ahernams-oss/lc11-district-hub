@@ -1,5 +1,7 @@
 # Architecture
 
+- Share treasury document destinations between desktop/mobile navigation, public document pages and the submenu parent catalog so year links stay consistent.
+
 - Store administrator-created public subpages in `site_pages` and render them through `/paginas/$slug`; database publication policies keep drafts private without generating route files.
 - Extend existing desktop and mobile menus with shared typed, recursively expandable subpage links; parent_key references a catalogued built-in destination or page UUID, ordering stays within sibling groups, and database validation blocks cycles and orphaning so built-in navigation remains immutable.
 - Normalize club region identifiers through the shared region helper for filtering and selectors, while preserving stored descriptive names unless the user changes the region; imported names can include descriptions and whitespace.

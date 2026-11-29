@@ -5,6 +5,7 @@ import { useDocuments, RGD_YEARS, RGD_ITEMS } from "@/lib/documents";
 import { BreakableText } from "@/components/BreakableText";
 
 import { DocumentDownloadButton } from "@/components/DocumentDownloadButton";
+import { TREASURY_DOCUMENTS } from "@/lib/treasury-documents";
 
 type DocPageMeta = {
   eyebrow: string;
@@ -50,6 +51,12 @@ const pages: Record<string, DocPageMeta> = {
     category: "atos-governador-al-2028-2029",
   },
   ...rgdPages,
+  ...Object.fromEntries(TREASURY_DOCUMENTS.map((item) => [item.path, {
+    eyebrow: "Tesouraria",
+    title: item.label,
+    description: `Documentos da Tesouraria do Distrito LC-11 referentes ao Ano Leonístico ${item.year}.`,
+    category: item.category,
+  } satisfies DocPageMeta])),
   "estatuto-lions-internacional": {
     eyebrow: "Documento oficial",
     title: "Estatuto Lions Internacional",
@@ -92,7 +99,7 @@ export const Route = createFileRoute("/documentos/$")({
     return { slug, page };
   },
   head: ({ loaderData }) => {
-    const t = loaderData?.page.title ?? "Documento";
+    const t = loaderData?.page.eyebrow === "Tesouraria" ? `Tesouraria — ${loaderData.page.title}` : loaderData?.page.title ?? "Documento";
     return {
       meta: [
         { title: `${t} — Distrito LC-11` },

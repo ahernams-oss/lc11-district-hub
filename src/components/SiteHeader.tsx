@@ -9,6 +9,7 @@ import { BreakableText } from "@/components/BreakableText";
 import { SubpageMenuLinks, SubpageDropdown, BuiltinSubpageBranch } from "@/components/SubpageMenuLinks";
 import { ProtocolMenu } from "@/components/ProtocolMenu";
 import { Button } from "@/components/ui/button";
+import { TREASURY_DOCUMENTS } from "@/lib/treasury-documents";
 
 const inicioSubmenu = [
   { to: "/lions-internacional", label: "Sobre o Lions Internacional" },
@@ -360,6 +361,20 @@ function DesktopNav() {
                 ))}
               </div>
             </div>
+            <div className="group/tesouraria relative">
+              <Button variant="ghost" className="h-auto w-full justify-between rounded-none px-4 py-2 text-sm font-normal text-foreground/80 hover:bg-surface hover:text-primary">
+                Tesouraria <ChevronDown className="h-3.5 w-3.5 -rotate-90" />
+              </Button>
+              <div className="absolute left-full top-0 hidden w-56 rounded-md border border-border bg-background py-2 shadow-card group-hover/tesouraria:block group-focus-within/tesouraria:block">
+                {TREASURY_DOCUMENTS.map((item) => (
+                  <BuiltinSubpageBranch key={item.path} parentKey={`/documentos/${item.path}`}>
+                    <Link to="/documentos/$" params={{ _splat: item.path }} className="block px-4 py-2 text-sm text-foreground/80 hover:bg-surface hover:text-primary" activeProps={{ className: "text-primary bg-surface" }}>
+                      {item.label}
+                    </Link>
+                  </BuiltinSubpageBranch>
+                ))}
+              </div>
+            </div>
             {documentosSubmenu.map((s) => (
               <BuiltinSubpageBranch key={s.to} parentKey={s.to}><Link
                 key={s.to}
@@ -687,6 +702,16 @@ export function SiteHeader() {
                     ))}
                   </div>
                 </div>
+              ))}
+            </div>
+            <div className="px-3 py-1 text-sm font-medium text-foreground/70">Tesouraria</div>
+            <div className="ml-3 flex flex-col gap-1 border-l border-border pl-3">
+              {TREASURY_DOCUMENTS.map((item) => (
+                <BuiltinSubpageBranch key={item.path} parentKey={`/documentos/${item.path}`} onClick={() => setOpen(false)}>
+                  <Link to="/documentos/$" params={{ _splat: item.path }} onClick={() => setOpen(false)} className="rounded-md px-3 py-2 text-sm text-foreground/80 hover:bg-surface" activeProps={{ className: "text-primary bg-surface" }}>
+                    {item.label}
+                  </Link>
+                </BuiltinSubpageBranch>
               ))}
             </div>
             {documentosSubmenu.map((s) => (

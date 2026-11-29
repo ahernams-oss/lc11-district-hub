@@ -8,6 +8,7 @@ import { logDocumentAccess } from "@/lib/documents.audit";
 import { BreakableText } from "@/components/BreakableText";
 
 import { DocumentDownloadButton } from "@/components/DocumentDownloadButton";
+import { TREASURY_DOCUMENTS } from "@/lib/treasury-documents";
 
 export const Route = createFileRoute("/documentos/")({
   head: () => ({ meta: [
@@ -26,6 +27,7 @@ const CATEGORY_LABEL: Record<string, string> = Object.fromEntries(
 );
 
 const CATEGORY_TO_PATH: Record<string, string> = {
+  ...Object.fromEntries(TREASURY_DOCUMENTS.map((item) => [item.category, item.path])),
   "atos-governador-al-2026-2027": "atos-governador/al-2026-2027",
   "atos-governador-al-2027-2028": "atos-governador/al-2027-2028",
   "atos-governador-al-2028-2029": "atos-governador/al-2028-2029",

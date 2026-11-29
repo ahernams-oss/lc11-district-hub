@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import { TREASURY_DOCUMENTS } from "./treasury-documents";
 
 export type DocumentItem = {
   id: string;
@@ -42,6 +43,7 @@ export const DOCUMENT_CATEGORIES: { slug: string; label: string }[] = [
   { slug: "atos-governador-al-2027-2028", label: "Atos do(a) Governador(a) — AL 2027-2028" },
   { slug: "atos-governador-al-2028-2029", label: "Atos do(a) Governador(a) — AL 2028-2029" },
   ...RGD_CATEGORIES,
+  ...TREASURY_DOCUMENTS.map((item) => ({ slug: item.category, label: `Tesouraria — ${item.label}` })),
   { slug: "estatuto-lions-internacional", label: "Estatuto Lions Internacional" },
   { slug: "estatuto-dmlc", label: "Estatuto DMLC" },
   { slug: "estatuto-distrito-lc-11", label: "Estatuto Distrito LC-11" },

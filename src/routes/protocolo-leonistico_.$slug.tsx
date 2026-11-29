@@ -31,6 +31,13 @@ function ProtocolTopic() {
   const topic = Route.useLoaderData();
   const { data: content, isPending } = useProtocolTopic(topic.slug);
 
+  if (content?.removed) return <>
+    <PageHero title="Página indisponível" eyebrow="Protocolo Leonístico" />
+    <section className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
+      <Button asChild variant="ghost"><Link to="/protocolo-leonistico"><ArrowLeft /> Protocolo Leonístico</Link></Button>
+    </section>
+  </>;
+
   const published = !!content?.published;
   const hasContent = published && (
     (content?.title ?? "").trim() !== "" ||

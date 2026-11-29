@@ -1,10 +1,17 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useQuery } from "@tanstack/react-query";
-import { ArrowRight, FileText, Image as ImageIcon } from "lucide-react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useState } from "react";
+import { ArrowRight, FileText, Image as ImageIcon, Trash2, RotateCcw } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { useAuth } from "@/hooks/use-auth";
 import { PROTOCOL_MENU_ITEMS } from "@/lib/protocol-menu";
 import {
   fetchAllProtocolTopics,
   protocolTopicStatus,
+  removeProtocolSubpage,
+  saveProtocolTopic,
+  setProtocolSubpageRemoved,
+  visibleProtocolTopics,
   type ProtocolTopicStatus,
 } from "@/lib/protocol-content";
 
@@ -36,6 +43,34 @@ const STATUS_LABEL: Record<ProtocolTopicStatus, string> = {
 function ProtocolTopicsList() {
   const query = useQuery({ queryKey: ["protocol-topics", "admin"], queryFn: fetchAllProtocolTopics });
   const topics = query.data ?? {};
+  const queryClient = useQueryClient();
+  const { canEditContent } = useAuth();
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState("");
+
+  async function changeRemoval(slug: string, removed: boolean) {
+    if (!canEditContent || busy) return;
+    const item = PROTOCOL_MENU_ITEMS.find((entry) => entry.slug === slug);
+    if (!item) return;
+    if (removed && !window.confirm(`Remover a página “${item.label}” do submenu e do site? O menu principal será mantido.`)) return;
+    setBusy(true);
+    setMessage("");
+    try {
+      if (removed) await removeProtocolSubpage(slug);
+      else {
+        const content = topics[slug];
+        if (!content) return;
+        await saveProtocolTopic(slug, setProtocolSubpageRemoved(slug, content, false));
+      }
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: ["protocol-topics"] }),
+        queryClient.invalidateQueries({ queryKey: ["site_content"] }),
+      ]);
+      setMessage(removed ? "Página removida. O menu principal foi mantido." : "Submenu restaurado. O conteúdo permanece não publicado.");
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : "Não foi possível alterar o submenu.");
+    } finally { setBusy(false); }
+  }
 
   return (
     <div>
@@ -59,24 +94,27 @@ function ProtocolTopicsList() {
         </Link>
       </div>
 
+      {message && <p role="status" className="mt-4 text-sm text-muted-foreground">{message}</p>}
+      {query.isError && <p role="alert" className="mt-4 text-destructive">Não foi possível carregar os submenus.</p>}
+
       {query.isLoading ? (
         <p className="mt-6 text-muted-foreground">Carregando...</p>
       ) : (
         <div className="mt-6 grid gap-3">
-          {PROTOCOL_MENU_ITEMS.map((item, index) => {
+          {visibleProtocolTopics(topics).map((item, index) => {
             const content = topics[item.slug];
             const status = protocolTopicStatus(content ?? { eyebrow: "", title: "", description: "", body: "", images: [], published: false });
             return (
+              <div key={item.slug} className="flex min-w-0 items-center gap-2">
               <Link
-                key={item.slug}
                 to="/admin/protocolo/$slug"
                 params={{ slug: item.slug }}
-                className="flex items-center gap-3 rounded-md border border-border bg-card px-4 py-3 hover:border-primary"
+                className="flex min-w-0 flex-1 flex-wrap items-center gap-3 rounded-md border border-border bg-card px-4 py-3 hover:border-primary"
               >
                 <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-primary">
                   {index + 1}
                 </span>
-                <span className="min-w-0 flex-1">
+                <span className="min-w-0 basis-full sm:basis-auto sm:flex-1">
                   <span className="block truncate font-semibold text-foreground">{item.label}</span>
                   <span className="block truncate text-xs text-muted-foreground">/protocolo-leonistico/{item.slug}</span>
                 </span>
@@ -90,9 +128,22 @@ function ProtocolTopicsList() {
                 </span>
                 <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground" />
               </Link>
+              <Button variant="ghost" size="icon" className="shrink-0 text-destructive" title={`Remover ${item.label}`} aria-label={`Remover ${item.label}`} disabled={busy || !canEditContent} onClick={() => void changeRemoval(item.slug, true)}><Trash2 /></Button>
+              </div>
             );
           })}
         </div>
+      )}
+      {PROTOCOL_MENU_ITEMS.some((item) => topics[item.slug]?.removed) && (
+        <section className="mt-8 border-t border-border pt-5">
+          <h2 className="font-semibold">Submenus removidos</h2>
+          {PROTOCOL_MENU_ITEMS.filter((item) => topics[item.slug]?.removed).map((item) => (
+            <div key={item.slug} className="mt-3 flex items-center justify-between gap-3">
+              <span className="min-w-0 break-words text-sm text-muted-foreground">{item.label}</span>
+              <Button variant="outline" size="sm" disabled={busy || !canEditContent} onClick={() => void changeRemoval(item.slug, false)}><RotateCcw /> Restaurar</Button>
+            </div>
+          ))}
+        </section>
       )}
     </div>
   );

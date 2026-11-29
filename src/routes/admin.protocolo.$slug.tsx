@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { ArrowLeft, ChevronLeft, ChevronRight, Upload } from "lucide-react";
 import { BreakHint } from "@/components/BreakHint";
 import { getProtocolTopic } from "@/lib/protocol-menu";
+import { useQueryClient } from "@tanstack/react-query";
 import { uploadContentImage } from "@/lib/leaders";
 import {
   EMPTY_PROTOCOL_TOPIC,
@@ -37,6 +38,7 @@ const MAX_IMAGES = 10;
 function ProtocolTopicEditor() {
   const { slug } = Route.useParams();
   const topic = getProtocolTopic(slug);
+  const queryClient = useQueryClient();
   const [values, setValues] = useState<ProtocolTopicContent>(EMPTY_PROTOCOL_TOPIC);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -86,7 +88,12 @@ function ProtocolTopicEditor() {
     setSaving(true);
     setMsg(null);
     try {
+      if (values.removed) throw new Error("Este submenu foi removido. Restaure-o na lista de temas antes de editar.");
       await saveProtocolTopic(slug, values);
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: ["protocol-topics"] }),
+        queryClient.invalidateQueries({ queryKey: ["site_content"] }),
+      ]);
       setMsg("Salvo com sucesso!");
     } catch (error) {
       setMsg("Erro: " + (error instanceof Error ? error.message : "não foi possível salvar"));

@@ -2,11 +2,13 @@ import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { PROTOCOL_MENU_ITEMS } from "@/lib/protocol-menu";
+import { useProtocolMenuTopics, visibleProtocolTopics } from "@/lib/protocol-content";
 
 export function ProtocolMenu({ mobile = false, onNavigate }: { mobile?: boolean; onNavigate?: () => void }) {
   const [expanded, setExpanded] = useState(false);
   const [hovered, setHovered] = useState(false);
+  const { data: topics = {} } = useProtocolMenuTopics();
+  const items = visibleProtocolTopics(topics);
   const open = expanded || (!mobile && hovered);
   return (
     <div className="relative" onMouseEnter={() => setHovered(true)} onMouseLeave={() => { setHovered(false); if (!mobile) setExpanded(false); }}
@@ -27,7 +29,7 @@ export function ProtocolMenu({ mobile = false, onNavigate }: { mobile?: boolean;
           className={mobile
             ? "ml-3 flex flex-col border-l border-border pl-3"
             : "absolute left-full top-0 z-50 max-h-[calc(100dvh-14rem)] w-80 overflow-y-auto rounded-md border border-border bg-background py-2 shadow-card"}>
-          {PROTOCOL_MENU_ITEMS.map((item) => (
+          {items.map((item) => (
             <Link key={item.slug} to="/protocolo-leonistico/$slug" params={{ slug: item.slug }}
               onClick={() => { setExpanded(false); setHovered(false); onNavigate?.(); }}
               className="block whitespace-normal break-words px-4 py-2 text-sm text-foreground/80 hover:bg-surface hover:text-primary"

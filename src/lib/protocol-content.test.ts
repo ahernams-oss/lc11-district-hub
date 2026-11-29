@@ -1,5 +1,5 @@
 import { describe, test } from "node:test";
-import { deepStrictEqual, ok, strictEqual } from "node:assert";
+import { deepStrictEqual, ok, strictEqual, throws } from "node:assert";
 import { PROTOCOL_MENU_ITEMS } from "./protocol-menu";
 import { ADMIN_REPORT_SOURCES } from "./admin-report-model";
 import {
@@ -11,9 +11,32 @@ import {
   protocolTopicKey,
   protocolTopicSlugFromKey,
   protocolTopicStatus,
+  setProtocolSubpageRemoved,
+  visibleProtocolTopics,
 } from "./protocol-content";
 
 describe("Conteúdo dos temas de Protocolo Leonístico", () => {
+  test("remover uma página de submenu retira seu link e sua publicação", () => {
+    const removed = setProtocolSubpageRemoved("hinos", { ...EMPTY_PROTOCOL_TOPIC, body: "Hino", published: true }, true);
+    strictEqual(removed.removed, true);
+    strictEqual(removed.published, false);
+    strictEqual(visibleProtocolTopics({ hinos: removed }).some((item) => item.slug === "hinos"), false);
+    strictEqual(visibleProtocolTopics({ hinos: removed }).length, 16);
+  });
+
+  test("menus principais e página de visão geral não podem ser removidos", () => {
+    for (const slug of ["protocolo-leonistico", "protocolo_overview", "visao-geral", "inicio", "sobre", "lideres", "documentos", "idll"]) {
+      throws(() => setProtocolSubpageRemoved(slug, EMPTY_PROTOCOL_TOPIC, true), /menus principais não podem ser removidos/);
+    }
+  });
+
+  test("restaurar submenu preserva texto sem republicar automaticamente", () => {
+    const removed = setProtocolSubpageRemoved("hinos", { ...EMPTY_PROTOCOL_TOPIC, body: "Hino", published: true }, true);
+    const restored = setProtocolSubpageRemoved("hinos", removed, false);
+    strictEqual(restored.body, "Hino");
+    strictEqual(restored.published, false);
+    strictEqual(visibleProtocolTopics({ hinos: restored }).length, 17);
+  });
   test("cada um dos 17 temas tem uma chave própria e diferente", () => {
     const keys = PROTOCOL_MENU_ITEMS.map((item) => protocolTopicKey(item.slug));
     strictEqual(keys.length, 17);

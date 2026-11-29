@@ -14,6 +14,7 @@ export type ProtocolTopicContent = {
   body: string;
   images: string[];
   published: boolean;
+  removed?: boolean;
 };
 
 export type ProtocolOverviewContent = {
@@ -67,6 +68,7 @@ export function normalizeProtocolTopic(raw: unknown): ProtocolTopicContent {
     body: typeof value.body === "string" ? value.body : "",
     images,
     published: value.published === true,
+    removed: value.removed === true,
   };
 }
 
@@ -95,12 +97,32 @@ export function protocolTopicStatus(content: ProtocolTopicContent): ProtocolTopi
 }
 
 export async function fetchProtocolTopic(slug: string): Promise<ProtocolTopicContent> {
-  const { data } = await supabase
+  const { data, error } = await supabase
     .from("site_content")
     .select("data")
     .eq("key", protocolTopicKey(slug))
     .maybeSingle();
+  if (error) throw error;
   return normalizeProtocolTopic(data?.data);
+}
+
+export function setProtocolSubpageRemoved(slug: string, content: ProtocolTopicContent, removed: boolean): ProtocolTopicContent {
+  if (!isKnownProtocolSlug(slug)) throw new Error("Os menus principais não podem ser removidos.");
+  return { ...normalizeProtocolTopic(content), removed, published: removed ? false : content.published };
+}
+
+export async function removeProtocolSubpage(slug: string): Promise<void> {
+  if (!isKnownProtocolSlug(slug)) throw new Error("Os menus principais não podem ser removidos.");
+  const content = await fetchProtocolTopic(slug);
+  await saveProtocolTopic(slug, setProtocolSubpageRemoved(slug, content, true));
+}
+
+export function visibleProtocolTopics(topics: Record<string, ProtocolTopicContent>) {
+  return PROTOCOL_MENU_ITEMS.filter((item) => !topics[item.slug]?.removed);
+}
+
+export function useProtocolMenuTopics() {
+  return useQuery({ queryKey: ["protocol-topics"], queryFn: fetchAllProtocolTopics, staleTime: 30_000 });
 }
 
 export function useProtocolTopic(slug: string) {

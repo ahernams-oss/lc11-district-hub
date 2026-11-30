@@ -1,5 +1,6 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { PageHero } from "@/components/PageHero";
+import { EmDesenvolvimento } from "@/components/EmDesenvolvimento";
 import { FileText } from "lucide-react";
 import { useDocuments, RGD_YEARS, RGD_ITEMS } from "@/lib/documents";
 import { BreakableText } from "@/components/BreakableText";
@@ -119,9 +120,7 @@ export const Route = createFileRoute("/documentos/$")({
   },
   component: DocumentoPage,
   notFoundComponent: () => (
-    <section className="mx-auto max-w-3xl px-4 py-20 text-center">
-      <h1 className="font-display text-2xl font-bold">Documento não encontrado</h1>
-    </section>
+    <EmDesenvolvimento description="Esta página de documentos ainda não está disponível. Em breve ela estará no ar com os arquivos para download." />
   ),
 });
 

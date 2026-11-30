@@ -1,6 +1,7 @@
 import { createFileRoute, Link, useParams } from "@tanstack/react-router";
 import { BreakableText } from "@/components/BreakableText";
 import { LeaderPin } from "@/components/LeaderPin";
+import { EmDesenvolvimento } from "@/components/EmDesenvolvimento";
 import { ArrowLeft, ChevronLeft, ChevronRight, User } from "lucide-react";
 import { useLeader } from "@/lib/leaders";
 import { useEffect, useState } from "react";
@@ -40,7 +41,10 @@ function ExGovernadorBio() {
         <Link to="/ex-governadores" className="inline-flex items-center gap-1 text-sm text-primary hover:underline">
           <ArrowLeft className="h-4 w-4" /> Voltar
         </Link>
-        <p className="mt-6">Ex-governador não encontrado.</p>
+        <EmDesenvolvimento
+          showHome={false}
+          description="Ainda não há dados cadastrados nesta página. Em breve ela estará disponível com o conteúdo completo."
+        />
       </div>
     );
   }

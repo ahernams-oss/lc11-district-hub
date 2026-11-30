@@ -1,6 +1,7 @@
 import { Link } from '@tanstack/react-router';
 import { BreakableText } from '@/components/BreakableText';
 import { LeaderPin } from '@/components/LeaderPin';
+import { EmDesenvolvimento } from '@/components/EmDesenvolvimento';
 import { ArrowLeft, ChevronLeft, ChevronRight, User } from 'lucide-react';
 import { useLeader } from '@/lib/leaders';
 import { useEffect, useState } from 'react';
@@ -27,7 +28,10 @@ export function InstitutionalLeaderBio({ id }: { id: string }) {
         <Link to={back} className="inline-flex items-center gap-1 text-sm text-primary hover:underline">
           <ArrowLeft className="h-4 w-4" /> Voltar
         </Link>
-        <p className="mt-6">Líder não encontrado.</p>
+        <EmDesenvolvimento
+          showHome={false}
+          description="Ainda não há dados cadastrados nesta página. Em breve ela estará disponível com o conteúdo completo."
+        />
       </div>
     );
   }

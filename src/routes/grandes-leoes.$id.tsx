@@ -3,6 +3,7 @@ import { ArrowLeft, ChevronLeft, ChevronRight, Award } from "lucide-react";
 import { useLeader } from "@/lib/leaders";
 import { useEffect, useState } from "react";
 import { BreakableText } from "@/components/BreakableText";
+import { EmDesenvolvimento } from "@/components/EmDesenvolvimento";
 
 export const Route = createFileRoute("/grandes-leoes/$id")({
   head: () => ({
@@ -51,7 +52,10 @@ function GrandeLeaoBio() {
         >
           <ArrowLeft className="h-4 w-4" /> Voltar
         </Link>
-        <p className="mt-6">Grande Leão não encontrado.</p>
+        <EmDesenvolvimento
+          showHome={false}
+          description="Ainda não há dados cadastrados nesta página. Em breve ela estará disponível com o conteúdo completo."
+        />
       </div>
     );
   }

@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { PageHero } from "@/components/PageHero";
+import { EmDesenvolvimento } from "@/components/EmDesenvolvimento";
 import { getCampanhaBySlug } from "@/lib/campanhas";
 import { StripeEmbeddedCheckout } from "@/components/StripeEmbeddedCheckout";
 import { PixQrCode } from "@/components/PixQrCode";
@@ -45,9 +46,12 @@ function CampanhaDetalhe() {
 
   if (!campanha) {
     return (
-      <div className="mx-auto max-w-4xl px-4 py-24 text-center">
-        <h1 className="font-display text-2xl font-bold">Campanha não encontrada</h1>
-        <Link to="/campanhas" className="mt-4 inline-block text-sm underline">Ver todas as campanhas</Link>
+      <div className="mx-auto max-w-4xl px-4 py-24">
+        <Link to="/campanhas" className="inline-block text-sm underline">Ver todas as campanhas</Link>
+        <EmDesenvolvimento
+          showHome={false}
+          description="Esta campanha ainda não está disponível. Em breve ela estará no ar com o conteúdo completo."
+        />
       </div>
     );
   }

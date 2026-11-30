@@ -15,6 +15,7 @@ import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AliancasQueTransformamRouteImport } from './routes/aliancas-que-transformam'
 import { Route as AssessoriaRouteImport } from './routes/assessoria'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as AuthCallbackRouteImport } from './routes/auth-callback'
 import { Route as ConexaoSolidariaRouteImport } from './routes/conexao-solidaria'
 import { Route as ContatoRouteImport } from './routes/contato'
 import { Route as DoarRouteImport } from './routes/doar'
@@ -175,6 +176,11 @@ const AssessoriaRoute = AssessoriaRouteImport.update({
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthCallbackRoute = AuthCallbackRouteImport.update({
+  id: '/auth-callback',
+  path: '/auth-callback',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ConexaoSolidariaRoute = ConexaoSolidariaRouteImport.update({
@@ -866,6 +872,7 @@ export interface FileRoutesByFullPath {
   '/aliancas-que-transformam': typeof AliancasQueTransformamRoute
   '/assessoria': typeof AssessoriaRoute
   '/auth': typeof AuthRoute
+  '/auth-callback': typeof AuthCallbackRoute
   '/conexao-solidaria': typeof ConexaoSolidariaRoute
   '/contato': typeof ContatoRoute
   '/doar': typeof DoarRoute
@@ -1004,6 +1011,7 @@ export interface FileRoutesByTo {
   '/aliancas-que-transformam': typeof AliancasQueTransformamRoute
   '/assessoria': typeof AssessoriaRoute
   '/auth': typeof AuthRoute
+  '/auth-callback': typeof AuthCallbackRoute
   '/conexao-solidaria': typeof ConexaoSolidariaRoute
   '/contato': typeof ContatoRoute
   '/doar': typeof DoarRoute
@@ -1139,6 +1147,7 @@ export interface FileRoutesById {
   '/aliancas-que-transformam': typeof AliancasQueTransformamRoute
   '/assessoria': typeof AssessoriaRoute
   '/auth': typeof AuthRoute
+  '/auth-callback': typeof AuthCallbackRoute
   '/conexao-solidaria': typeof ConexaoSolidariaRoute
   '/contato': typeof ContatoRoute
   '/doar': typeof DoarRoute
@@ -1280,6 +1289,7 @@ export interface FileRouteTypes {
     | '/aliancas-que-transformam'
     | '/assessoria'
     | '/auth'
+    | '/auth-callback'
     | '/conexao-solidaria'
     | '/contato'
     | '/doar'
@@ -1418,6 +1428,7 @@ export interface FileRouteTypes {
     | '/aliancas-que-transformam'
     | '/assessoria'
     | '/auth'
+    | '/auth-callback'
     | '/conexao-solidaria'
     | '/contato'
     | '/doar'
@@ -1552,6 +1563,7 @@ export interface FileRouteTypes {
     | '/aliancas-que-transformam'
     | '/assessoria'
     | '/auth'
+    | '/auth-callback'
     | '/conexao-solidaria'
     | '/contato'
     | '/doar'
@@ -1692,6 +1704,7 @@ export interface RootRouteChildren {
   AliancasQueTransformamRoute: typeof AliancasQueTransformamRoute
   AssessoriaRoute: typeof AssessoriaRoute
   AuthRoute: typeof AuthRoute
+  AuthCallbackRoute: typeof AuthCallbackRoute
   ConexaoSolidariaRoute: typeof ConexaoSolidariaRoute
   ContatoRoute: typeof ContatoRoute
   DoarRoute: typeof DoarRoute
@@ -1791,6 +1804,13 @@ declare module '@tanstack/react-router' {
       path: '/auth'
       fullPath: '/auth'
       preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth-callback': {
+      id: '/auth-callback'
+      path: '/auth-callback'
+      fullPath: '/auth-callback'
+      preLoaderRoute: typeof AuthCallbackRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/conexao-solidaria': {
@@ -2952,6 +2972,7 @@ const rootRouteChildren: RootRouteChildren = {
   AliancasQueTransformamRoute: AliancasQueTransformamRoute,
   AssessoriaRoute: AssessoriaRoute,
   AuthRoute: AuthRoute,
+  AuthCallbackRoute: AuthCallbackRoute,
   ConexaoSolidariaRoute: ConexaoSolidariaRoute,
   ContatoRoute: ContatoRoute,
   DoarRoute: DoarRoute,

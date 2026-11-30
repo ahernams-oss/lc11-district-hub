@@ -2,6 +2,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable";
+import { rememberAuthNext } from "@/lib/auth-redirect";
 import { useAuth } from "@/hooks/use-auth";
 import { Lock, ShieldCheck, ArrowLeft, LogOut, CheckCircle2 } from "lucide-react";
 
@@ -115,10 +116,13 @@ function MemberLoginPage() {
               setBusy(true);
               try {
                 const returnTo = new URLSearchParams(window.location.search).get("returnTo") || "/documentos";
+                rememberAuthNext(returnTo);
                 const result = await lovable.auth.signInWithOAuth("google", {
-                  redirect_uri: `${window.location.origin}${returnTo}`,
+                  redirect_uri: `${window.location.origin}/auth-callback`,
                 });
                 if (result.error) throw new Error(result.error.message ?? "Erro ao entrar com Google");
+                if (result.redirected) return;
+                await navigate({ to: returnTo as any });
               } catch (e: any) {
                 setError(e.message ?? "Erro ao entrar com Google");
                 setBusy(false);

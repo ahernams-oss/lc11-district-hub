@@ -14,7 +14,7 @@
 - Order Grandes Leões through the shared seeded 24-hour shuffle and browser clock hook; stable UTC periods synchronize visitors without scheduled database work or hydration mismatches.
 - Centralize admin report sources and paginated RLS-scoped reads; export nested fields to separate Excel sheets and full-length PDF record layouts, preparing Excel automatically after consultation and all files before download to retain mobile user activation.
 
-- Use the shared document download control on all public document lists: request storage attachments without previews or new tabs, and fetch external files only on demand with an explicit ready-to-download step on touch devices.
+- Use the shared document download control on all public document lists: request storage attachments without previews or new tabs, fetch external files only on demand with an explicit ready-to-download step on touch devices, and offer an HTTP(S)-only same-tab link when external downloads fail so third-party CORS or page links do not block access.
 
 - Manage institutional leadership and IDLL members as categories of the existing leaders table through the shared leader list/editor; public category pages and biography/curriculum/gallery views read leaders_public, while site_content remains optional page-level copy.
 - Share protocol topic definitions between desktop/mobile nested navigation and the un-nested dynamic topic route; preserve the existing protocol overview URL and avoid inventing unpublished content.

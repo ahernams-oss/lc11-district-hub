@@ -1,6 +1,9 @@
 /** Preserve signed URLs while requesting an attachment from Cloud storage. */
 export function documentDownloadTarget(source: string) {
   const url = new URL(source);
+  if (url.protocol !== 'https:' && url.protocol !== 'http:') {
+    throw new Error('Endereço de documento inválido.');
+  }
   if (url.hostname === 'drive.google.com') {
     const id = url.pathname.match(/^\/file\/d\/([\w-]+)/)?.[1] ?? url.searchParams.get('id');
     if (id && /^[\w-]+$/.test(id)) {

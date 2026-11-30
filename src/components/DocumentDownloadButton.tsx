@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Download, Loader2 } from 'lucide-react';
+import { Download, Loader2, ExternalLink } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { documentDownloadTarget, saveDocumentBlob } from '@/lib/document-download';
 import type { DocumentItem } from '@/lib/documents';
@@ -32,7 +32,7 @@ export function DocumentDownloadButton({ document, beforeDownload }: {
       if (matchMedia('(pointer: coarse)').matches) setPrepared({ blob, filename });
       else saveDocumentBlob(blob, filename);
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'Não foi possível baixar o documento.');
+      setError(e instanceof Error && !(e instanceof TypeError) ? e.message : 'Não foi possível baixar o documento diretamente.');
     } finally { setBusy(false); }
   }
 
@@ -46,5 +46,10 @@ export function DocumentDownloadButton({ document, beforeDownload }: {
       {busy ? 'Preparando...' : prepared ? 'Baixar arquivo' : 'Baixar'}
     </Button>}
     {error && <p role="alert" className="max-w-xs text-sm text-destructive">{error}</p>}
+    {error && target && !target.direct && <Button asChild variant="outline">
+      <a href={target.url} target="_self" onClick={(event) => {
+        if (beforeDownload?.() === false) event.preventDefault();
+      }}><ExternalLink /> Abrir link</a>
+    </Button>}
   </div>;
 }

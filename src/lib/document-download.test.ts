@@ -22,3 +22,12 @@ test('converts Google Drive viewers to file downloads', () => {
   assert.equal(url.searchParams.get('export'), 'download');
   assert.equal(target.direct, true);
 });
+test('preserves external page destinations for same-tab access after download failure', () => {
+  const target = documentDownloadTarget('https://example.org/documentos?ano=2026');
+  assert.equal(target.url, 'https://example.org/documentos?ano=2026');
+  assert.equal(target.direct, false);
+});
+test('rejects executable URLs before offering document navigation', () => {
+  assert.throws(() => documentDownloadTarget('javascript:alert(1)'));
+  assert.throws(() => documentDownloadTarget('data:text/html,<script>alert(1)</script>'));
+});

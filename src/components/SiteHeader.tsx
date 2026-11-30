@@ -444,7 +444,7 @@ function DesktopNav() {
         rel="noreferrer"
         title="Webmail"
         aria-label="Abrir webmail"
-        className="inline-flex items-center justify-center rounded-md border-2 border-primary bg-gold p-2 text-gold-foreground shadow-sm transition-colors hover:bg-gold/90"
+        className="inline-flex items-center justify-center rounded-md border-2 border-primary bg-primary p-2 text-primary-foreground shadow-sm transition-colors hover:bg-primary-deep"
       >
         <Mail className="h-4 w-4" />
       </a>
@@ -786,7 +786,7 @@ export function SiteHeader() {
             href="https://webmail.lionslc11.org.br/"
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center justify-center gap-2 rounded-md border-2 border-primary bg-gold px-3 py-2 text-base font-semibold text-gold-foreground shadow-sm hover:bg-gold/90"
+            className="inline-flex items-center justify-center gap-2 rounded-md border-2 border-primary bg-primary px-3 py-2 text-base font-semibold text-primary-foreground shadow-sm transition-colors hover:bg-primary-deep"
           >
             <Mail className="h-4 w-4" /> Webmail
           </a>

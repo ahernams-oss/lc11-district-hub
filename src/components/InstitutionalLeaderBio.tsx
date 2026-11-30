@@ -1,5 +1,6 @@
 import { Link } from '@tanstack/react-router';
 import { BreakableText } from '@/components/BreakableText';
+import { LeaderPin } from '@/components/LeaderPin';
 import { ArrowLeft, ChevronLeft, ChevronRight, User } from 'lucide-react';
 import { useLeader } from '@/lib/leaders';
 import { useEffect, useState } from 'react';
@@ -9,6 +10,7 @@ export function InstitutionalLeaderBio({ id }: { id: string }) {
   const back = leader?.category === "idll" ? "/idll" : leader?.category === "lions_internacional" ? "/lideres-lions-internacional" : leader?.category === "area_iii" ? "/lideres-area-iii" : "/lideres-dmlc";
   const [lightbox, setLightbox] = useState<string | null>(null);
   const gallery = (leader?.gallery_urls ?? []).filter(Boolean);
+  const pin = leader?.category === 'lions_internacional' || leader?.category === 'dmlc' ? leader.pin_url : null;
   const [slide, setSlide] = useState(0);
   useEffect(() => {
     if (gallery.length <= 1) return;
@@ -31,7 +33,7 @@ export function InstitutionalLeaderBio({ id }: { id: string }) {
   }
 
   return (
-    <section className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8">
+    <section className={`mx-auto px-4 py-12 sm:px-6 lg:px-8 ${pin ? 'max-w-7xl' : 'max-w-5xl'}`}>
       <Link
         to={back}
         className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-primary"
@@ -39,7 +41,7 @@ export function InstitutionalLeaderBio({ id }: { id: string }) {
         <ArrowLeft className="h-4 w-4" /> {leader.category === 'idll' ? 'Voltar ao IDLL' : 'Voltar aos líderes'}
       </Link>
 
-      <div className="mt-6 grid gap-8 md:grid-cols-[180px_1fr]">
+      <div className={`mt-6 grid gap-8 md:grid-cols-[180px_minmax(0,1fr)] ${pin ? 'lg:grid-cols-[180px_minmax(0,1fr)_280px]' : ''}`}>
         <div className="flex flex-col items-center text-center">
           {leader.photo_url ? (
             <img
@@ -66,7 +68,7 @@ export function InstitutionalLeaderBio({ id }: { id: string }) {
           </div>
         </div>
 
-        <div>
+        <div className="min-w-0 break-words">
           {leader.role && <p className="mb-3 font-semibold text-primary"><BreakableText text={leader.role} /></p>}
           <h2 className="font-display text-xl font-bold text-foreground">{leader.category === 'idll' ? 'Currículo' : 'Biografia'}</h2>
           {leader.bio ? (
@@ -77,6 +79,7 @@ export function InstitutionalLeaderBio({ id }: { id: string }) {
             <p className="mt-3 text-muted-foreground">{leader.category === 'idll' ? 'Currículo ainda não cadastrado.' : 'Biografia ainda não cadastrada.'}</p>
           )}
         </div>
+        <LeaderPin url={pin} name={leader.name} />
       </div>
 
       {leader.message && <blockquote className="mt-8 whitespace-pre-line border-l-2 border-gold pl-4 italic"><BreakableText text={leader.message} /></blockquote>}

@@ -1,5 +1,6 @@
 import { createFileRoute, Link, useParams } from "@tanstack/react-router";
 import { BreakableText } from "@/components/BreakableText";
+import { LeaderPin } from "@/components/LeaderPin";
 import { ArrowLeft, ChevronLeft, ChevronRight, User } from "lucide-react";
 import { useLeader } from "@/lib/leaders";
 import { useEffect, useState } from "react";
@@ -9,6 +10,10 @@ export const Route = createFileRoute("/ex-governadores/$id")({
     meta: [
       { title: "Biografia do Ex-Governador — Distrito LC-11" },
       { name: "description", content: "Biografia e galeria de fotos do ex-governador." },
+      { property: "og:title", content: "Biografia do Ex-Governador — Distrito LC-11" },
+      { property: "og:description", content: "Biografia, PIN e galeria de fotos do ex-governador do Distrito LC-11." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: ExGovernadorBio,
@@ -41,7 +46,7 @@ function ExGovernadorBio() {
   }
 
   return (
-    <section className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8">
+    <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
       <Link
         to="/ex-governadores"
         className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-primary"
@@ -49,7 +54,7 @@ function ExGovernadorBio() {
         <ArrowLeft className="h-4 w-4" /> Voltar aos Ex-Governadores
       </Link>
 
-      <div className="mt-6 grid gap-8 md:grid-cols-[180px_1fr]">
+      <div className={`mt-6 grid gap-8 md:grid-cols-[180px_minmax(0,1fr)] ${leader.pin_url ? "lg:grid-cols-[180px_minmax(0,1fr)_280px]" : ""}`}>
         <div className="flex flex-col items-center text-center">
           {leader.photo_url ? (
             <img
@@ -76,7 +81,7 @@ function ExGovernadorBio() {
           </div>
         </div>
 
-        <div>
+        <div className="min-w-0 break-words">
           <h2 className="font-display text-xl font-bold text-foreground">Biografia</h2>
           {leader.bio ? (
             <div className="mt-3 whitespace-pre-line text-foreground/90 leading-relaxed">
@@ -86,6 +91,7 @@ function ExGovernadorBio() {
             <p className="mt-3 text-muted-foreground">Biografia ainda não cadastrada.</p>
           )}
         </div>
+        <LeaderPin url={leader.pin_url} name={leader.name} />
       </div>
 
       {gallery.length > 0 && (

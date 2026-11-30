@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHero } from "@/components/PageHero";
+import { LeaderPin } from "@/components/LeaderPin";
 import { Mail, Phone, Quote, ChevronLeft, ChevronRight } from "lucide-react";
 import { useEffect, useState } from "react";
 import govImg from "@/assets/governador.jpg";
@@ -12,6 +13,10 @@ export const Route = createFileRoute("/governador")({
     meta: [
       { title: "Governador do Distrito — Distrito LC-11" },
       { name: "description", content: "Conheça o Governador do Distrito LC-11." },
+      { property: "og:title", content: "Governador do Distrito — Distrito LC-11" },
+      { property: "og:description", content: "Conheça a trajetória, mensagem e PIN do Governador do Distrito LC-11." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
     links: [{ rel: "canonical", href: "/governador" }],
   }),
@@ -49,8 +54,8 @@ function Governador() {
     <>
       <PageHero eyebrow={content.eyebrow} title={content.title} description={content.description} />
 
-      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="grid gap-10 lg:grid-cols-[auto_1fr] lg:items-start">
+      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+        <div className={`grid gap-8 lg:items-start ${gov?.pin_url ? "lg:grid-cols-[minmax(0,280px)_minmax(0,1fr)_240px] xl:grid-cols-[minmax(0,320px)_minmax(0,1fr)_280px]" : "lg:grid-cols-[auto_1fr]"}`}>
           <div className="mx-auto w-full max-w-sm">
             <div className="overflow-hidden rounded-2xl border border-border shadow-elegant">
               <img src={photo} alt={name} className="h-full w-full object-cover" />
@@ -119,7 +124,7 @@ function Governador() {
           </div>
 
 
-          <div>
+          <div className="min-w-0 break-words">
             <div className="rounded-xl bg-primary p-6 text-primary-foreground shadow-card">
               <Quote className="h-8 w-8 text-gold" />
               <p className="mt-3 font-display text-xl italic leading-relaxed sm:text-2xl whitespace-pre-line">
@@ -132,6 +137,7 @@ function Governador() {
               <p className="text-muted-foreground whitespace-pre-line"><BoldText text={normalizeBreaks(bio)} /></p>
             </div>
           </div>
+          <LeaderPin url={gov?.pin_url} name={name} />
         </div>
       </section>
     </>

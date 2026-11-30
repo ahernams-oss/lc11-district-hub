@@ -242,8 +242,8 @@ function LeaderEditor() {
           )}
         </Field>
 
-        {form.category === "governador" && (
-          <Field label="PIN do Governador (logo/imagem exibida na barra superior)">
+        {(["governador", "ex_governador", "lions_internacional", "dmlc"].includes(form.category)) && (
+          <Field label="PIN">
             {form.pin_url && (
               <img src={form.pin_url} alt="" className="mb-2 h-20 w-20 rounded-md object-contain bg-surface p-1" />
             )}

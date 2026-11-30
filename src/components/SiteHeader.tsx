@@ -74,6 +74,7 @@ const documentosSubmenu = [
   { to: "/documentos/estatuto-distrito-lc-11", label: "Estatuto Distrito LC-11" },
   { to: "/documentos/estatuto-padrao-clubes", label: "Estatuto Padrão dos Clubes" },
   { to: "/documentos/regulamento-sede", label: "Regulamento da Sede" },
+  { to: "/documentos/documentos-diversos", label: "Documentos diversos" },
 ] as const;
 
 function ConexaoSubmenuItems({

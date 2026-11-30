@@ -49,6 +49,7 @@ export const DOCUMENT_CATEGORIES: { slug: string; label: string }[] = [
   { slug: "estatuto-distrito-lc-11", label: "Estatuto Distrito LC-11" },
   { slug: "estatuto-padrao-clubes", label: "Estatuto Padrão dos Clubes" },
   { slug: "regulamento-sede", label: "Regulamento da Sede" },
+  { slug: "documentos-diversos", label: "Documentos diversos" },
 ];
 
 export type DocumentCategory = {

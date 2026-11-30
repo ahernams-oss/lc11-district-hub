@@ -29,6 +29,12 @@ const rgdPages: Record<string, DocPageMeta> = Object.fromEntries(
 );
 
 const pages: Record<string, DocPageMeta> = {
+  "documentos-diversos": {
+    eyebrow: "Documentos",
+    title: "Documentos diversos",
+    description: "Arquivos e documentos diversos do Distrito LC-11 para download.",
+    category: "documentos-diversos",
+  },
   "atos-governador/al-2026-2027": {
     eyebrow: "Atos do(a) Governador(a)",
     title: "AL 2026-2027",

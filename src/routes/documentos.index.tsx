@@ -27,6 +27,7 @@ const CATEGORY_LABEL: Record<string, string> = Object.fromEntries(
 );
 
 const CATEGORY_TO_PATH: Record<string, string> = {
+  "documentos-diversos": "documentos-diversos",
   ...Object.fromEntries(TREASURY_DOCUMENTS.map((item) => [item.category, item.path])),
   "atos-governador-al-2026-2027": "atos-governador/al-2026-2027",
   "atos-governador-al-2027-2028": "atos-governador/al-2027-2028",

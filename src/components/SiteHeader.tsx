@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { Menu, X, ExternalLink, ChevronDown } from "lucide-react";
+import { Menu, X, ExternalLink, ChevronDown, Mail } from "lucide-react";
 import { cn } from "@/lib/utils";
 const lionsLogoUrl = "/lions-logo.png";
 import { useLeaders } from "@/lib/leaders";
@@ -438,6 +438,16 @@ function DesktopNav() {
       <SubpageDropdown menu="idll"><Button asChild variant="outline" className="border-2 border-primary bg-gold text-gold-foreground shadow-sm hover:bg-gold/90">
         <Link to="/idll" activeProps={{ className: "ring-2 ring-primary/30" }}>IDLL</Link>
       </Button></SubpageDropdown>
+      <a
+        href="https://webmail.lionslc11.org.br/"
+        target="_blank"
+        rel="noreferrer"
+        title="Webmail"
+        aria-label="Abrir webmail"
+        className="inline-flex items-center justify-center rounded-md border-2 border-primary bg-gold p-2 text-gold-foreground shadow-sm transition-colors hover:bg-gold/90"
+      >
+        <Mail className="h-4 w-4" />
+      </a>
     </nav>
   );
 }
@@ -772,6 +782,14 @@ export function SiteHeader() {
             <Link to="/idll" onClick={() => setOpen(false)}>IDLL</Link>
           </Button>
           <SubpageMenuLinks menu="idll" onClick={() => setOpen(false)} />
+          <a
+            href="https://webmail.lionslc11.org.br/"
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center justify-center gap-2 rounded-md border-2 border-primary bg-gold px-3 py-2 text-base font-semibold text-gold-foreground shadow-sm hover:bg-gold/90"
+          >
+            <Mail className="h-4 w-4" /> Webmail
+          </a>
           <Link
             to="/doar"
             onClick={() => setOpen(false)}

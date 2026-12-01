@@ -63,6 +63,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   head: () => ({
     meta: [
       { charSet: "utf-8" },
+      { name: "theme-color", content: "#1e3a8a" },
+      { name: "apple-mobile-web-app-title", content: "Lions LC-11" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Distrito LC-11 — Lions Clubs International" },
       { name: "description", content: "Distrito LC-11 do Lions Clubs International. Conheça nossos clubes, projetos de serviço e como participar." },
@@ -77,6 +79,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/51979c6b-dfde-43a0-ad48-065518e16c25" },
     ],
     links: [
+      { rel: "manifest", href: "/manifest.webmanifest" },
+      { rel: "apple-touch-icon", href: "/icon-180.png" },
       {
         rel: "stylesheet",
         href: appCss,

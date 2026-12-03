@@ -260,8 +260,8 @@ function DesktopNav() {
             <SubpageMenuLinks menu="clubes" />
             <BuiltinSubpageBranch parentKey="/clubes/grandes-leoes"><Link
               to="/clubes/grandes-leoes"
-              className="block px-4 py-2 text-sm text-foreground/80 hover:bg-surface hover:text-primary"
-              activeProps={{ className: "text-primary bg-surface" }}
+              className="block bg-gold px-4 py-2 text-sm font-semibold text-gold-foreground hover:bg-gold/85"
+              activeProps={{ className: "ring-2 ring-inset ring-primary" }}
             >
               Grandes Leões
             </Link></BuiltinSubpageBranch>
@@ -644,8 +644,8 @@ export function SiteHeader() {
             <BuiltinSubpageBranch parentKey="/clubes/grandes-leoes" onClick={() => setOpen(false)}><Link
               to="/clubes/grandes-leoes"
               onClick={() => setOpen(false)}
-              className="rounded-md px-3 py-2 text-sm text-foreground/80 hover:bg-surface"
-              activeProps={{ className: "text-primary bg-surface" }}
+              className="rounded-md bg-gold px-3 py-2 text-sm font-semibold text-gold-foreground hover:bg-gold/85"
+              activeProps={{ className: "ring-2 ring-inset ring-primary" }}
             >
               Grandes Leões
             </Link></BuiltinSubpageBranch>

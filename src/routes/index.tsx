@@ -280,7 +280,7 @@ function Index() {
 
 
       {/* STATS */}
-      <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8"><div className="max-w-md"><DolarLeonisticoCard /></div></div>
+      <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8"><div className="mx-auto max-w-md"><DolarLeonisticoCard /></div></div>
       <section className="border-b border-border bg-surface">
         <div className="mx-auto grid max-w-7xl grid-cols-2 gap-8 px-4 py-12 sm:px-6 lg:grid-cols-4 lg:px-8">
           {stats.map((s) => (

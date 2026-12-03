@@ -42,8 +42,8 @@ function BulkAddGrandesLeoes() {
 
   // Allow updating individual fields on a row
   function updateEntry(id: string, field: keyof Entry, value: any) {
-    setEntries(
-      entries.map((e) => (e.id === id ? { ...e, [field]: value } : e))
+    setEntries((currentEntries) =>
+      currentEntries.map((entry) => (entry.id === id ? { ...entry, [field]: value } : entry)),
     );
   }
 

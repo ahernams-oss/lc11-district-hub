@@ -48,7 +48,6 @@ const CARGOS_CLUBE = [
   "Diretor(a) Social",
   "Diretor(a) de Marketing",
   "Domador(a)",
-  "Cão Guia",
   "Diretor(a) de Membros",
   "Conselheiro(a)",
   "Membro",

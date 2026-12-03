@@ -2,7 +2,7 @@ export const MIDIAS_SUBMENU = [
   { to: "/noticias", label: "Notícias" },
   { to: "/midias/revista-lion", label: "Revista Lion" },
   { to: "/midias/publicacoes-das-assessorias", label: "Publicações das Assessorias" },
-  { to: "/midias/informe-marketing", label: "Informe Marketing" },
+  { to: "/midias/informe-marketing", label: "Informes" },
 ] as const;
 
 export const MIDIAS_CONTENT_PAGES = [
@@ -21,7 +21,7 @@ export const MIDIAS_CONTENT_PAGES = [
   {
     key: "midias-informe-marketing",
     path: "/midias/informe-marketing",
-    label: "Informe Marketing",
+    label: "Informes",
     description: "Informes, materiais e orientações de marketing do Distrito LC-11.",
   },
 ] as const;

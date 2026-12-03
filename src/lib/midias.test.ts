@@ -15,3 +15,14 @@ test("cada nova página editável usa o mesmo endereço do submenu", () => {
     MIDIAS_SUBMENU.slice(1).map((item) => item.to).join("|"),
   );
 });
+
+test("a página de informes aparece com o nome Informes", () => {
+  strictEqual(
+    MIDIAS_SUBMENU.find((item) => item.to === "/midias/informe-marketing")?.label,
+    "Informes",
+  );
+  strictEqual(
+    MIDIAS_CONTENT_PAGES.find((page) => page.key === "midias-informe-marketing")?.label,
+    "Informes",
+  );
+});

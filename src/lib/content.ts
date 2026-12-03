@@ -58,7 +58,7 @@ export const CONTENT_LABELS: Record<ContentKey, string> = {
   "parceiro-bronze": "Página Parceiro Bronze",
   "midias-revista-lion": "Mídias — Revista Lion",
   "midias-publicacoes-assessorias": "Mídias — Publicações das Assessorias",
-  "midias-informe-marketing": "Mídias — Informe Marketing",
+  "midias-informe-marketing": "Mídias — Informes",
   contato: "Fale Conosco (Contato)",
 };
 

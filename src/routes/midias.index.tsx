@@ -7,7 +7,7 @@ export const Route = createFileRoute("/midias/")({
   head: () => ({
     meta: [
       { title: "Mídias — Distrito LC-11" },
-      { name: "description", content: "Notícias, Revista Lion, publicações das Assessorias e Informe Marketing do Distrito LC-11." },
+      { name: "description", content: "Notícias, Revista Lion, publicações das Assessorias e Informes do Distrito LC-11." },
       { property: "og:title", content: "Mídias — Distrito LC-11" },
       { property: "og:description", content: "Acesse os canais de informação e publicações do Distrito LC-11." },
       { property: "og:type", content: "website" },

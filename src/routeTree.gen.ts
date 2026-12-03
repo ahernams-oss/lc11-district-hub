@@ -152,6 +152,7 @@ import { Route as ProjetosCausaSlugRouteImport } from './routes/projetos.causa.$
 import { Route as AdminEventosAnoAnoRouteImport } from './routes/admin.eventos.ano.$ano'
 import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
 import { Route as AdminRegioesIdDivisoesDivIdRouteImport } from './routes/admin.regioes.$id.divisoes.$divId'
+import { Route as ApiPublicUploadsGrandesLeoesFileRouteImport } from './routes/api/public/uploads/grandes-leoes/$file'
 import { Route as AdminRegioesIdDivisoesDivIdClubesClubIdRouteImport } from './routes/admin.regioes.$id.divisoes.$divId.clubes.$clubId'
 
 const IndexRoute = IndexRouteImport.update({
@@ -895,6 +896,12 @@ const AdminRegioesIdDivisoesDivIdRoute =
     path: '/divisoes/$divId',
     getParentRoute: () => AdminRegioesIdRoute,
   } as any)
+const ApiPublicUploadsGrandesLeoesFileRoute =
+  ApiPublicUploadsGrandesLeoesFileRouteImport.update({
+    id: '/api/public/uploads/grandes-leoes/$file',
+    path: '/api/public/uploads/grandes-leoes/$file',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const AdminRegioesIdDivisoesDivIdClubesClubIdRoute =
   AdminRegioesIdDivisoesDivIdClubesClubIdRouteImport.update({
     id: '/clubes/$clubId',
@@ -1046,6 +1053,7 @@ export interface FileRoutesByFullPath {
   '/admin/eventos/ano/$ano': typeof AdminEventosAnoAnoRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/admin/regioes/$id/divisoes/$divId': typeof AdminRegioesIdDivisoesDivIdRouteWithChildren
+  '/api/public/uploads/grandes-leoes/$file': typeof ApiPublicUploadsGrandesLeoesFileRoute
   '/admin/regioes/$id/divisoes/$divId/clubes/$clubId': typeof AdminRegioesIdDivisoesDivIdClubesClubIdRoute
 }
 export interface FileRoutesByTo {
@@ -1186,6 +1194,7 @@ export interface FileRoutesByTo {
   '/admin/eventos/ano/$ano': typeof AdminEventosAnoAnoRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/admin/regioes/$id/divisoes/$divId': typeof AdminRegioesIdDivisoesDivIdRouteWithChildren
+  '/api/public/uploads/grandes-leoes/$file': typeof ApiPublicUploadsGrandesLeoesFileRoute
   '/admin/regioes/$id/divisoes/$divId/clubes/$clubId': typeof AdminRegioesIdDivisoesDivIdClubesClubIdRoute
 }
 export interface FileRoutesById {
@@ -1333,6 +1342,7 @@ export interface FileRoutesById {
   '/admin/eventos/ano/$ano': typeof AdminEventosAnoAnoRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/admin/regioes/$id/divisoes/$divId': typeof AdminRegioesIdDivisoesDivIdRouteWithChildren
+  '/api/public/uploads/grandes-leoes/$file': typeof ApiPublicUploadsGrandesLeoesFileRoute
   '/admin/regioes/$id/divisoes/$divId/clubes/$clubId': typeof AdminRegioesIdDivisoesDivIdClubesClubIdRoute
 }
 export interface FileRouteTypes {
@@ -1481,6 +1491,7 @@ export interface FileRouteTypes {
     | '/admin/eventos/ano/$ano'
     | '/api/public/payments/webhook'
     | '/admin/regioes/$id/divisoes/$divId'
+    | '/api/public/uploads/grandes-leoes/$file'
     | '/admin/regioes/$id/divisoes/$divId/clubes/$clubId'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -1621,6 +1632,7 @@ export interface FileRouteTypes {
     | '/admin/eventos/ano/$ano'
     | '/api/public/payments/webhook'
     | '/admin/regioes/$id/divisoes/$divId'
+    | '/api/public/uploads/grandes-leoes/$file'
     | '/admin/regioes/$id/divisoes/$divId/clubes/$clubId'
   id:
     | '__root__'
@@ -1767,6 +1779,7 @@ export interface FileRouteTypes {
     | '/admin/eventos/ano/$ano'
     | '/api/public/payments/webhook'
     | '/admin/regioes/$id/divisoes/$divId'
+    | '/api/public/uploads/grandes-leoes/$file'
     | '/admin/regioes/$id/divisoes/$divId/clubes/$clubId'
   fileRoutesById: FileRoutesById
 }
@@ -1838,6 +1851,7 @@ export interface RootRouteChildren {
   ProjetosCausaSlugRoute: typeof ProjetosCausaSlugRoute
   ClubesRegiaoIndexRoute: typeof ClubesRegiaoIndexRoute
   ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
+  ApiPublicUploadsGrandesLeoesFileRoute: typeof ApiPublicUploadsGrandesLeoesFileRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -2843,6 +2857,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminRegioesIdDivisoesDivIdRouteImport
       parentRoute: typeof AdminRegioesIdRoute
     }
+    '/api/public/uploads/grandes-leoes/$file': {
+      id: '/api/public/uploads/grandes-leoes/$file'
+      path: '/api/public/uploads/grandes-leoes/$file'
+      fullPath: '/api/public/uploads/grandes-leoes/$file'
+      preLoaderRoute: typeof ApiPublicUploadsGrandesLeoesFileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/admin/regioes/$id/divisoes/$divId/clubes/$clubId': {
       id: '/admin/regioes/$id/divisoes/$divId/clubes/$clubId'
       path: '/clubes/$clubId'
@@ -3155,6 +3176,7 @@ const rootRouteChildren: RootRouteChildren = {
   ProjetosCausaSlugRoute: ProjetosCausaSlugRoute,
   ClubesRegiaoIndexRoute: ClubesRegiaoIndexRoute,
   ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,
+  ApiPublicUploadsGrandesLeoesFileRoute: ApiPublicUploadsGrandesLeoesFileRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

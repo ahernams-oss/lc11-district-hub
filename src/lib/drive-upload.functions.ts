@@ -14,13 +14,24 @@ export const uploadGrandeLeaoPhotoToDrive = createServerFn({ method: "POST" })
     if (!canEdit) throw new Error("Sem permissão");
     const lovableKey = process.env["LOVABLE_API_KEY"];
     const driveKey = process.env["GOOGLE_DRIVE_API_KEY"];
-    if (!lovableKey || !driveKey) throw new Error("Google Drive não configurado");
     const match = data.file.match(/^data:([\w/\-+.]+);base64,(.+)$/);
     if (!match || !match[1] || !match[2]) throw new Error("Formato inválido");
     const mime = match[1];
     if (!ALLOWED.includes(mime)) throw new Error("Use JPG, PNG, WEBP ou GIF.");
     const bytes = Uint8Array.from(atob(match[2]), (c) => c.charCodeAt(0));
     if (bytes.length > 15 * 1024 * 1024) throw new Error("Imagem maior que 15 MB.");
+
+    if (!lovableKey || !driveKey) {
+      // Servidor próprio (VPS): grava a foto no disco local.
+      const { mkdir, writeFile } = await import("node:fs/promises");
+      const path = await import("node:path");
+      const dir = process.env["GRANDES_LEOES_UPLOAD_DIR"] || path.resolve("uploads/grandes-leoes");
+      await mkdir(dir, { recursive: true });
+      const ext = mime === "image/jpeg" ? "jpg" : mime.split("/")[1];
+      const name = `${Date.now()}-${crypto.randomUUID()}.${ext}`;
+      await writeFile(path.join(dir, name), bytes);
+      return { url: `/api/public/uploads/grandes-leoes/${name}`, id: name };
+    }
 
     const headers = { Authorization: `Bearer ${lovableKey}`, "X-Connection-Api-Key": driveKey };
     const boundary = "lp" + crypto.randomUUID();

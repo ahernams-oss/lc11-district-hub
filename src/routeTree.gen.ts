@@ -49,6 +49,7 @@ import { Route as AdminCampanhasRouteImport } from './routes/admin.campanhas'
 import { Route as AdminClubesRouteImport } from './routes/admin.clubes'
 import { Route as AdminConexaoSolidariaRouteImport } from './routes/admin.conexao-solidaria'
 import { Route as AdminDoacoesRouteImport } from './routes/admin.doacoes'
+import { Route as AdminMidiasRouteImport } from './routes/admin.midias'
 import { Route as AdminMusicaRouteImport } from './routes/admin.musica'
 import { Route as AdminRelatoriosRouteImport } from './routes/admin.relatorios'
 import { Route as AdminSubpaginasRouteImport } from './routes/admin.subpaginas'
@@ -79,6 +80,10 @@ import { Route as GestaoNominataRouteImport } from './routes/gestao.nominata'
 import { Route as GestaoUsuariosRouteImport } from './routes/gestao.usuarios'
 import { Route as GrandesLeoesIdRouteImport } from './routes/grandes-leoes.$id'
 import { Route as LideresIdRouteImport } from './routes/lideres.$id'
+import { Route as MidiasIndexRouteImport } from './routes/midias.index'
+import { Route as MidiasInformeMarketingRouteImport } from './routes/midias.informe-marketing'
+import { Route as MidiasPublicacoesDasAssessoriasRouteImport } from './routes/midias.publicacoes-das-assessorias'
+import { Route as MidiasRevistaLionRouteImport } from './routes/midias.revista-lion'
 import { Route as NoticiasIndexRouteImport } from './routes/noticias.index'
 import { Route as NoticiasIdRouteImport } from './routes/noticias.$id'
 import { Route as PaginasSlugRouteImport } from './routes/paginas.$slug'
@@ -350,6 +355,11 @@ const AdminDoacoesRoute = AdminDoacoesRouteImport.update({
   path: '/doacoes',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminMidiasRoute = AdminMidiasRouteImport.update({
+  id: '/midias',
+  path: '/midias',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminMusicaRoute = AdminMusicaRouteImport.update({
   id: '/musica',
   path: '/musica',
@@ -499,6 +509,27 @@ const GrandesLeoesIdRoute = GrandesLeoesIdRouteImport.update({
 const LideresIdRoute = LideresIdRouteImport.update({
   id: '/lideres/$id',
   path: '/lideres/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MidiasIndexRoute = MidiasIndexRouteImport.update({
+  id: '/midias/',
+  path: '/midias/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MidiasInformeMarketingRoute = MidiasInformeMarketingRouteImport.update({
+  id: '/midias/informe-marketing',
+  path: '/midias/informe-marketing',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MidiasPublicacoesDasAssessoriasRoute =
+  MidiasPublicacoesDasAssessoriasRouteImport.update({
+    id: '/midias/publicacoes-das-assessorias',
+    path: '/midias/publicacoes-das-assessorias',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const MidiasRevistaLionRoute = MidiasRevistaLionRouteImport.update({
+  id: '/midias/revista-lion',
+  path: '/midias/revista-lion',
   getParentRoute: () => rootRouteImport,
 } as any)
 const NoticiasIndexRoute = NoticiasIndexRouteImport.update({
@@ -905,6 +936,7 @@ export interface FileRoutesByFullPath {
   '/admin/clubes': typeof AdminClubesRoute
   '/admin/conexao-solidaria': typeof AdminConexaoSolidariaRoute
   '/admin/doacoes': typeof AdminDoacoesRoute
+  '/admin/midias': typeof AdminMidiasRoute
   '/admin/musica': typeof AdminMusicaRoute
   '/admin/relatorios': typeof AdminRelatoriosRoute
   '/admin/subpaginas': typeof AdminSubpaginasRoute
@@ -929,6 +961,9 @@ export interface FileRoutesByFullPath {
   '/gestao/usuarios': typeof GestaoUsuariosRoute
   '/grandes-leoes/$id': typeof GrandesLeoesIdRoute
   '/lideres/$id': typeof LideresIdRoute
+  '/midias/informe-marketing': typeof MidiasInformeMarketingRoute
+  '/midias/publicacoes-das-assessorias': typeof MidiasPublicacoesDasAssessoriasRoute
+  '/midias/revista-lion': typeof MidiasRevistaLionRoute
   '/noticias/$id': typeof NoticiasIdRoute
   '/paginas/$slug': typeof PaginasSlugRoute
   '/projetos/$id': typeof ProjetosIdRoute
@@ -940,6 +975,7 @@ export interface FileRoutesByFullPath {
   '/eventos/': typeof EventosIndexRoute
   '/ex-governadores/': typeof ExGovernadoresIndexRoute
   '/gestao/': typeof GestaoIndexRoute
+  '/midias/': typeof MidiasIndexRoute
   '/noticias/': typeof NoticiasIndexRoute
   '/projetos/': typeof ProjetosIndexRoute
   '/admin/conteudo/$key': typeof AdminConteudoKeyRoute
@@ -1042,6 +1078,7 @@ export interface FileRoutesByTo {
   '/admin/clubes': typeof AdminClubesRoute
   '/admin/conexao-solidaria': typeof AdminConexaoSolidariaRoute
   '/admin/doacoes': typeof AdminDoacoesRoute
+  '/admin/midias': typeof AdminMidiasRoute
   '/admin/musica': typeof AdminMusicaRoute
   '/admin/relatorios': typeof AdminRelatoriosRoute
   '/admin/subpaginas': typeof AdminSubpaginasRoute
@@ -1063,6 +1100,9 @@ export interface FileRoutesByTo {
   '/gestao/usuarios': typeof GestaoUsuariosRoute
   '/grandes-leoes/$id': typeof GrandesLeoesIdRoute
   '/lideres/$id': typeof LideresIdRoute
+  '/midias/informe-marketing': typeof MidiasInformeMarketingRoute
+  '/midias/publicacoes-das-assessorias': typeof MidiasPublicacoesDasAssessoriasRoute
+  '/midias/revista-lion': typeof MidiasRevistaLionRoute
   '/noticias/$id': typeof NoticiasIdRoute
   '/paginas/$slug': typeof PaginasSlugRoute
   '/projetos/$id': typeof ProjetosIdRoute
@@ -1074,6 +1114,7 @@ export interface FileRoutesByTo {
   '/eventos': typeof EventosIndexRoute
   '/ex-governadores': typeof ExGovernadoresIndexRoute
   '/gestao': typeof GestaoIndexRoute
+  '/midias': typeof MidiasIndexRoute
   '/noticias': typeof NoticiasIndexRoute
   '/projetos': typeof ProjetosIndexRoute
   '/admin/conteudo/$key': typeof AdminConteudoKeyRoute
@@ -1180,6 +1221,7 @@ export interface FileRoutesById {
   '/admin/clubes': typeof AdminClubesRoute
   '/admin/conexao-solidaria': typeof AdminConexaoSolidariaRoute
   '/admin/doacoes': typeof AdminDoacoesRoute
+  '/admin/midias': typeof AdminMidiasRoute
   '/admin/musica': typeof AdminMusicaRoute
   '/admin/relatorios': typeof AdminRelatoriosRoute
   '/admin/subpaginas': typeof AdminSubpaginasRoute
@@ -1204,6 +1246,9 @@ export interface FileRoutesById {
   '/gestao/usuarios': typeof GestaoUsuariosRoute
   '/grandes-leoes/$id': typeof GrandesLeoesIdRoute
   '/lideres/$id': typeof LideresIdRoute
+  '/midias/informe-marketing': typeof MidiasInformeMarketingRoute
+  '/midias/publicacoes-das-assessorias': typeof MidiasPublicacoesDasAssessoriasRoute
+  '/midias/revista-lion': typeof MidiasRevistaLionRoute
   '/noticias/$id': typeof NoticiasIdRoute
   '/paginas/$slug': typeof PaginasSlugRoute
   '/projetos/$id': typeof ProjetosIdRoute
@@ -1215,6 +1260,7 @@ export interface FileRoutesById {
   '/eventos/': typeof EventosIndexRoute
   '/ex-governadores/': typeof ExGovernadoresIndexRoute
   '/gestao/': typeof GestaoIndexRoute
+  '/midias/': typeof MidiasIndexRoute
   '/noticias/': typeof NoticiasIndexRoute
   '/projetos/': typeof ProjetosIndexRoute
   '/admin/conteudo/$key': typeof AdminConteudoKeyRoute
@@ -1322,6 +1368,7 @@ export interface FileRouteTypes {
     | '/admin/clubes'
     | '/admin/conexao-solidaria'
     | '/admin/doacoes'
+    | '/admin/midias'
     | '/admin/musica'
     | '/admin/relatorios'
     | '/admin/subpaginas'
@@ -1346,6 +1393,9 @@ export interface FileRouteTypes {
     | '/gestao/usuarios'
     | '/grandes-leoes/$id'
     | '/lideres/$id'
+    | '/midias/informe-marketing'
+    | '/midias/publicacoes-das-assessorias'
+    | '/midias/revista-lion'
     | '/noticias/$id'
     | '/paginas/$slug'
     | '/projetos/$id'
@@ -1357,6 +1407,7 @@ export interface FileRouteTypes {
     | '/eventos/'
     | '/ex-governadores/'
     | '/gestao/'
+    | '/midias/'
     | '/noticias/'
     | '/projetos/'
     | '/admin/conteudo/$key'
@@ -1459,6 +1510,7 @@ export interface FileRouteTypes {
     | '/admin/clubes'
     | '/admin/conexao-solidaria'
     | '/admin/doacoes'
+    | '/admin/midias'
     | '/admin/musica'
     | '/admin/relatorios'
     | '/admin/subpaginas'
@@ -1480,6 +1532,9 @@ export interface FileRouteTypes {
     | '/gestao/usuarios'
     | '/grandes-leoes/$id'
     | '/lideres/$id'
+    | '/midias/informe-marketing'
+    | '/midias/publicacoes-das-assessorias'
+    | '/midias/revista-lion'
     | '/noticias/$id'
     | '/paginas/$slug'
     | '/projetos/$id'
@@ -1491,6 +1546,7 @@ export interface FileRouteTypes {
     | '/eventos'
     | '/ex-governadores'
     | '/gestao'
+    | '/midias'
     | '/noticias'
     | '/projetos'
     | '/admin/conteudo/$key'
@@ -1596,6 +1652,7 @@ export interface FileRouteTypes {
     | '/admin/clubes'
     | '/admin/conexao-solidaria'
     | '/admin/doacoes'
+    | '/admin/midias'
     | '/admin/musica'
     | '/admin/relatorios'
     | '/admin/subpaginas'
@@ -1620,6 +1677,9 @@ export interface FileRouteTypes {
     | '/gestao/usuarios'
     | '/grandes-leoes/$id'
     | '/lideres/$id'
+    | '/midias/informe-marketing'
+    | '/midias/publicacoes-das-assessorias'
+    | '/midias/revista-lion'
     | '/noticias/$id'
     | '/paginas/$slug'
     | '/projetos/$id'
@@ -1631,6 +1691,7 @@ export interface FileRouteTypes {
     | '/eventos/'
     | '/ex-governadores/'
     | '/gestao/'
+    | '/midias/'
     | '/noticias/'
     | '/projetos/'
     | '/admin/conteudo/$key'
@@ -1741,6 +1802,9 @@ export interface RootRouteChildren {
   ExGovernadoresIdRoute: typeof ExGovernadoresIdRoute
   GrandesLeoesIdRoute: typeof GrandesLeoesIdRoute
   LideresIdRoute: typeof LideresIdRoute
+  MidiasInformeMarketingRoute: typeof MidiasInformeMarketingRoute
+  MidiasPublicacoesDasAssessoriasRoute: typeof MidiasPublicacoesDasAssessoriasRoute
+  MidiasRevistaLionRoute: typeof MidiasRevistaLionRoute
   NoticiasIdRoute: typeof NoticiasIdRoute
   PaginasSlugRoute: typeof PaginasSlugRoute
   ProjetosIdRoute: typeof ProjetosIdRoute
@@ -1749,6 +1813,7 @@ export interface RootRouteChildren {
   ClubesIndexRoute: typeof ClubesIndexRoute
   EventosIndexRoute: typeof EventosIndexRoute
   ExGovernadoresIndexRoute: typeof ExGovernadoresIndexRoute
+  MidiasIndexRoute: typeof MidiasIndexRoute
   NoticiasIndexRoute: typeof NoticiasIndexRoute
   ProjetosIndexRoute: typeof ProjetosIndexRoute
   ApiPublicEventosRoute: typeof ApiPublicEventosRoute
@@ -2044,6 +2109,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminDoacoesRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/midias': {
+      id: '/admin/midias'
+      path: '/midias'
+      fullPath: '/admin/midias'
+      preLoaderRoute: typeof AdminMidiasRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/musica': {
       id: '/admin/musica'
       path: '/musica'
@@ -2252,6 +2324,34 @@ declare module '@tanstack/react-router' {
       path: '/lideres/$id'
       fullPath: '/lideres/$id'
       preLoaderRoute: typeof LideresIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/midias/': {
+      id: '/midias/'
+      path: '/midias'
+      fullPath: '/midias/'
+      preLoaderRoute: typeof MidiasIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/midias/informe-marketing': {
+      id: '/midias/informe-marketing'
+      path: '/midias/informe-marketing'
+      fullPath: '/midias/informe-marketing'
+      preLoaderRoute: typeof MidiasInformeMarketingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/midias/publicacoes-das-assessorias': {
+      id: '/midias/publicacoes-das-assessorias'
+      path: '/midias/publicacoes-das-assessorias'
+      fullPath: '/midias/publicacoes-das-assessorias'
+      preLoaderRoute: typeof MidiasPublicacoesDasAssessoriasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/midias/revista-lion': {
+      id: '/midias/revista-lion'
+      path: '/midias/revista-lion'
+      fullPath: '/midias/revista-lion'
+      preLoaderRoute: typeof MidiasRevistaLionRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/noticias/': {
@@ -2767,6 +2867,7 @@ interface AdminRouteChildren {
   AdminClubesRoute: typeof AdminClubesRoute
   AdminConexaoSolidariaRoute: typeof AdminConexaoSolidariaRoute
   AdminDoacoesRoute: typeof AdminDoacoesRoute
+  AdminMidiasRoute: typeof AdminMidiasRoute
   AdminMusicaRoute: typeof AdminMusicaRoute
   AdminRelatoriosRoute: typeof AdminRelatoriosRoute
   AdminSubpaginasRoute: typeof AdminSubpaginasRoute
@@ -2805,6 +2906,7 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminClubesRoute: AdminClubesRoute,
   AdminConexaoSolidariaRoute: AdminConexaoSolidariaRoute,
   AdminDoacoesRoute: AdminDoacoesRoute,
+  AdminMidiasRoute: AdminMidiasRoute,
   AdminMusicaRoute: AdminMusicaRoute,
   AdminRelatoriosRoute: AdminRelatoriosRoute,
   AdminSubpaginasRoute: AdminSubpaginasRoute,
@@ -3009,6 +3111,9 @@ const rootRouteChildren: RootRouteChildren = {
   ExGovernadoresIdRoute: ExGovernadoresIdRoute,
   GrandesLeoesIdRoute: GrandesLeoesIdRoute,
   LideresIdRoute: LideresIdRoute,
+  MidiasInformeMarketingRoute: MidiasInformeMarketingRoute,
+  MidiasPublicacoesDasAssessoriasRoute: MidiasPublicacoesDasAssessoriasRoute,
+  MidiasRevistaLionRoute: MidiasRevistaLionRoute,
   NoticiasIdRoute: NoticiasIdRoute,
   PaginasSlugRoute: PaginasSlugRoute,
   ProjetosIdRoute: ProjetosIdRoute,
@@ -3017,6 +3122,7 @@ const rootRouteChildren: RootRouteChildren = {
   ClubesIndexRoute: ClubesIndexRoute,
   EventosIndexRoute: EventosIndexRoute,
   ExGovernadoresIndexRoute: ExGovernadoresIndexRoute,
+  MidiasIndexRoute: MidiasIndexRoute,
   NoticiasIndexRoute: NoticiasIndexRoute,
   ProjetosIndexRoute: ProjetosIndexRoute,
   ApiPublicEventosRoute: ApiPublicEventosRoute,

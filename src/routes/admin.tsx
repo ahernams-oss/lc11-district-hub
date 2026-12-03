@@ -63,6 +63,7 @@ function AdminLayout() {
     { to: "/admin/regioes", label: "Regiões / Divisões / Clubes", icon: MapPin, show: true },
     { to: "/admin/clubes", label: "Gerenciar Clubes (mover)", icon: Building2, show: true },
     { to: "/admin/noticias", label: "Notícias", icon: Newspaper, show: true },
+    { to: "/admin/midias", label: "Mídias", icon: Newspaper, show: true },
     { to: "/admin/eventos", label: "Eventos", icon: Calendar, show: true },
     { to: "/admin/projetos", label: "Projetos", icon: Sparkles, show: true },
     { to: "/admin/popups", label: "Pop-ups", icon: MessageSquare, show: true },

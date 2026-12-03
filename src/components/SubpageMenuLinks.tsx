@@ -44,12 +44,13 @@ export function SubpageMenuLinks({ menu, onClick }: { menu: PageMenu; onClick?: 
   </>;
 }
 
-export function SubpageDropdown({ menu, children }: { menu: PageMenu; children: ReactNode }) {
+export function SubpageDropdown({ menu, children, additionalItems }: { menu: PageMenu; children: ReactNode; additionalItems?: ReactNode }) {
   const { data = [] } = usePublishedPages();
-  if (menu !== "eventos" && pagesForMenu(data, menu).length === 0) return children;
+  if (menu !== "eventos" && !additionalItems && pagesForMenu(data, menu).length === 0) return children;
   return <div className="group/subpage relative flex items-center">
     {children}<ChevronDown className="h-3 w-3 text-muted-foreground" />
     <div className="absolute right-0 top-full hidden max-h-96 w-64 overflow-y-auto rounded-md border border-border bg-background py-2 shadow-card group-hover/subpage:block group-focus-within/subpage:block">
+      {additionalItems}
       <SubpageMenuLinks menu={menu} />
     </div>
   </div>;

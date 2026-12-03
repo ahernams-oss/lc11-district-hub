@@ -26,6 +26,7 @@ const ALL_CARDS = [
   { to: "/admin/lideres", title: "Líderes & Ex-Governadores", desc: "Governador, Vices, GAT, Assessorias e galeria de ex-governadores.", icon: Users, requires: "panel" as const },
   { to: "/admin/regioes", title: "Regiões, Divisões e Clubes", desc: "Cadastre regiões, divisões dentro de cada região e clubes de cada divisão.", icon: MapPin, requires: "panel" as const },
   { to: "/admin/noticias", title: "Notícias", desc: "Publique e edite notícias do distrito.", icon: Newspaper, requires: "panel" as const },
+  { to: "/admin/midias", title: "Mídias", desc: "Gerencie Notícias, Revista Lion, Publicações das Assessorias e Informe Marketing.", icon: Newspaper, requires: "panel" as const },
   { to: "/admin/eventos", title: "Eventos", desc: "Calendário oficial de eventos e ações.", icon: Calendar, requires: "panel" as const },
   { to: "/admin/projetos", title: "Projetos", desc: "Projetos sociais e iniciativas em destaque.", icon: Sparkles, requires: "panel" as const },
   { to: "/admin/campanhas", title: "Campanhas de Doação", desc: "Cadastre causas específicas com meta, imagem e texto para arrecadação.", icon: HeartHandshake, requires: "panel" as const },

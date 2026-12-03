@@ -10,6 +10,7 @@ import { SubpageMenuLinks, SubpageDropdown, BuiltinSubpageBranch } from "@/compo
 import { ProtocolMenu } from "@/components/ProtocolMenu";
 import { Button } from "@/components/ui/button";
 import { TREASURY_DOCUMENTS } from "@/lib/treasury-documents";
+import { MIDIAS_SUBMENU } from "@/lib/midias";
 
 const inicioSubmenu = [
   { to: "/lions-internacional", label: "Sobre o Lions Internacional" },
@@ -123,10 +124,25 @@ function ConexaoSubmenuItems({
 }
 
 const nav = [
-  { to: "/projetos", label: "Projetos" },
-  { to: "/noticias", label: "Notícias" },
-  { to: "/eventos", label: "Eventos" },
+  { to: "/projetos", label: "Projetos", menu: "projetos" },
+  { to: "/midias", label: "Mídias", menu: "noticias" },
+  { to: "/eventos", label: "Eventos", menu: "eventos" },
 ] as const;
+
+function MidiasSubmenuItems({ mobile, onClick }: { mobile?: boolean; onClick?: (() => void) | undefined }) {
+  const className = mobile
+    ? "rounded-md px-3 py-2 text-sm text-foreground/80 hover:bg-surface"
+    : "block px-4 py-2 text-sm text-foreground/80 hover:bg-surface hover:text-primary";
+  return <>
+    {MIDIAS_SUBMENU.map((item) => (
+      <BuiltinSubpageBranch key={item.to} parentKey={item.to} onClick={onClick}>
+        <Link to={item.to} onClick={onClick} className={className} activeProps={{ className: "text-primary bg-surface" }}>
+          {item.label}
+        </Link>
+      </BuiltinSubpageBranch>
+    ))}
+  </>;
+}
 
 function DesktopNav() {
   const [inicioOpen, setInicioOpen] = useState(false);
@@ -391,7 +407,7 @@ function DesktopNav() {
       </div>
 
       {nav.map((item) => (
-        <SubpageDropdown key={item.to} menu={item.to === "/projetos" ? "projetos" : item.to === "/noticias" ? "noticias" : "eventos"}>
+        <SubpageDropdown key={item.to} menu={item.menu} {...(item.to === "/midias" ? { additionalItems: <MidiasSubmenuItems /> } : {})}>
         <Link
           to={item.to}
           className="rounded-md px-2 py-2 text-sm font-medium text-foreground/80 transition-colors hover:bg-surface hover:text-primary 2xl:px-3"
@@ -747,7 +763,10 @@ export function SiteHeader() {
             >
               {item.label}
             </Link>
-            <div className="ml-3 border-l border-border pl-3"><SubpageMenuLinks menu={item.to === "/projetos" ? "projetos" : item.to === "/noticias" ? "noticias" : "eventos"} onClick={() => setOpen(false)} /></div>
+            <div className="ml-3 flex flex-col gap-1 border-l border-border pl-3">
+              {item.to === "/midias" && <MidiasSubmenuItems mobile onClick={() => setOpen(false)} />}
+              <SubpageMenuLinks menu={item.menu} onClick={() => setOpen(false)} />
+            </div>
             </div>
           ))}
           <Link

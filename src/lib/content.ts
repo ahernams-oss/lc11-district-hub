@@ -26,6 +26,9 @@ export type ContentKey =
   | "parceiro-ouro"
   | "parceiro-prata"
   | "parceiro-bronze"
+  | "midias-revista-lion"
+  | "midias-publicacoes-assessorias"
+  | "midias-informe-marketing"
   | "contato";
 
 export const CONTENT_LABELS: Record<ContentKey, string> = {
@@ -53,6 +56,9 @@ export const CONTENT_LABELS: Record<ContentKey, string> = {
   "parceiro-ouro": "Página Parceiro Ouro",
   "parceiro-prata": "Página Parceiro Prata",
   "parceiro-bronze": "Página Parceiro Bronze",
+  "midias-revista-lion": "Mídias — Revista Lion",
+  "midias-publicacoes-assessorias": "Mídias — Publicações das Assessorias",
+  "midias-informe-marketing": "Mídias — Informe Marketing",
   contato: "Fale Conosco (Contato)",
 };
 

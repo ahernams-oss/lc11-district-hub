@@ -1,4 +1,5 @@
 import { createFileRoute, Link, useParams, redirect } from "@tanstack/react-router";
+import { useQueryClient } from "@tanstack/react-query";
 import { BreakHint } from "@/components/BreakHint";
 import { useEffect, useState } from "react";
 import { CONTENT_LABELS, type ContentKey, fetchSiteContent, saveSiteContent } from "@/lib/content";
@@ -43,6 +44,9 @@ const FIELDS: Partial<Record<ContentKey, Field[]>> = {
   "lideres-lions-internacional": LEADERSHIP_FIELDS,
   "lideres-area-iii": LEADERSHIP_FIELDS,
   "lideres-dmlc": LEADERSHIP_FIELDS,
+  "midias-revista-lion": LEADERSHIP_FIELDS,
+  "midias-publicacoes-assessorias": LEADERSHIP_FIELDS,
+  "midias-informe-marketing": LEADERSHIP_FIELDS,
   home: [
     { name: "hero_eyebrow", label: "Sobre-título (eyebrow)", type: "text" },
     { name: "hero_title", label: "Título principal", type: "textarea" },
@@ -242,6 +246,7 @@ const FIELDS: Partial<Record<ContentKey, Field[]>> = {
 
 function ContentEditor() {
   const { key } = useParams({ from: "/admin/conteudo/$key" });
+  const queryClient = useQueryClient();
   const ckey = key as ContentKey;
   const fields = FIELDS[ckey] ?? [];
   const [values, setValues] = useState<Record<string, any>>({});
@@ -262,6 +267,7 @@ function ContentEditor() {
     setMsg(null);
     try {
       await saveSiteContent(ckey, values);
+      await queryClient.invalidateQueries({ queryKey: ["site_content", ckey] });
       setMsg("Salvo com sucesso!");
     } catch (e: any) {
       setMsg("Erro: " + e.message);

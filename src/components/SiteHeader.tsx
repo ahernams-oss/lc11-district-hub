@@ -438,16 +438,6 @@ function DesktopNav() {
       <SubpageDropdown menu="idll"><Button asChild variant="outline" className="border-2 border-primary bg-gold text-gold-foreground shadow-sm hover:bg-gold/90">
         <Link to="/idll" activeProps={{ className: "ring-2 ring-primary/30" }}>IDLL</Link>
       </Button></SubpageDropdown>
-      <a
-        href="https://webmail.lionslc11.org.br/"
-        target="_blank"
-        rel="noreferrer"
-        title="Webmail"
-        aria-label="Abrir webmail"
-        className="inline-flex items-center justify-center rounded-md border-2 border-primary bg-primary p-2 text-primary-foreground shadow-sm transition-colors hover:bg-primary-deep"
-      >
-        <Mail className="h-4 w-4" />
-      </a>
     </nav>
   );
 }
@@ -542,10 +532,20 @@ export function SiteHeader() {
         </div>
       </div>
 
-      <div className="hidden border-t border-border bg-background/95 2xl:block">
+      <div className="relative hidden border-t border-border bg-background/95 2xl:block">
         <div className="mx-auto flex h-12 max-w-[1800px] items-center justify-center px-4 sm:px-6 lg:px-8">
           <DesktopNav />
         </div>
+        <a
+          href="https://webmail.lionslc11.org.br/"
+          target="_blank"
+          rel="noreferrer"
+          title="Webmail"
+          aria-label="Abrir webmail"
+          className="absolute right-4 top-1/2 inline-flex -translate-y-1/2 items-center justify-center rounded-md border-2 border-primary bg-primary p-1.5 text-primary-foreground shadow-sm transition-colors hover:bg-primary-deep lg:right-8"
+        >
+          <Mail className="h-4 w-4" />
+        </a>
       </div>
 
       <div className={cn("max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-border 2xl:hidden", open ? "block" : "hidden")}>
@@ -782,14 +782,6 @@ export function SiteHeader() {
             <Link to="/idll" onClick={() => setOpen(false)}>IDLL</Link>
           </Button>
           <SubpageMenuLinks menu="idll" onClick={() => setOpen(false)} />
-          <a
-            href="https://webmail.lionslc11.org.br/"
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center justify-center gap-2 rounded-md border-2 border-primary bg-primary px-3 py-2 text-base font-semibold text-primary-foreground shadow-sm transition-colors hover:bg-primary-deep"
-          >
-            <Mail className="h-4 w-4" /> Webmail
-          </a>
           <Link
             to="/doar"
             onClick={() => setOpen(false)}
@@ -813,6 +805,14 @@ export function SiteHeader() {
           >
             <span className="font-sitka text-sm font-semibold"><span className="font-engraved text-gold">Lion</span>PORTAL</span>
             <ExternalLink className="h-4 w-4 opacity-90 transition-opacity group-hover:opacity-100" />
+          </a>
+          <a
+            href="https://webmail.lionslc11.org.br/"
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center justify-center gap-2 rounded-md border-2 border-primary bg-primary px-3 py-2 text-base font-semibold text-primary-foreground shadow-sm transition-colors hover:bg-primary-deep"
+          >
+            <Mail className="h-4 w-4" /> Webmail
           </a>
         </nav>
       </div>

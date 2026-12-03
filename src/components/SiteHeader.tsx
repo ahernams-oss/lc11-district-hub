@@ -390,6 +390,9 @@ function DesktopNav() {
                     </Link>
                   </BuiltinSubpageBranch>
                 ))}
+                <Link to="/dolar-leonistico" className="block px-4 py-2 text-sm text-foreground/80 hover:bg-surface hover:text-primary" activeProps={{ className: "text-primary bg-surface" }}>
+                  Dólar Leonístico
+                </Link>
               </div>
             </div>
             {documentosSubmenu.map((s) => (
@@ -740,6 +743,9 @@ export function SiteHeader() {
                   </Link>
                 </BuiltinSubpageBranch>
               ))}
+              <Link to="/dolar-leonistico" onClick={() => setOpen(false)} className="rounded-md px-3 py-2 text-sm text-foreground/80 hover:bg-surface" activeProps={{ className: "text-primary bg-surface" }}>
+                Dólar Leonístico
+              </Link>
             </div>
             {documentosSubmenu.map((s) => (
               <BuiltinSubpageBranch key={s.to} parentKey={s.to} onClick={() => setOpen(false)}><Link

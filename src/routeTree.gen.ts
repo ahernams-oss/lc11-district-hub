@@ -20,6 +20,7 @@ import { Route as ConexaoSolidariaRouteImport } from './routes/conexao-solidaria
 import { Route as ContatoRouteImport } from './routes/contato'
 import { Route as DoarRouteImport } from './routes/doar'
 import { Route as DocumentosRouteImport } from './routes/documentos'
+import { Route as DolarLeonisticoRouteImport } from './routes/dolar-leonistico'
 import { Route as GatRouteImport } from './routes/gat'
 import { Route as GestaoRouteImport } from './routes/gestao'
 import { Route as GovernadorRouteImport } from './routes/governador'
@@ -206,6 +207,11 @@ const DoarRoute = DoarRouteImport.update({
 const DocumentosRoute = DocumentosRouteImport.update({
   id: '/documentos',
   path: '/documentos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DolarLeonisticoRoute = DolarLeonisticoRouteImport.update({
+  id: '/dolar-leonistico',
+  path: '/dolar-leonistico',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GatRoute = GatRouteImport.update({
@@ -908,6 +914,7 @@ export interface FileRoutesByFullPath {
   '/contato': typeof ContatoRoute
   '/doar': typeof DoarRoute
   '/documentos': typeof DocumentosRouteWithChildren
+  '/dolar-leonistico': typeof DolarLeonisticoRoute
   '/gat': typeof GatRoute
   '/gestao': typeof GestaoRouteWithChildren
   '/governador': typeof GovernadorRoute
@@ -1051,6 +1058,7 @@ export interface FileRoutesByTo {
   '/conexao-solidaria': typeof ConexaoSolidariaRoute
   '/contato': typeof ContatoRoute
   '/doar': typeof DoarRoute
+  '/dolar-leonistico': typeof DolarLeonisticoRoute
   '/gat': typeof GatRoute
   '/governador': typeof GovernadorRoute
   '/historia': typeof HistoriaRoute
@@ -1193,6 +1201,7 @@ export interface FileRoutesById {
   '/contato': typeof ContatoRoute
   '/doar': typeof DoarRoute
   '/documentos': typeof DocumentosRouteWithChildren
+  '/dolar-leonistico': typeof DolarLeonisticoRoute
   '/gat': typeof GatRoute
   '/gestao': typeof GestaoRouteWithChildren
   '/governador': typeof GovernadorRoute
@@ -1340,6 +1349,7 @@ export interface FileRouteTypes {
     | '/contato'
     | '/doar'
     | '/documentos'
+    | '/dolar-leonistico'
     | '/gat'
     | '/gestao'
     | '/governador'
@@ -1483,6 +1493,7 @@ export interface FileRouteTypes {
     | '/conexao-solidaria'
     | '/contato'
     | '/doar'
+    | '/dolar-leonistico'
     | '/gat'
     | '/governador'
     | '/historia'
@@ -1624,6 +1635,7 @@ export interface FileRouteTypes {
     | '/contato'
     | '/doar'
     | '/documentos'
+    | '/dolar-leonistico'
     | '/gat'
     | '/gestao'
     | '/governador'
@@ -1770,6 +1782,7 @@ export interface RootRouteChildren {
   ContatoRoute: typeof ContatoRoute
   DoarRoute: typeof DoarRoute
   DocumentosRoute: typeof DocumentosRouteWithChildren
+  DolarLeonisticoRoute: typeof DolarLeonisticoRoute
   GatRoute: typeof GatRoute
   GestaoRoute: typeof GestaoRouteWithChildren
   GovernadorRoute: typeof GovernadorRoute
@@ -1904,6 +1917,13 @@ declare module '@tanstack/react-router' {
       path: '/documentos'
       fullPath: '/documentos'
       preLoaderRoute: typeof DocumentosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dolar-leonistico': {
+      id: '/dolar-leonistico'
+      path: '/dolar-leonistico'
+      fullPath: '/dolar-leonistico'
+      preLoaderRoute: typeof DolarLeonisticoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/gat': {
@@ -3079,6 +3099,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContatoRoute: ContatoRoute,
   DoarRoute: DoarRoute,
   DocumentosRoute: DocumentosRouteWithChildren,
+  DolarLeonisticoRoute: DolarLeonisticoRoute,
   GatRoute: GatRoute,
   GestaoRoute: GestaoRouteWithChildren,
   GovernadorRoute: GovernadorRoute,

@@ -20,3 +20,4 @@
 - Share protocol topic definitions between desktop/mobile nested navigation and the un-nested dynamic topic route; preserve the existing protocol overview URL and avoid inventing unpublished content.
 - Keep protocol topic copy in `site_content` under one shared key prefix, with an explicit publication flag, so the panel list, the public topic pages and the report export all read the same rows and unpublished text never reaches the site.
 - Persist protocol submenu removal in each topic's `site_content` row and filter it through the shared menu helper; restrict removal to catalogued topic slugs so overview and main navigation remain immutable.
+- Dólar Leonístico is read from the latest PDF on the Lions exchange-rates page via Firecrawl (the page blocks direct server fetches); refresh on visit at most every 6 h instead of a cron, and store each month by PDF URL.

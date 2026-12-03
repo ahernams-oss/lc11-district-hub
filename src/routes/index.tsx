@@ -13,6 +13,7 @@ import juventudeImg from "@/assets/cause-juventude.jpg";
 import saudeMentalImg from "@/assets/cause-saude-mental.jpg";
 import { useSiteContent } from "@/lib/content";
 import { useLeaders } from "@/lib/leaders";
+import { DolarLeonisticoCard } from "@/components/DolarLeonisticoCard";
 import { SiteMusicPlayer } from "@/components/SiteMusicPlayer";
 import { BoldText, BreakableText, normalizeBreaks } from "@/components/BreakableText";
 
@@ -279,6 +280,7 @@ function Index() {
 
 
       {/* STATS */}
+      <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8"><div className="max-w-md"><DolarLeonisticoCard /></div></div>
       <section className="border-b border-border bg-surface">
         <div className="mx-auto grid max-w-7xl grid-cols-2 gap-8 px-4 py-12 sm:px-6 lg:grid-cols-4 lg:px-8">
           {stats.map((s) => (

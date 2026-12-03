@@ -1,17 +1,26 @@
 import { brazilRate, latestPdfLink, LIONS_EXCHANGE_PAGE } from "./dolar-leonistico";
 
 const GATEWAY = "https://connector-gateway.lovable.dev/firecrawl/v2";
+const FIRECRAWL_DIRECT = "https://api.firecrawl.dev/v2";
 const CHECK_EVERY_MS = 6 * 60 * 60 * 1000;
 
 async function scrape(url: string): Promise<string> {
   const lovable = process.env["LOVABLE_API_KEY"];
   const fc = process.env["FIRECRAWL_API_KEY"];
-  if (!lovable || !fc) throw new Error("Firecrawl não configurado");
-  const res = await fetch(`${GATEWAY}/scrape`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json", Authorization: `Bearer ${lovable}`, "X-Connection-Api-Key": fc },
-    body: JSON.stringify({ url, formats: ["markdown"], maxAge: 0 }),
-  });
+  if (!fc) throw new Error("Firecrawl não configurado");
+  const body = JSON.stringify({ url, formats: ["markdown"], maxAge: 0 });
+  // With LOVABLE_API_KEY use the Lovable gateway; on a self-hosted server call Firecrawl directly.
+  const res = lovable
+    ? await fetch(`${GATEWAY}/scrape`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${lovable}`, "X-Connection-Api-Key": fc },
+        body,
+      })
+    : await fetch(`${FIRECRAWL_DIRECT}/scrape`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${fc}` },
+        body,
+      });
   if (!res.ok) throw new Error(`Firecrawl [${res.status}]: ${(await res.text()).slice(0, 300)}`);
   const json = (await res.json()) as { data?: { markdown?: string } };
   return json.data?.markdown ?? "";

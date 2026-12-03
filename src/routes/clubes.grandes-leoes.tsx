@@ -151,7 +151,7 @@ function GrandesLeoes() {
                         <img
                           src={fig.photo_url}
                           alt={fig.name}
-                          className="h-40 w-40 shrink-0 rounded-full object-cover ring-4 ring-primary/20 shadow-md"
+                          className="h-[184px] w-[184px] shrink-0 rounded-full object-cover ring-4 ring-gold shadow-md"
                         />
                       ) : (
                         <div className="rounded-full bg-background h-24 w-24 flex items-center justify-center shadow-sm shrink-0">

@@ -105,7 +105,7 @@ export function SiteFooter() {
         <div>
           <h4 className="text-xs font-semibold uppercase tracking-wider text-gold">Contato</h4>
           <ul className="mt-3 space-y-2 text-xs opacity-90">
-            <li className="flex items-center gap-2"><Mail className="h-3.5 w-3.5" /><span>contato@distritolc11.org</span></li>
+            <li className="flex items-center gap-2"><Mail className="h-3.5 w-3.5" /><span>lionslc11@lionslc11.org.br</span></li>
             <li>Sede do Distrito LC-11</li>
             <li>Brasil</li>
           </ul>

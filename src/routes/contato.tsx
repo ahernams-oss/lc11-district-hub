@@ -23,7 +23,7 @@ const DEFAULTS = {
   eyebrow: "Fale conosco",
   title: "Estamos prontos para receber você.",
   description: "Tire dúvidas, conheça melhor o trabalho dos Leões ou descubra como participar.",
-  email: "contato@distritolc11.org",
+  email: "lionslc11@lionslc11.org.br",
   phone: "(00) 0000-0000",
   address: "Endereço da sede — Cidade, Estado",
   form_title: "Envie sua mensagem",

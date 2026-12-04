@@ -2,7 +2,9 @@ import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { z } from "zod";
 
-const FIVE_YEARS = 60 * 60 * 24 * 365 * 5;
+// Stored links expire quickly; downloads request a fresh short-lived link via getDocumentDownloadUrl.
+const STORED_LINK_TTL = 60 * 60;
+const DOWNLOAD_LINK_TTL = 60;
 
 const ALLOWED_MIME = [
   "application/pdf",
@@ -50,9 +52,42 @@ export const uploadDocumentFile = createServerFn({ method: "POST" })
 
     const { data: signed, error: signErr } = await supabaseAdmin.storage
       .from("site-images")
-      .createSignedUrl(path, FIVE_YEARS);
+      .createSignedUrl(path, STORED_LINK_TTL);
     if (signErr || !signed?.signedUrl) {
       throw new Error("Falha ao obter URL do arquivo");
     }
+    return { url: signed.signedUrl };
+  });
+
+/** Extract the site-images object path from a stored storage URL. */
+function storagePathFromUrl(url: string): string | null {
+  try {
+    const m = new URL(url).pathname.match(/\/storage\/v1\/object\/(?:sign|public)\/site-images\/(.+)$/);
+    return m?.[1] ? decodeURIComponent(m[1]) : null;
+  } catch { return null; }
+}
+
+/** Fresh short-lived download link, checked against the caller's document access (RLS). */
+export const getDocumentDownloadUrl = createServerFn({ method: "POST" })
+  .inputValidator(z.object({ id: z.string().uuid() }))
+  .handler(async ({ data }) => {
+    const { getRequest } = await import("@tanstack/react-start/server");
+    const { createClient } = await import("@supabase/supabase-js");
+    const auth = getRequest()?.headers.get("authorization") ?? "";
+    const url = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL!;
+    const key = process.env.SUPABASE_PUBLISHABLE_KEY || process.env.VITE_SUPABASE_PUBLISHABLE_KEY!;
+    const client = createClient(url, key, {
+      global: auth.startsWith("Bearer ") ? { headers: { Authorization: auth } } : {},
+      auth: { persistSession: false, autoRefreshToken: false },
+    });
+    const { data: doc } = await client.from("documents").select("file_url").eq("id", data.id).maybeSingle();
+    const path = doc?.file_url ? storagePathFromUrl(doc.file_url) : null;
+    if (!path) throw new Error("Documento indisponível ou acesso negado.");
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const name = path.split("/").pop()?.replace(/^\d+-/, "") || "documento";
+    const { data: signed, error } = await supabaseAdmin.storage
+      .from("site-images")
+      .createSignedUrl(path, DOWNLOAD_LINK_TTL, { download: name });
+    if (error || !signed?.signedUrl) throw new Error("Falha ao preparar o download.");
     return { url: signed.signedUrl };
   });

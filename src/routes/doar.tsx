@@ -45,7 +45,6 @@ function Doar() {
   const [plano, setPlano] = useState("apoio_mensal_50");
   const [campanhaId, setCampanhaId] = useState<string>("");
   const [checkout, setCheckout] = useState<CheckoutConfig | null>(null);
-  const [portalEmail, setPortalEmail] = useState("");
   const [portalLoading, setPortalLoading] = useState(false);
   const [portalErro, setPortalErro] = useState<string | null>(null);
 
@@ -66,7 +65,6 @@ function Doar() {
     try {
       const result = await createSupporterPortalSession({
         data: {
-          email: portalEmail,
           returnUrl: window.location.href,
           environment: getStripeEnvironment(),
         },
@@ -74,7 +72,8 @@ function Doar() {
       if ("error" in result) throw new Error(result.error);
       window.open(result.url, "_blank", "noopener,noreferrer");
     } catch (e) {
-      setPortalErro(e instanceof Error ? e.message : "Não foi possível abrir o portal.");
+      const msg = e instanceof Error ? e.message : "";
+      setPortalErro(msg.startsWith("Unauthorized") ? "Entre com sua conta para gerenciar seu apoio." : msg || "Não foi possível abrir o portal.");
     } finally {
       setPortalLoading(false);
     }
@@ -116,16 +115,12 @@ function Doar() {
               <Repeat className="h-8 w-8 text-gold" />
               <h3 className="mt-4 font-display text-lg font-bold">Já é apoiador mensal?</h3>
               <p className="mt-2 text-sm text-muted-foreground">Altere o valor, atualize o cartão ou encerre seu apoio quando quiser.</p>
-              <input
-                type="email"
-                value={portalEmail}
-                onChange={(e) => setPortalEmail(e.target.value)}
-                placeholder="seu@email.com"
-                className="mt-3 w-full rounded-md border border-border bg-background px-3 py-2 text-sm"
-              />
+              <p className="mt-2 text-xs text-muted-foreground">
+                Por segurança, <Link to="/acesso" className="underline">entre com sua conta</Link> usando o mesmo e-mail do apoio.
+              </p>
               <Button
                 onClick={abrirPortal}
-                disabled={portalLoading || !portalEmail}
+                disabled={portalLoading}
                 className="mt-2 inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground disabled:opacity-50"
               >
                 {portalLoading && <Loader2 className="h-4 w-4 animate-spin" />}

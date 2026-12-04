@@ -1,5 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import Stripe from "stripe";
+import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { type StripeEnv, createStripeClient, getStripeErrorMessage } from "@/lib/stripe.server";
 
 import { isValidDonationAmount } from "@/lib/donation-flow";
@@ -194,16 +195,24 @@ export const createEventRegistrationCheckout = createServerFn({ method: "POST" }
 
 /** Portal do apoiador: alterar valor, atualizar cartão ou cancelar o apoio mensal. */
 export const createSupporterPortalSession = createServerFn({ method: "POST" })
-  .inputValidator((data: { email: string; returnUrl: string; environment: StripeEnv }) => {
-    if (!data.email || !data.email.includes("@")) throw new Error("Informe um e-mail válido");
-    return data;
+  .middleware([requireSupabaseAuth])
+  .inputValidator((data: { returnUrl: string; environment: StripeEnv }) => {
+    if (typeof data?.returnUrl !== "string") throw new Error("Dados inválidos");
+    if (data.environment !== "sandbox" && data.environment !== "live") throw new Error("Ambiente inválido");
+    return { returnUrl: data.returnUrl, environment: data.environment };
   })
-  .handler(async ({ data }): Promise<{ url: string } | { error: string }> => {
+  .handler(async ({ data, context }): Promise<{ url: string } | { error: string }> => {
     try {
+      // The Stripe customer is chosen only by the signed-in account's verified e-mail.
+      const { data: userData, error: userError } = await context.supabase.auth.getUser();
+      const email = userData?.user?.email;
+      if (userError || !email || !userData.user.email_confirmed_at) {
+        return { error: "Entre com uma conta de e-mail confirmado para gerenciar seu apoio." };
+      }
       const stripe = createStripeClient(data.environment);
-      const customers = await stripe.customers.list({ email: data.email, limit: 1 });
+      const customers = await stripe.customers.list({ email, limit: 1 });
       if (!customers.data.length) {
-        return { error: "Não encontramos nenhum apoio mensal com este e-mail." };
+        return { error: "Não encontramos nenhum apoio mensal vinculado à sua conta." };
       }
       const portal = await stripe.billingPortal.sessions.create({
         customer: customers.data[0].id,

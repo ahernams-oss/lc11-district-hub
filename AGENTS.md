@@ -1,4 +1,5 @@
 # Architecture
+- Render public Cartaz da Paz text with the shared BreakableText formatter, preserving raw administrative input; this keeps bold and line breaks consistent without interpreting HTML.
 - Share the biography PIN display across governor, former governor and supported institutional leader pages, using each leader's existing pin_url so uploads and public display stay linked.
 - Keep the publication-only role separate from general panel access in database policies; share its route and upload scope, and validate privileged actions against the caller's authenticated role rows.
 

@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight, Download, X } from "lucide-react";
 import { useSiteContent } from "@/lib/content";
 import { CARTAZ_DA_PAZ_KEY, CARTAZ_DEFAULTS, type CartazContent } from "@/lib/cartaz-da-paz";
+import { BreakableText } from "@/components/BreakableText";
 
 export const Route = createFileRoute("/midias/cartaz-da-paz")({
   head: () => ({
@@ -41,7 +42,7 @@ function CartazDaPazPage() {
     <main className="mx-auto max-w-7xl px-4 py-10">
       <h1 className="font-display text-3xl font-bold text-primary">Cartaz da Paz</h1>
       {content.intro ? (
-        <p className="mt-3 max-w-3xl whitespace-pre-line text-muted-foreground">{content.intro}</p>
+        <p className="mt-3 max-w-3xl whitespace-pre-line text-muted-foreground"><BreakableText text={content.intro} /></p>
       ) : null}
 
       {images.length === 0 ? (
@@ -55,9 +56,9 @@ function CartazDaPazPage() {
               </button>
               {(img.title || img.author || img.club || img.year) && (
                 <figcaption className="space-y-0.5 p-3 text-sm">
-                  {img.title && <p className="font-semibold text-foreground">{img.title}</p>}
-                  {img.author && <p className="text-muted-foreground">{img.author}</p>}
-                  {(img.club || img.year) && <p className="text-xs text-muted-foreground">{[img.club, img.year].filter(Boolean).join(" · ")}</p>}
+                  {img.title && <p className="font-semibold text-foreground"><BreakableText text={img.title} /></p>}
+                  {img.author && <p className="text-muted-foreground"><BreakableText text={img.author} /></p>}
+                  {(img.club || img.year) && <p className="text-xs text-muted-foreground"><BreakableText text={[img.club, img.year].filter(Boolean).join(" · ")} /></p>}
                 </figcaption>
               )}
             </figure>
@@ -68,7 +69,7 @@ function CartazDaPazPage() {
       {current && open !== null && (
         <div role="dialog" aria-modal="true" aria-label="Cartaz ampliado" className="fixed inset-0 z-[100] flex flex-col bg-foreground/95 p-4" onClick={() => setOpen(null)}>
           <div className="flex items-center justify-between gap-3 text-background" onClick={(e) => e.stopPropagation()}>
-            <p className="min-w-0 truncate text-sm">{current.title || `Cartaz ${open + 1}`} <span className="opacity-60">({open + 1}/{images.length})</span></p>
+            <p className="min-w-0 truncate text-sm"><BreakableText text={current.title || `Cartaz ${open + 1}`} /> <span className="opacity-60">({open + 1}/{images.length})</span></p>
             <div className="flex shrink-0 gap-2">
               <a href={current.url} download target="_self" className="rounded-md p-2 hover:bg-background/10" aria-label="Baixar imagem"><Download className="h-5 w-5" /></a>
               <button type="button" onClick={() => setOpen(null)} className="rounded-md p-2 hover:bg-background/10" aria-label="Fechar"><X className="h-5 w-5" /></button>

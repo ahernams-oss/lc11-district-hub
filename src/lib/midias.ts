@@ -3,7 +3,10 @@ export const MIDIAS_SUBMENU = [
   { to: "/midias/revista-lion", label: "Revista Lion" },
   { to: "/midias/publicacoes-das-assessorias", label: "Publicações das Assessorias" },
   { to: "/midias/informe-marketing", label: "Informes" },
+  { to: "/midias/cartaz-da-paz", label: "Cartaz da Paz" },
 ] as const;
+
+export const CARTAZ_DA_PAZ_KEY = "midias-cartaz-da-paz" as const;
 
 export const MIDIAS_CONTENT_PAGES = [
   {

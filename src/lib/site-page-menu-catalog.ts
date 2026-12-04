@@ -12,7 +12,7 @@ export interface BuiltinParent { key: string; label: string; menu: PageMenu }
 const group = (menu: PageMenu, items: [string, string][]): BuiltinParent[] => items.map(([key, label]) => ({ key, label, menu }));
 export const BUILTIN_PARENTS: BuiltinParent[] = [
   ...group('documentos', [['/documentos/documentos-diversos', 'Documentos diversos']]),
-  ...group('noticias', [['/noticias', 'Notícias'], ['/midias/revista-lion', 'Revista Lion'], ['/midias/publicacoes-das-assessorias', 'Publicações das Assessorias'], ['/midias/informe-marketing', 'Informes']]),
+  ...group('noticias', [['/noticias', 'Notícias'], ['/midias/revista-lion', 'Revista Lion'], ['/midias/publicacoes-das-assessorias', 'Publicações das Assessorias'], ['/midias/informe-marketing', 'Informes'], ['/midias/cartaz-da-paz', 'Cartaz da Paz']]),
   ...group('inicio', [['/lions-internacional', 'Sobre o Lions Internacional'], ['/sobre', 'Sobre o Distrito LC-11'], ['/historia', 'Nossa História']]),
   ...group('lideres', [['/governador', 'Governador'], ['/vice-governador-1', '1º Vice-Governador'], ['/vice-governador-2', '2º Vice-Governador'], ['/ex-governadores', 'Galeria de Ex-Governadores'], ['/secretario', 'Secretário Distrital'], ['/tesoureiro', 'Tesoureiro Distrital'], ['/gat', 'GAT'], ['/assessoria', 'Assessorias'], ['/lideres-lions-internacional', 'Líderes Lions Internacional'], ['/lideres-area-iii', 'Líderes Área III'], ['/lideres-dmlc', 'Líderes DMLC']]),
   ...group('clubes', [['/clubes/grandes-leoes', 'Grandes Leões'], ['/clubes', 'Geral'], ['/clubes/es', 'Clubes do ES'], ['/clubes/rj', 'Clubes do RJ'], ...['a','b','c','d','e','f'].map((region): [string,string] => [`/clubes/regiao/${region}`, `Região ${region.toUpperCase()}`])]),

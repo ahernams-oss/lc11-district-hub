@@ -47,6 +47,7 @@ import { Route as ViceGovernador2RouteImport } from './routes/vice-governador-2'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as AdminAuditoriaRouteImport } from './routes/admin.auditoria'
 import { Route as AdminCampanhasRouteImport } from './routes/admin.campanhas'
+import { Route as AdminCartazDaPazRouteImport } from './routes/admin.cartaz-da-paz'
 import { Route as AdminClubesRouteImport } from './routes/admin.clubes'
 import { Route as AdminConexaoSolidariaRouteImport } from './routes/admin.conexao-solidaria'
 import { Route as AdminDoacoesRouteImport } from './routes/admin.doacoes'
@@ -82,6 +83,7 @@ import { Route as GestaoUsuariosRouteImport } from './routes/gestao.usuarios'
 import { Route as GrandesLeoesIdRouteImport } from './routes/grandes-leoes.$id'
 import { Route as LideresIdRouteImport } from './routes/lideres.$id'
 import { Route as MidiasIndexRouteImport } from './routes/midias.index'
+import { Route as MidiasCartazDaPazRouteImport } from './routes/midias.cartaz-da-paz'
 import { Route as MidiasInformeMarketingRouteImport } from './routes/midias.informe-marketing'
 import { Route as MidiasPublicacoesDasAssessoriasRouteImport } from './routes/midias.publicacoes-das-assessorias'
 import { Route as MidiasRevistaLionRouteImport } from './routes/midias.revista-lion'
@@ -347,6 +349,11 @@ const AdminCampanhasRoute = AdminCampanhasRouteImport.update({
   path: '/campanhas',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminCartazDaPazRoute = AdminCartazDaPazRouteImport.update({
+  id: '/cartaz-da-paz',
+  path: '/cartaz-da-paz',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminClubesRoute = AdminClubesRouteImport.update({
   id: '/clubes',
   path: '/clubes',
@@ -521,6 +528,11 @@ const LideresIdRoute = LideresIdRouteImport.update({
 const MidiasIndexRoute = MidiasIndexRouteImport.update({
   id: '/midias/',
   path: '/midias/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MidiasCartazDaPazRoute = MidiasCartazDaPazRouteImport.update({
+  id: '/midias/cartaz-da-paz',
+  path: '/midias/cartaz-da-paz',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MidiasInformeMarketingRoute = MidiasInformeMarketingRouteImport.update({
@@ -947,6 +959,7 @@ export interface FileRoutesByFullPath {
   '/vice-governador-2': typeof ViceGovernador2Route
   '/admin/auditoria': typeof AdminAuditoriaRoute
   '/admin/campanhas': typeof AdminCampanhasRoute
+  '/admin/cartaz-da-paz': typeof AdminCartazDaPazRoute
   '/admin/clubes': typeof AdminClubesRoute
   '/admin/conexao-solidaria': typeof AdminConexaoSolidariaRoute
   '/admin/doacoes': typeof AdminDoacoesRoute
@@ -975,6 +988,7 @@ export interface FileRoutesByFullPath {
   '/gestao/usuarios': typeof GestaoUsuariosRoute
   '/grandes-leoes/$id': typeof GrandesLeoesIdRoute
   '/lideres/$id': typeof LideresIdRoute
+  '/midias/cartaz-da-paz': typeof MidiasCartazDaPazRoute
   '/midias/informe-marketing': typeof MidiasInformeMarketingRoute
   '/midias/publicacoes-das-assessorias': typeof MidiasPublicacoesDasAssessoriasRoute
   '/midias/revista-lion': typeof MidiasRevistaLionRoute
@@ -1091,6 +1105,7 @@ export interface FileRoutesByTo {
   '/vice-governador-2': typeof ViceGovernador2Route
   '/admin/auditoria': typeof AdminAuditoriaRoute
   '/admin/campanhas': typeof AdminCampanhasRoute
+  '/admin/cartaz-da-paz': typeof AdminCartazDaPazRoute
   '/admin/clubes': typeof AdminClubesRoute
   '/admin/conexao-solidaria': typeof AdminConexaoSolidariaRoute
   '/admin/doacoes': typeof AdminDoacoesRoute
@@ -1116,6 +1131,7 @@ export interface FileRoutesByTo {
   '/gestao/usuarios': typeof GestaoUsuariosRoute
   '/grandes-leoes/$id': typeof GrandesLeoesIdRoute
   '/lideres/$id': typeof LideresIdRoute
+  '/midias/cartaz-da-paz': typeof MidiasCartazDaPazRoute
   '/midias/informe-marketing': typeof MidiasInformeMarketingRoute
   '/midias/publicacoes-das-assessorias': typeof MidiasPublicacoesDasAssessoriasRoute
   '/midias/revista-lion': typeof MidiasRevistaLionRoute
@@ -1236,6 +1252,7 @@ export interface FileRoutesById {
   '/vice-governador-2': typeof ViceGovernador2Route
   '/admin/auditoria': typeof AdminAuditoriaRoute
   '/admin/campanhas': typeof AdminCampanhasRoute
+  '/admin/cartaz-da-paz': typeof AdminCartazDaPazRoute
   '/admin/clubes': typeof AdminClubesRoute
   '/admin/conexao-solidaria': typeof AdminConexaoSolidariaRoute
   '/admin/doacoes': typeof AdminDoacoesRoute
@@ -1264,6 +1281,7 @@ export interface FileRoutesById {
   '/gestao/usuarios': typeof GestaoUsuariosRoute
   '/grandes-leoes/$id': typeof GrandesLeoesIdRoute
   '/lideres/$id': typeof LideresIdRoute
+  '/midias/cartaz-da-paz': typeof MidiasCartazDaPazRoute
   '/midias/informe-marketing': typeof MidiasInformeMarketingRoute
   '/midias/publicacoes-das-assessorias': typeof MidiasPublicacoesDasAssessoriasRoute
   '/midias/revista-lion': typeof MidiasRevistaLionRoute
@@ -1385,6 +1403,7 @@ export interface FileRouteTypes {
     | '/vice-governador-2'
     | '/admin/auditoria'
     | '/admin/campanhas'
+    | '/admin/cartaz-da-paz'
     | '/admin/clubes'
     | '/admin/conexao-solidaria'
     | '/admin/doacoes'
@@ -1413,6 +1432,7 @@ export interface FileRouteTypes {
     | '/gestao/usuarios'
     | '/grandes-leoes/$id'
     | '/lideres/$id'
+    | '/midias/cartaz-da-paz'
     | '/midias/informe-marketing'
     | '/midias/publicacoes-das-assessorias'
     | '/midias/revista-lion'
@@ -1529,6 +1549,7 @@ export interface FileRouteTypes {
     | '/vice-governador-2'
     | '/admin/auditoria'
     | '/admin/campanhas'
+    | '/admin/cartaz-da-paz'
     | '/admin/clubes'
     | '/admin/conexao-solidaria'
     | '/admin/doacoes'
@@ -1554,6 +1575,7 @@ export interface FileRouteTypes {
     | '/gestao/usuarios'
     | '/grandes-leoes/$id'
     | '/lideres/$id'
+    | '/midias/cartaz-da-paz'
     | '/midias/informe-marketing'
     | '/midias/publicacoes-das-assessorias'
     | '/midias/revista-lion'
@@ -1673,6 +1695,7 @@ export interface FileRouteTypes {
     | '/vice-governador-2'
     | '/admin/auditoria'
     | '/admin/campanhas'
+    | '/admin/cartaz-da-paz'
     | '/admin/clubes'
     | '/admin/conexao-solidaria'
     | '/admin/doacoes'
@@ -1701,6 +1724,7 @@ export interface FileRouteTypes {
     | '/gestao/usuarios'
     | '/grandes-leoes/$id'
     | '/lideres/$id'
+    | '/midias/cartaz-da-paz'
     | '/midias/informe-marketing'
     | '/midias/publicacoes-das-assessorias'
     | '/midias/revista-lion'
@@ -1828,6 +1852,7 @@ export interface RootRouteChildren {
   ExGovernadoresIdRoute: typeof ExGovernadoresIdRoute
   GrandesLeoesIdRoute: typeof GrandesLeoesIdRoute
   LideresIdRoute: typeof LideresIdRoute
+  MidiasCartazDaPazRoute: typeof MidiasCartazDaPazRoute
   MidiasInformeMarketingRoute: typeof MidiasInformeMarketingRoute
   MidiasPublicacoesDasAssessoriasRoute: typeof MidiasPublicacoesDasAssessoriasRoute
   MidiasRevistaLionRoute: typeof MidiasRevistaLionRoute
@@ -2122,6 +2147,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminCampanhasRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/cartaz-da-paz': {
+      id: '/admin/cartaz-da-paz'
+      path: '/cartaz-da-paz'
+      fullPath: '/admin/cartaz-da-paz'
+      preLoaderRoute: typeof AdminCartazDaPazRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/clubes': {
       id: '/admin/clubes'
       path: '/clubes'
@@ -2365,6 +2397,13 @@ declare module '@tanstack/react-router' {
       path: '/midias'
       fullPath: '/midias/'
       preLoaderRoute: typeof MidiasIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/midias/cartaz-da-paz': {
+      id: '/midias/cartaz-da-paz'
+      path: '/midias/cartaz-da-paz'
+      fullPath: '/midias/cartaz-da-paz'
+      preLoaderRoute: typeof MidiasCartazDaPazRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/midias/informe-marketing': {
@@ -2905,6 +2944,7 @@ const AdminRegioesIdRouteWithChildren = AdminRegioesIdRoute._addFileChildren(
 interface AdminRouteChildren {
   AdminAuditoriaRoute: typeof AdminAuditoriaRoute
   AdminCampanhasRoute: typeof AdminCampanhasRoute
+  AdminCartazDaPazRoute: typeof AdminCartazDaPazRoute
   AdminClubesRoute: typeof AdminClubesRoute
   AdminConexaoSolidariaRoute: typeof AdminConexaoSolidariaRoute
   AdminDoacoesRoute: typeof AdminDoacoesRoute
@@ -2944,6 +2984,7 @@ interface AdminRouteChildren {
 const AdminRouteChildren: AdminRouteChildren = {
   AdminAuditoriaRoute: AdminAuditoriaRoute,
   AdminCampanhasRoute: AdminCampanhasRoute,
+  AdminCartazDaPazRoute: AdminCartazDaPazRoute,
   AdminClubesRoute: AdminClubesRoute,
   AdminConexaoSolidariaRoute: AdminConexaoSolidariaRoute,
   AdminDoacoesRoute: AdminDoacoesRoute,
@@ -3153,6 +3194,7 @@ const rootRouteChildren: RootRouteChildren = {
   ExGovernadoresIdRoute: ExGovernadoresIdRoute,
   GrandesLeoesIdRoute: GrandesLeoesIdRoute,
   LideresIdRoute: LideresIdRoute,
+  MidiasCartazDaPazRoute: MidiasCartazDaPazRoute,
   MidiasInformeMarketingRoute: MidiasInformeMarketingRoute,
   MidiasPublicacoesDasAssessoriasRoute: MidiasPublicacoesDasAssessoriasRoute,
   MidiasRevistaLionRoute: MidiasRevistaLionRoute,

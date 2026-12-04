@@ -47,6 +47,17 @@ function AdminMidiasPage() {
           <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground" />
         </Link>
 
+        <Link
+          to="/admin/cartaz-da-paz"
+          className="flex items-center gap-4 rounded-md border border-border bg-card px-4 py-4 hover:border-primary"
+        >
+          <span className="min-w-0 flex-1">
+            <span className="block font-semibold text-foreground">Cartaz da Paz</span>
+            <span className="block text-xs text-muted-foreground">/midias/cartaz-da-paz · Galeria de imagens</span>
+          </span>
+          <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground" />
+        </Link>
+
         {MIDIAS_CONTENT_PAGES.map((page) => (
           <Link
             key={page.key}

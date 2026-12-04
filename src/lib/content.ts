@@ -29,6 +29,7 @@ export type ContentKey =
   | "midias-revista-lion"
   | "midias-publicacoes-assessorias"
   | "midias-informe-marketing"
+  | "midias-cartaz-da-paz"
   | "contato";
 
 export const CONTENT_LABELS: Record<ContentKey, string> = {
@@ -59,6 +60,7 @@ export const CONTENT_LABELS: Record<ContentKey, string> = {
   "midias-revista-lion": "Mídias — Revista Lion",
   "midias-publicacoes-assessorias": "Mídias — Publicações das Assessorias",
   "midias-informe-marketing": "Mídias — Informes",
+  "midias-cartaz-da-paz": "Mídias — Cartaz da Paz",
   contato: "Fale Conosco (Contato)",
 };
 

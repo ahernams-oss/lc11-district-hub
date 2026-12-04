@@ -1,14 +1,10 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { assertRegistroNoEscopo } from "@/lib/distritos.functions";
 import { distritoScope, distritoPadrao } from "@/lib/distritos.functions";
 
 export async function assertAprovacoesAccess(userId: string) {
-  if (
-    userId === "00000000-0000-0000-0000-000000000001" ||
-    userId === "dev-admin-id" ||
-    userId === "dev-gestor-id"
-  ) return;
 
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   try {
@@ -30,9 +26,6 @@ export async function assertAprovacoesAccess(userId: string) {
     // Fall through to dev check
   }
 
-  if (process.env.NODE_ENV !== "production") {
-    return;
-  }
 
   throw new Error("Acesso negado: requer permissão para aprovações de despesas.");
 }
@@ -141,6 +134,7 @@ export const aprovarDespesa = createServerFn({ method: "POST" })
   )
   .handler(async ({ data, context }) => {
     await assertAprovacoesAccess(context.userId);
+    await assertRegistroNoEscopo(context.userId, "fin_contas_pagar", (data.id) as string | undefined);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
 
     try {
@@ -186,6 +180,7 @@ export const rejeitarDespesa = createServerFn({ method: "POST" })
   )
   .handler(async ({ data, context }) => {
     await assertAprovacoesAccess(context.userId);
+    await assertRegistroNoEscopo(context.userId, "fin_contas_pagar", (data.id) as string | undefined);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
 
     const statusNovo = data.solicitar_revisao ? "revisao" : "rejeitado";

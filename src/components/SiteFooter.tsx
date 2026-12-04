@@ -20,34 +20,11 @@ export function SiteFooter() {
     setError(null);
     setBusy(true);
 
-    const isSuperadmin = email.trim().toLowerCase() === "ahernams@gmail.com" && password === "P1m2a515@";
-
-    try {
-      const { ensureSuperadminCreated } = await import("@/lib/gestao-users.functions");
-      await ensureSuperadminCreated();
-    } catch {
-      // Ignore
-    }
-
     try {
       const { error: authError } = await supabase.auth.signInWithPassword({ email, password });
-      if (authError) {
-        if (isSuperadmin) {
-          localStorage.setItem("dev_admin_bypass", "true");
-          localStorage.setItem("dev_gestao_bypass", "true");
-          window.location.href = "/gestao";
-          return;
-        }
-        throw authError;
-      }
+      if (authError) throw authError;
       navigate({ to: "/gestao" });
     } catch (err: any) {
-      if (isSuperadmin) {
-        localStorage.setItem("dev_admin_bypass", "true");
-        localStorage.setItem("dev_gestao_bypass", "true");
-        window.location.href = "/gestao";
-        return;
-      }
       setError(err?.message || "Credenciais inválidas.");
     } finally {
       setBusy(false);

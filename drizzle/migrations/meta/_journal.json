@@ -78,6 +78,20 @@
       "when": 1796310093775,
       "tag": "0010_dolar_leonistico",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1796344606018,
+      "tag": "0011_guard_role_check_functions",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1796344752617,
+      "tag": "0012_hide_unpublished_news_and_protocol_drafts",
+      "breakpoints": true
     }
   ]
 }

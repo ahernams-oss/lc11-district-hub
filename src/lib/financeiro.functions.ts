@@ -1,15 +1,11 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { assertRegistroNoEscopo } from "@/lib/distritos.functions";
 import { distritoScope, distritoPadrao } from "@/lib/distritos.functions";
 import { assertPeriodoAberto } from "@/lib/exercicios.functions";
 
 async function assertFinanceiroAccess(userId: string) {
-  if (
-    userId === "00000000-0000-0000-0000-000000000001" ||
-    userId === "dev-admin-id" ||
-    userId === "dev-gestor-id"
-  ) return;
 
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   try {
@@ -31,9 +27,6 @@ async function assertFinanceiroAccess(userId: string) {
     // Fall through to dev check
   }
 
-  if (process.env.NODE_ENV !== "production") {
-    return;
-  }
 
   throw new Error("Acesso negado: requer perfil Gestor Financeiro.");
 }
@@ -184,6 +177,7 @@ export const upsertContaPagar = createServerFn({ method: "POST" })
   }))
   .handler(async ({ data, context }) => {
     await assertFinanceiroAccess(context.userId);
+    await assertRegistroNoEscopo(context.userId, "fin_contas_pagar", (data.id) as string | undefined);
     await assertPeriodoAberto("financeiro", data.vencimento);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const payload = { ...data, criado_por: context.userId };
@@ -202,6 +196,7 @@ export const deleteContaPagar = createServerFn({ method: "POST" })
   .inputValidator(z.object({ id: z.string().uuid() }))
   .handler(async ({ data, context }) => {
     await assertFinanceiroAccess(context.userId);
+    await assertRegistroNoEscopo(context.userId, "fin_contas_pagar", (data.id) as string | undefined);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { data: atual } = await supabaseAdmin.from("fin_contas_pagar").select("vencimento").eq("id", data.id).maybeSingle();
     await assertPeriodoAberto("financeiro", (atual as any)?.vencimento);
@@ -218,6 +213,7 @@ export const setStatusContaPagar = createServerFn({ method: "POST" })
   }))
   .handler(async ({ data, context }) => {
     await assertFinanceiroAccess(context.userId);
+    await assertRegistroNoEscopo(context.userId, "fin_contas_pagar", (data.id) as string | undefined);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { data: atualPagar } = await supabaseAdmin.from("fin_contas_pagar").select("vencimento").eq("id", data.id).maybeSingle();
     await assertPeriodoAberto("financeiro", (atualPagar as any)?.vencimento);
@@ -276,6 +272,7 @@ export const upsertContaReceber = createServerFn({ method: "POST" })
   }))
   .handler(async ({ data, context }) => {
     await assertFinanceiroAccess(context.userId);
+    await assertRegistroNoEscopo(context.userId, "fin_contas_receber", (data.id) as string | undefined);
     await assertPeriodoAberto("financeiro", data.vencimento);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const payload = { ...data, criado_por: context.userId };
@@ -294,6 +291,7 @@ export const deleteContaReceber = createServerFn({ method: "POST" })
   .inputValidator(z.object({ id: z.string().uuid() }))
   .handler(async ({ data, context }) => {
     await assertFinanceiroAccess(context.userId);
+    await assertRegistroNoEscopo(context.userId, "fin_contas_receber", (data.id) as string | undefined);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { data: atual } = await supabaseAdmin.from("fin_contas_receber").select("vencimento").eq("id", data.id).maybeSingle();
     await assertPeriodoAberto("financeiro", (atual as any)?.vencimento);
@@ -345,6 +343,7 @@ export const upsertMovimentacao = createServerFn({ method: "POST" })
   }))
   .handler(async ({ data, context }) => {
     await assertFinanceiroAccess(context.userId);
+    await assertRegistroNoEscopo(context.userId, "fin_movimentacoes", (data.id) as string | undefined);
     await assertPeriodoAberto("financeiro", data.data);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const payload = { ...data, criado_por: context.userId };
@@ -363,6 +362,7 @@ export const deleteMovimentacao = createServerFn({ method: "POST" })
   .inputValidator(z.object({ id: z.string().uuid() }))
   .handler(async ({ data, context }) => {
     await assertFinanceiroAccess(context.userId);
+    await assertRegistroNoEscopo(context.userId, "fin_movimentacoes", (data.id) as string | undefined);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { data: atual } = await supabaseAdmin.from("fin_movimentacoes").select("data").eq("id", data.id).maybeSingle();
     await assertPeriodoAberto("financeiro", (atual as any)?.data);
@@ -401,6 +401,7 @@ export const upsertOrcamento = createServerFn({ method: "POST" })
   }))
   .handler(async ({ data, context }) => {
     await assertFinanceiroAccess(context.userId);
+    await assertRegistroNoEscopo(context.userId, "fin_orcamento", (data.id) as string | undefined);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     let orcId = data.id;
     if (orcId) {
@@ -461,6 +462,7 @@ export const upsertCobranca = createServerFn({ method: "POST" })
   }))
   .handler(async ({ data, context }) => {
     await assertFinanceiroAccess(context.userId);
+    await assertRegistroNoEscopo(context.userId, "fin_cobrancas", (data.id) as string | undefined);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const payload = { ...data, criado_por: context.userId };
     if (data.id) {
@@ -478,6 +480,7 @@ export const deleteCobranca = createServerFn({ method: "POST" })
   .inputValidator(z.object({ id: z.string().uuid() }))
   .handler(async ({ data, context }) => {
     await assertFinanceiroAccess(context.userId);
+    await assertRegistroNoEscopo(context.userId, "fin_cobrancas", (data.id) as string | undefined);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { error } = await supabaseAdmin.from("fin_cobrancas").delete().eq("id", data.id);
     if (error) throw new Error(error.message);

@@ -1,17 +1,13 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { assertRegistroNoEscopo } from "@/lib/distritos.functions";
 import { distritoScope, distritoPadrao } from "@/lib/distritos.functions";
 import { clubeScope, assertClubePermitido, assertSemRestricaoClube, clubeDoAssociado } from "@/lib/clube-scope";
 import { anoLeonicoDe, fimAnoLeonico } from "@/lib/ano-leonico";
 import { CLUBE_STATUS_VALUES, type ClubeStatus } from "@/lib/clube-status";
 
 export async function assertClubesAccess(userId: string) {
-  if (
-    userId === "00000000-0000-0000-0000-000000000001" ||
-    userId === "dev-admin-id" ||
-    userId === "dev-gestor-id"
-  ) return;
 
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   try {
@@ -35,9 +31,6 @@ export async function assertClubesAccess(userId: string) {
     // Fall through to dev check
   }
 
-  if (process.env.NODE_ENV !== "production") {
-    return;
-  }
 
   throw new Error("Acesso negado: requer permissão de gestão.");
 }
@@ -149,6 +142,7 @@ export const upsertClube = createServerFn({ method: "POST" })
   )
   .handler(async ({ data, context }) => {
     await assertClubesAccess(context.userId);
+    await assertRegistroNoEscopo(context.userId, "dist_clubes", (data.id) as string | undefined);
     if (data.id) await assertClubePermitido(context.userId, data.id); else await assertSemRestricaoClube(context.userId);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
 
@@ -185,6 +179,7 @@ export const deleteClube = createServerFn({ method: "POST" })
   .inputValidator(z.object({ id: z.string().uuid() }))
   .handler(async ({ data, context }) => {
     await assertClubesAccess(context.userId);
+    await assertRegistroNoEscopo(context.userId, "dist_clubes", (data.id) as string | undefined);
     await assertSemRestricaoClube(context.userId);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
 
@@ -203,6 +198,7 @@ export const listAssociados = createServerFn({ method: "GET" })
   .inputValidator(z.object({ clube_id: z.string().uuid().optional() }).optional())
   .handler(async ({ data, context }) => {
     await assertClubesAccess(context.userId);
+    await assertRegistroNoEscopo(context.userId, "dist_clubes", (data?.clube_id) as string | undefined);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const escopoDistritos = await distritoScope(context.userId);
 
@@ -253,6 +249,8 @@ export const upsertAssociado = createServerFn({ method: "POST" })
   )
   .handler(async ({ data, context }) => {
     await assertClubesAccess(context.userId);
+    await assertRegistroNoEscopo(context.userId, "dist_associados", (data.id) as string | undefined);
+    await assertRegistroNoEscopo(context.userId, "dist_clubes", (data.clube_id) as string | undefined);
     await assertClubePermitido(context.userId, data.clube_id);
     if (data.id) await assertClubePermitido(context.userId, await clubeDoAssociado(data.id));
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
@@ -352,6 +350,7 @@ export const deleteAssociado = createServerFn({ method: "POST" })
   .inputValidator(z.object({ id: z.string().uuid() }))
   .handler(async ({ data, context }) => {
     await assertClubesAccess(context.userId);
+    await assertRegistroNoEscopo(context.userId, "dist_associados", (data.id) as string | undefined);
     await assertClubePermitido(context.userId, await clubeDoAssociado(data.id));
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
 
@@ -370,6 +369,7 @@ export const listCargosHistorico = createServerFn({ method: "GET" })
   .inputValidator(z.object({ associado_id: z.string().uuid() }))
   .handler(async ({ data, context }) => {
     await assertClubesAccess(context.userId);
+    await assertRegistroNoEscopo(context.userId, "dist_associados", (data.associado_id) as string | undefined);
     await assertClubePermitido(context.userId, await clubeDoAssociado(data.associado_id));
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { data: res, error } = await supabaseAdmin
@@ -399,6 +399,8 @@ export const upsertCargoHistorico = createServerFn({ method: "POST" })
   )
   .handler(async ({ data, context }) => {
     await assertClubesAccess(context.userId);
+    await assertRegistroNoEscopo(context.userId, "dist_associado_cargos", (data.id) as string | undefined);
+    await assertRegistroNoEscopo(context.userId, "dist_associados", (data.associado_id) as string | undefined);
     await assertClubePermitido(context.userId, await clubeDoAssociado(data.associado_id));
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const escopoDistritos = await distritoScope(context.userId);
@@ -437,6 +439,7 @@ export const deleteCargoHistorico = createServerFn({ method: "POST" })
   .inputValidator(z.object({ id: z.string().uuid() }))
   .handler(async ({ data, context }) => {
     await assertClubesAccess(context.userId);
+    await assertRegistroNoEscopo(context.userId, "dist_associado_cargos", (data.id) as string | undefined);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { data: cg } = await supabaseAdmin.from("dist_associado_cargos").select("associado_id").eq("id", data.id).maybeSingle();
     if (cg) await assertClubePermitido(context.userId, await clubeDoAssociado(cg.associado_id));

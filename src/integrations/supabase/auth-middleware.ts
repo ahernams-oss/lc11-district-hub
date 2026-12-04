@@ -29,9 +29,6 @@ export const requireSupabaseAuth = createMiddleware({ type: 'function' }).server
     const authHeader = request.headers.get('authorization');
     const cookieHeader = request.headers.get('cookie') ?? '';
 
-    // Check for dev mode cookie or token in cookies
-    const isDevMode = cookieHeader.includes('gestao_dev_role') || process.env.NODE_ENV !== 'production';
-    const devUserId = '00000000-0000-0000-0000-000000000001';
 
     let token = '';
     if (authHeader && authHeader.startsWith('Bearer ')) {
@@ -50,17 +47,6 @@ export const requireSupabaseAuth = createMiddleware({ type: 'function' }).server
     }
 
     if (!token) {
-      if (isDevMode) {
-        // Fallback for dev mode
-        const mockSupabase = createClient<Database>(SUPABASE_URL!, SUPABASE_PUBLISHABLE_KEY!);
-        return next({
-          context: {
-            supabase: mockSupabase,
-            userId: devUserId,
-            claims: { sub: devUserId, role: 'authenticated' } as any,
-          },
-        });
-      }
       throw new Error('Unauthorized: No authorization header or session cookie provided');
     }
 

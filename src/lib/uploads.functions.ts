@@ -11,8 +11,8 @@ export const uploadSiteImage = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator(
     z.object({
-      file: z.string().min(1),
-      filename: z.string().min(1),
+      file: z.string().min(1).max(14_000_000),
+      filename: z.string().min(1).max(200),
       folder: z.string().min(1).max(60).default("content"),
     }),
   )
@@ -30,6 +30,7 @@ export const uploadSiteImage = createServerFn({ method: "POST" })
       throw new Error("Tipo de arquivo não permitido. Use PNG, JPEG, WEBP ou GIF.");
     }
     const buffer = Buffer.from(match[2], "base64");
+    if (buffer.length > 10 * 1024 * 1024) throw new Error("Imagem muito grande (máximo 10 MB).");
 
     const safeFolder = data.folder.replace(/[^\w-]+/g, "_");
     const safeName = data.filename.replace(/[^\w.\-]+/g, "_");

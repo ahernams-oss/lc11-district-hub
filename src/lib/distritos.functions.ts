@@ -2,11 +2,6 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 
-const DEV_IDS = [
-  "00000000-0000-0000-0000-000000000001",
-  "dev-admin-id",
-  "dev-gestor-id",
-];
 
 export type Distrito = {
   id: string;
@@ -24,7 +19,6 @@ async function admin() {
 
 /** True when the account sees every district (admin / gestor_admin / dev bypass). */
 export async function isMasterDistrital(userId: string) {
-  if (DEV_IDS.includes(userId)) return true;
   const db = await admin();
   const { data } = await db.from("user_roles").select("role").eq("user_id", userId);
   const roles = (data ?? []).map((r: any) => String(r.role));
@@ -212,3 +206,39 @@ export const getMeusDistritos = createServerFn({ method: "GET" })
       .order("nome");
     return { master, distritos: (data ?? []) as Distrito[] };
   });
+
+const ESCOPO_VIA: Record<string, { parent: string; fk: string }> = {
+  crm_tarefas_followup: { parent: "crm_contatos", fk: "contato_id" },
+  crm_interacoes: { parent: "crm_contatos", fk: "contato_id" },
+  dist_nominata_clube: { parent: "dist_clubes", fk: "clube_id" },
+  dist_associado_cargos: { parent: "dist_associados", fk: "associado_id" },
+};
+
+/**
+ * Throws unless the row `id` of `table` belongs to a district the caller may access.
+ * Masters pass; rows without a district are reserved to masters.
+ */
+export async function assertRegistroNoEscopo(
+  userId: string,
+  table: string,
+  id: string | null | undefined,
+): Promise<void> {
+  if (!id) return;
+  if (await isMasterDistrital(userId)) return;
+  const db: any = await admin();
+  let t = table;
+  let rowId: string = id;
+  const via = ESCOPO_VIA[t];
+  if (via) {
+    const { data } = await db.from(t).select(via.fk).eq("id", rowId).maybeSingle();
+    if (!data) throw new Error("Registro não encontrado.");
+    t = via.parent;
+    rowId = data[via.fk];
+  }
+  const { data } = await db.from(t).select("distrito_id").eq("id", rowId).maybeSingle();
+  if (!data) throw new Error("Registro não encontrado.");
+  const escopo = await distritoScope(userId);
+  if (!data.distrito_id || !escopo.includes(data.distrito_id)) {
+    throw new Error("Acesso negado: registro de outro distrito.");
+  }
+}

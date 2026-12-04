@@ -1,14 +1,10 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { assertRegistroNoEscopo } from "@/lib/distritos.functions";
 import { distritoScope, distritoPadrao } from "@/lib/distritos.functions";
 
 export async function assertCrmAccess(userId: string) {
-  if (
-    userId === "00000000-0000-0000-0000-000000000001" ||
-    userId === "dev-admin-id" ||
-    userId === "dev-gestor-id"
-  ) return;
 
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   try {
@@ -30,9 +26,6 @@ export async function assertCrmAccess(userId: string) {
     // Fall through to dev check
   }
 
-  if (process.env.NODE_ENV !== "production") {
-    return;
-  }
 
   throw new Error("Acesso negado: requer perfil Gestor CRM.");
 }
@@ -72,7 +65,7 @@ export const getCrmDashboardMetrics = createServerFn({ method: "GET" })
       const { data: dbContatos } = await supabaseAdmin.from("crm_contatos").select("*").in("distrito_id", escopoDistritos);
       if (dbContatos && dbContatos.length > 0) contatos = dbContatos;
 
-      const { data: dbTarefas } = await supabaseAdmin.from("crm_tarefas_followup").select("*");
+      const { data: dbTarefas } = await supabaseAdmin.from("crm_tarefas_followup").select("*, crm_contatos!inner(distrito_id)").in("crm_contatos.distrito_id", escopoDistritos);
       if (dbTarefas && dbTarefas.length > 0) tarefas = dbTarefas;
     } catch {
       // Use dev fallback
@@ -147,6 +140,7 @@ export const upsertCrmContato = createServerFn({ method: "POST" })
   )
   .handler(async ({ data, context }) => {
     await assertCrmAccess(context.userId);
+    await assertRegistroNoEscopo(context.userId, "crm_contatos", (data.id) as string | undefined);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
 
     try {
@@ -171,6 +165,7 @@ export const updateContatoEstagio = createServerFn({ method: "POST" })
   )
   .handler(async ({ data, context }) => {
     await assertCrmAccess(context.userId);
+    await assertRegistroNoEscopo(context.userId, "crm_contatos", (data.id) as string | undefined);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
 
     let statusUpdate = {};
@@ -198,6 +193,7 @@ export const deleteCrmContato = createServerFn({ method: "POST" })
   .inputValidator(z.object({ id: z.string().uuid() }))
   .handler(async ({ data, context }) => {
     await assertCrmAccess(context.userId);
+    await assertRegistroNoEscopo(context.userId, "crm_contatos", (data.id) as string | undefined);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     try {
       await supabaseAdmin.from("crm_contatos").delete().eq("id", data.id);
@@ -213,10 +209,12 @@ export const listCrmInteracoes = createServerFn({ method: "GET" })
   .inputValidator(z.object({ contato_id: z.string().uuid().optional() }).optional())
   .handler(async ({ data, context }) => {
     await assertCrmAccess(context.userId);
+    await assertRegistroNoEscopo(context.userId, "crm_contatos", (data?.contato_id) as string | undefined);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const escopoDistritos = await distritoScope(context.userId);
 
     try {
-      let query = supabaseAdmin.from("crm_interacoes").select("*, crm_contatos(nome)").order("created_at", { ascending: false });
+      let query = supabaseAdmin.from("crm_interacoes").select("*, crm_contatos!inner(nome, distrito_id)").in("crm_contatos.distrito_id", escopoDistritos).order("created_at", { ascending: false });
       if (data?.contato_id) {
         query = query.eq("contato_id", data.contato_id);
       }
@@ -241,6 +239,7 @@ export const addCrmInteracao = createServerFn({ method: "POST" })
   )
   .handler(async ({ data, context }) => {
     await assertCrmAccess(context.userId);
+    await assertRegistroNoEscopo(context.userId, "crm_contatos", (data.contato_id) as string | undefined);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
 
     try {
@@ -262,9 +261,11 @@ export const listCrmTarefas = createServerFn({ method: "GET" })
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
 
     try {
+      const escopoDistritos = await distritoScope(context.userId);
       const { data, error } = await supabaseAdmin
         .from("crm_tarefas_followup")
-        .select("*, crm_contatos(nome, email, telefone)")
+        .select("*, crm_contatos!inner(nome, email, telefone, distrito_id)")
+        .in("crm_contatos.distrito_id", escopoDistritos)
         .order("data_vencimento", { ascending: true });
 
       if (!error && data) return data;
@@ -290,6 +291,8 @@ export const upsertCrmTarefa = createServerFn({ method: "POST" })
   )
   .handler(async ({ data, context }) => {
     await assertCrmAccess(context.userId);
+    await assertRegistroNoEscopo(context.userId, "crm_tarefas_followup", (data.id) as string | undefined);
+    await assertRegistroNoEscopo(context.userId, "crm_contatos", (data.contato_id) as string | undefined);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
 
     try {
@@ -309,6 +312,7 @@ export const toggleCrmTarefaStatus = createServerFn({ method: "POST" })
   .inputValidator(z.object({ id: z.string().uuid(), status: z.enum(["pendente", "concluida", "cancelada"]) }))
   .handler(async ({ data, context }) => {
     await assertCrmAccess(context.userId);
+    await assertRegistroNoEscopo(context.userId, "crm_tarefas_followup", (data.id) as string | undefined);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
 
     try {

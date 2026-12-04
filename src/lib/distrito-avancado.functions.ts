@@ -1,15 +1,11 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { assertRegistroNoEscopo } from "@/lib/distritos.functions";
 import { assertClubePermitido, clubeDaNominata, assertSemRestricaoClube } from "@/lib/clube-scope";
 import { distritoScope, distritoPadrao } from "@/lib/distritos.functions";
 
 export async function assertDistritoAccess(userId: string) {
-  if (
-    userId === "00000000-0000-0000-0000-000000000001" ||
-    userId === "dev-admin-id" ||
-    userId === "dev-gestor-id"
-  ) return;
 
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   try {
@@ -34,9 +30,6 @@ export async function assertDistritoAccess(userId: string) {
     // Fall through to dev check
   }
 
-  if (process.env.NODE_ENV !== "production") {
-    return;
-  }
 
   throw new Error("Acesso negado: requer permissão de gestão distrital.");
 }
@@ -72,6 +65,7 @@ export const getNominataByClube = createServerFn({ method: "GET" })
   .inputValidator(z.object({ clube_id: z.string().uuid(), ano_leonico: z.string().default("2025/2026") }))
   .handler(async ({ data, context }) => {
     await assertDistritoAccess(context.userId);
+    await assertRegistroNoEscopo(context.userId, "dist_clubes", (data.clube_id) as string | undefined);
     await assertClubePermitido(context.userId, data.clube_id);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
 
@@ -106,6 +100,8 @@ export const upsertNominataCargo = createServerFn({ method: "POST" })
   )
   .handler(async ({ data, context }) => {
     await assertDistritoAccess(context.userId);
+    await assertRegistroNoEscopo(context.userId, "dist_nominata_clube", (data.id) as string | undefined);
+    await assertRegistroNoEscopo(context.userId, "dist_clubes", (data.clube_id) as string | undefined);
     await assertClubePermitido(context.userId, data.clube_id);
     if (data.id) await assertClubePermitido(context.userId, await clubeDaNominata(data.id));
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
@@ -128,6 +124,7 @@ export const deleteNominataCargo = createServerFn({ method: "POST" })
   .inputValidator(z.object({ id: z.string().uuid() }))
   .handler(async ({ data, context }) => {
     await assertDistritoAccess(context.userId);
+    await assertRegistroNoEscopo(context.userId, "dist_nominata_clube", (data.id) as string | undefined);
     await assertClubePermitido(context.userId, await clubeDaNominata(data.id));
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
 
@@ -202,6 +199,7 @@ export const deleteDocumentoInformativo = createServerFn({ method: "POST" })
   .inputValidator(z.object({ id: z.string().uuid() }))
   .handler(async ({ data, context }) => {
     await assertDistritoAccess(context.userId);
+    await assertRegistroNoEscopo(context.userId, "dist_documentos_informativos", (data.id) as string | undefined);
     await assertSemRestricaoClube(context.userId);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
 
@@ -255,6 +253,7 @@ export const upsertCargoDistrital = createServerFn({ method: "POST" })
   )
   .handler(async ({ data, context }) => {
     await assertDistritoAccess(context.userId);
+    await assertRegistroNoEscopo(context.userId, "dist_estrutura_cargos", (data.id) as string | undefined);
     await assertSemRestricaoClube(context.userId);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
 
@@ -276,6 +275,7 @@ export const deleteCargoDistrital = createServerFn({ method: "POST" })
   .inputValidator(z.object({ id: z.string().uuid() }))
   .handler(async ({ data, context }) => {
     await assertDistritoAccess(context.userId);
+    await assertRegistroNoEscopo(context.userId, "dist_estrutura_cargos", (data.id) as string | undefined);
     await assertSemRestricaoClube(context.userId);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
 

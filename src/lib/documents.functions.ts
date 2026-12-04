@@ -22,7 +22,7 @@ const ALLOWED_MIME = [
 export const uploadDocumentFile = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator(
-    z.object({ file: z.string().min(1), filename: z.string().min(1) }),
+    z.object({ file: z.string().min(1).max(36_000_000), filename: z.string().min(1).max(200) }),
   )
   .handler(async ({ data, context }) => {
     const { data: canPublish, error: accessError } = await context.supabase.rpc("can_publish_content", { _user_id: context.userId });
@@ -31,6 +31,7 @@ export const uploadDocumentFile = createServerFn({ method: "POST" })
     if (!match?.[1] || !match[2]) throw new Error("Formato base64 inválido");
     const mime = match[1];
     const buffer = Buffer.from(match[2], "base64");
+    if (buffer.length > 25 * 1024 * 1024) throw new Error("Arquivo muito grande (máximo 25 MB).");
 
     if (!ALLOWED_MIME.includes(mime)) {
       throw new Error(

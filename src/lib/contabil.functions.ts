@@ -1,15 +1,11 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { assertRegistroNoEscopo } from "@/lib/distritos.functions";
 import { distritoScope, distritoPadrao } from "@/lib/distritos.functions";
 import { assertPeriodoAberto } from "@/lib/exercicios.functions";
 
 async function assertContabilAccess(userId: string) {
-  if (
-    userId === "00000000-0000-0000-0000-000000000001" ||
-    userId === "dev-admin-id" ||
-    userId === "dev-gestor-id"
-  ) return;
 
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   try {
@@ -31,9 +27,6 @@ async function assertContabilAccess(userId: string) {
     // Fall through to dev check
   }
 
-  if (process.env.NODE_ENV !== "production") {
-    return;
-  }
 
   throw new Error("Acesso negado: requer perfil Gestor Contábil.");
 }
@@ -68,6 +61,7 @@ export const upsertPlanoConta = createServerFn({ method: "POST" })
   }))
   .handler(async ({ data, context }) => {
     await assertContabilAccess(context.userId);
+    await assertRegistroNoEscopo(context.userId, "con_plano_contas", (data.id) as string | undefined);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const payload = {
       ...data,
@@ -88,6 +82,7 @@ export const deletePlanoConta = createServerFn({ method: "POST" })
   .inputValidator(z.object({ id: z.string().uuid() }))
   .handler(async ({ data, context }) => {
     await assertContabilAccess(context.userId);
+    await assertRegistroNoEscopo(context.userId, "con_plano_contas", (data.id) as string | undefined);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { error } = await supabaseAdmin.from("con_plano_contas").delete().eq("id", data.id);
     if (error) throw new Error(error.message);
@@ -192,6 +187,7 @@ export const upsertLancamento = createServerFn({ method: "POST" })
   }))
   .handler(async ({ data, context }) => {
     await assertContabilAccess(context.userId);
+    await assertRegistroNoEscopo(context.userId, "con_lancamentos", (data.id) as string | undefined);
     await assertPeriodoAberto("contabil", data.data);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
 
@@ -245,6 +241,7 @@ export const deleteLancamento = createServerFn({ method: "POST" })
   .inputValidator(z.object({ id: z.string().uuid() }))
   .handler(async ({ data, context }) => {
     await assertContabilAccess(context.userId);
+    await assertRegistroNoEscopo(context.userId, "con_lancamentos", (data.id) as string | undefined);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { data: atual } = await supabaseAdmin.from("con_lancamentos").select("data").eq("id", data.id).maybeSingle();
     await assertPeriodoAberto("contabil", (atual as any)?.data);

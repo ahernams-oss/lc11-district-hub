@@ -6,8 +6,10 @@ const FIVE_YEARS = 60 * 60 * 24 * 365 * 5;
 
 export const uploadPopupImage = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator(z.object({ file: z.string().min(1), filename: z.string().min(1) }))
-  .handler(async ({ data }) => {
+  .inputValidator(z.object({ file: z.string().min(1).max(14_000_000), filename: z.string().min(1).max(200) }))
+  .handler(async ({ data, context }) => {
+    const { data: canEdit, error: editError } = await context.supabase.rpc("can_edit_content", { _user_id: context.userId });
+    if (editError || !canEdit) throw new Error("Acesso negado: seu perfil não permite enviar imagens de pop-up.");
     const match = data.file.match(/^data:([\w/\-+.]+);base64,(.+)$/);
     if (!match) {
       throw new Error("Formato base64 inválido");
@@ -15,6 +17,7 @@ export const uploadPopupImage = createServerFn({ method: "POST" })
 
     const mime = match[1];
     const buffer = Buffer.from(match[2], "base64");
+    if (buffer.length > 10 * 1024 * 1024) throw new Error("Imagem muito grande (máximo 10 MB).");
 
     const allowedTypes = ["image/png", "image/jpeg", "image/jpg", "image/webp", "image/gif"];
     if (!allowedTypes.includes(mime)) {

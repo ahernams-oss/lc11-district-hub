@@ -5,11 +5,6 @@ import { anoLeonicoDe, inicioAnoLeonico, fimAnoLeonico } from "@/lib/ano-leonico
 
 type Modulo = "financeiro" | "contabil";
 
-const DEV_IDS = [
-  "00000000-0000-0000-0000-000000000001",
-  "dev-admin-id",
-  "dev-gestor-id",
-];
 
 async function rolesOf(userId: string): Promise<string[]> {
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
@@ -23,11 +18,9 @@ async function rolesOf(userId: string): Promise<string[]> {
 
 /** Gestor Admin/Admin, ou gestor da área correspondente. */
 async function assertFecharAccess(userId: string, modulo: Modulo) {
-  if (DEV_IDS.includes(userId)) return;
   const roles = await rolesOf(userId);
   const permitido = modulo === "financeiro" ? "gestor_financeiro" : "gestor_contabil";
   if (roles.includes("admin") || roles.includes("gestor_admin") || roles.includes(permitido)) return;
-  if (process.env.NODE_ENV !== "production") return;
   throw new Error(
     `Acesso negado: requer perfil Gestor Admin ou Gestor ${modulo === "financeiro" ? "Financeiro" : "Contábil"}.`,
   );
@@ -35,18 +28,14 @@ async function assertFecharAccess(userId: string, modulo: Modulo) {
 
 /** Apenas Gestor Admin / Admin podem reabrir um exercício fechado. */
 async function assertReaberturaAccess(userId: string) {
-  if (DEV_IDS.includes(userId)) return;
   const roles = await rolesOf(userId);
   if (roles.includes("admin") || roles.includes("gestor_admin")) return;
-  if (process.env.NODE_ENV !== "production") return;
   throw new Error("Acesso negado: somente o Gestor Admin pode reabrir um exercício fechado.");
 }
 
 async function assertLeituraAccess(userId: string) {
-  if (DEV_IDS.includes(userId)) return;
   const roles = await rolesOf(userId);
   if (roles.some((r) => ["admin", "gestor_admin", "gestor_financeiro", "gestor_contabil"].includes(r))) return;
-  if (process.env.NODE_ENV !== "production") return;
   throw new Error("Acesso negado.");
 }
 

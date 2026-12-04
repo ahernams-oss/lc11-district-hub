@@ -10,6 +10,23 @@ type CheckoutSessionResult = { clientSecret: string } | { error: string };
 export type DonationKind = "doacao_unica" | "campanha" | "apoio_mensal" | "inscricao_evento";
 
 /** Doação avulsa (valor livre) ou doação vinculada a uma campanha específica. */
+/** Only allow Stripe to send people back to this same site. */
+async function safeReturnUrl(url: string): Promise<string> {
+  const { getRequest } = await import("@tanstack/react-start/server");
+  const req = getRequest();
+  const host = req?.headers.get("x-forwarded-host") ?? req?.headers.get("host") ?? "";
+  let parsed: URL;
+  try {
+    parsed = new URL(url);
+  } catch {
+    throw new Error("Endereço de retorno inválido");
+  }
+  if (!/^https?:$/.test(parsed.protocol) || !host || parsed.host !== host) {
+    throw new Error("Endereço de retorno inválido");
+  }
+  return url;
+}
+
 export const createDonationCheckout = createServerFn({ method: "POST" })
   .inputValidator((data: {
     amountInCents: number;
@@ -45,7 +62,7 @@ export const createDonationCheckout = createServerFn({ method: "POST" })
         }],
         mode: "payment",
         ui_mode: "embedded_page",
-        return_url: data.returnUrl,
+        return_url: await safeReturnUrl(data.returnUrl),
         payment_intent_data: {
           description: label,
           ...(data.customerEmail && { receipt_email: data.customerEmail }),
@@ -90,7 +107,7 @@ export const createSubscriptionCheckout = createServerFn({ method: "POST" })
         line_items: [{ price: price.id, quantity: 1 }],
         mode: "subscription",
         ui_mode: "embedded_page",
-        return_url: data.returnUrl,
+        return_url: await safeReturnUrl(data.returnUrl),
         automatic_tax: { enabled: true },
         metadata: { kind: "apoio_mensal", description: "Apoio Mensal — Distrito LC-11" },
         subscription_data: {
@@ -151,7 +168,7 @@ export const createEventRegistrationCheckout = createServerFn({ method: "POST" }
         }],
         mode: "payment",
         ui_mode: "embedded_page",
-        return_url: data.returnUrl,
+        return_url: await safeReturnUrl(data.returnUrl),
         payment_intent_data: {
           description: label,
           ...(data.customerEmail && { receipt_email: data.customerEmail }),
@@ -190,7 +207,7 @@ export const createSupporterPortalSession = createServerFn({ method: "POST" })
       }
       const portal = await stripe.billingPortal.sessions.create({
         customer: customers.data[0].id,
-        return_url: data.returnUrl,
+        return_url: await safeReturnUrl(data.returnUrl),
       });
       return { url: portal.url };
     } catch (error) {

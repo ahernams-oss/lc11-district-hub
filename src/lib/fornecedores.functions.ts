@@ -1,14 +1,10 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { assertRegistroNoEscopo } from "@/lib/distritos.functions";
 import { distritoScope, distritoPadrao } from "@/lib/distritos.functions";
 
 async function assertFinanceiroAccess(userId: string) {
-  if (
-    userId === "00000000-0000-0000-0000-000000000001" ||
-    userId === "dev-admin-id" ||
-    userId === "dev-gestor-id"
-  ) return;
 
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   try {
@@ -28,7 +24,6 @@ async function assertFinanceiroAccess(userId: string) {
     // fall through
   }
 
-  if (process.env.NODE_ENV !== "production") return;
   throw new Error("Acesso negado: requer perfil Gestor Financeiro.");
 }
 
@@ -100,6 +95,7 @@ export const upsertFornecedor = createServerFn({ method: "POST" })
   .inputValidator(fornecedorSchema)
   .handler(async ({ data, context }) => {
     await assertFinanceiroAccess(context.userId);
+    await assertRegistroNoEscopo(context.userId, "fin_fornecedores", (data.id) as string | undefined);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const payload = { ...data, criado_por: context.userId };
     if (data.id) {
@@ -121,6 +117,7 @@ export const deleteFornecedor = createServerFn({ method: "POST" })
   .inputValidator(z.object({ id: z.string().uuid() }))
   .handler(async ({ data, context }) => {
     await assertFinanceiroAccess(context.userId);
+    await assertRegistroNoEscopo(context.userId, "fin_fornecedores", (data.id) as string | undefined);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { count } = await supabaseAdmin
       .from("fin_contas_pagar")

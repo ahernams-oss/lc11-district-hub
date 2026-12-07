@@ -1,10 +1,35 @@
 import type { ReactNode } from "react";
+import { shouldKeepWordTogether } from "@/lib/word-keeping";
 
 /**
  * Replaces "//" with newlines for flexible break control in CMS fields.
  */
 export function normalizeBreaks(text: string): string {
   return text.replace(/\s*(?<!:)\/\/\s*/g, "\n");
+}
+
+/**
+ * Keeps hyphenated words (e.g. "Ex-Governadores") from splitting at the hyphen,
+ * so the line breaks before the whole word instead.
+ */
+function keepHyphenatedTogether(segment: string, keyPrefix: string): ReactNode[] {
+  const nodes: ReactNode[] = [];
+
+  segment.split(/(\s+)/).forEach((piece, pieceIndex) => {
+    if (!piece) return;
+
+    nodes.push(
+      shouldKeepWordTogether(piece) ? (
+        <span key={`${keyPrefix}-${pieceIndex}`} className="whitespace-nowrap">
+          {piece}
+        </span>
+      ) : (
+        piece
+      ),
+    );
+  });
+
+  return nodes;
 }
 
 function renderFormattedLines(text: string): ReactNode[][] {
@@ -18,8 +43,8 @@ function renderFormattedLines(text: string): ReactNode[][] {
       if (part) {
         segments.push(
           bold
-            ? <strong key={`${lineIndex}-${partIndex}`} className="font-bold">{part}</strong>
-            : part,
+            ? <strong key={`${lineIndex}-${partIndex}`} className="font-bold">{keepHyphenatedTogether(part, `${lineIndex}-${partIndex}-s`)}</strong>
+            : keepHyphenatedTogether(part, `${lineIndex}-${partIndex}-p`),
         );
       }
       if (partIndex < parts.length - 1) bold = !bold;

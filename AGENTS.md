@@ -1,4 +1,5 @@
 # Architecture
+- Preserve original whitespace and a full line-height for empty lines in the shared public text formatter; normalize CMS break markers without consuming adjacent paragraph breaks so biographies keep their saved spacing.
 - Keep Grandes Leões publication in leaders.published, filter that category in leaders_public for lists and direct biographies, and read drafts through the authenticated leaders table so the panel never loses unpublished records.
 - Render public Cartaz da Paz text with the shared BreakableText formatter, preserving raw administrative input; this keeps bold and line breaks consistent without interpreting HTML.
 - Share the biography PIN display across governor, former governor and supported institutional leader pages, using each leader's existing pin_url so uploads and public display stay linked.

@@ -5,7 +5,7 @@ import { shouldKeepWordTogether } from "@/lib/word-keeping";
  * Replaces "//" with newlines for flexible break control in CMS fields.
  */
 export function normalizeBreaks(text: string): string {
-  return text.replace(/\s*(?<!:)\/\/\s*/g, "\n");
+  return text.replace(/\r\n?/g, "\n").replace(/[^\S\n]*(?<!:)\/\/[^\S\n]*/g, "\n");
 }
 
 /**
@@ -85,7 +85,7 @@ export function BreakableText({
   
   if (lines.length <= 1) {
     return (
-      <span className={className}>
+      <span className={`whitespace-pre-wrap ${className ?? ""}`}>
         {lines[0]}
       </span>
     );
@@ -94,7 +94,7 @@ export function BreakableText({
   return (
     <span className={className}>
       {lines.map((line, i) => (
-        <span key={i} className="block">
+        <span key={i} className="block min-h-[1lh] whitespace-pre-wrap">
           {line}
         </span>
       ))}

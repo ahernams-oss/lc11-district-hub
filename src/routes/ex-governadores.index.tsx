@@ -4,6 +4,7 @@ import { User } from "lucide-react";
 import { useSiteContent } from "@/lib/content";
 import { useLeaders } from "@/lib/leaders";
 import { BreakableText } from "@/components/BreakableText";
+import medalhaExGovernadores from "@/assets/medalha-ex-governadores.webp.asset.json";
 
 export const Route = createFileRoute("/ex-governadores/")({
   head: () => ({
@@ -32,7 +33,15 @@ function ExGovernadores() {
 
   return (
     <>
-      <PageHero eyebrow={content.eyebrow} title={content.title} description={content.description} />
+      <PageHero
+        eyebrow={content.eyebrow}
+        title={content.title}
+        description={content.description}
+        image={{
+          src: medalhaExGovernadores.url,
+          alt: "Medalha dos Ex-Governadores do Distrito LC-11",
+        }}
+      />
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {list.map((g: any) => (

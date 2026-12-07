@@ -118,7 +118,7 @@ function GrandesLeoes() {
   return (
     <>
       <PageHero
-        eyebrow="História & Reconhecimento"
+        eyebrow="História, Reconhecimento e Honra"
         title="Grandes Leões da Nossa História"
         description="Conheça os grandes nomes, as inspirações históricas e os títulos de reconhecimento que sustentam a maior organização de serviço humanitário do mundo."
         image={{

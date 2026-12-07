@@ -177,7 +177,7 @@ function GrandesLeoes() {
                       <h3 className="mt-3 font-display text-2xl font-bold text-foreground truncate-2-lines"><BreakableText text={fig.name} /></h3>
                       <p className="mt-1 text-sm font-semibold text-primary"><BreakableText text={fig.role} /></p>
                       {fig.club_name && (
-                        <p className="mt-1 text-sm font-medium text-muted-foreground"><BreakableText text={fig.club_name} /></p>
+                        <p className="mt-1 text-sm font-bold text-muted-foreground"><BreakableText text={fig.club_name} /></p>
                       )}
                       <p className="mt-4 text-sm leading-relaxed text-muted-foreground line-clamp-4 whitespace-pre-line"><BreakableText text={fig.desc} /></p>
                       {fig.id && (

@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageHero } from "@/components/PageHero";
+import emblemaGrandesLeoes from "@/assets/emblema-grandes-leoes.webp.asset.json";
 import { useLeaders } from "@/lib/leaders";
 import { Award, Sparkles, Shield, Heart, Landmark, Compass, UserCheck, ArrowRight } from "lucide-react";
 import { BreakableText } from "@/components/BreakableText";
@@ -120,6 +121,10 @@ function GrandesLeoes() {
         eyebrow="História & Reconhecimento"
         title="Grandes Leões da Nossa História"
         description="Conheça os grandes nomes, as inspirações históricas e os títulos de reconhecimento que sustentam a maior organização de serviço humanitário do mundo."
+        image={{
+          src: emblemaGrandesLeoes.url,
+          alt: "Emblema dourado dos Grandes Leões LC-11",
+        }}
       />
 
       {/* Seção das Figuras Inspiradoras */}

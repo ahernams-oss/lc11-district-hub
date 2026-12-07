@@ -6,11 +6,13 @@ export function PageHero({
   title,
   description,
   children,
+  image,
 }: {
   eyebrow?: string;
   title: string;
   description?: string;
   children?: ReactNode;
+  image?: { src: string; alt: string };
 }) {
   return (
     <section className="relative overflow-hidden bg-primary text-primary-foreground">
@@ -19,6 +21,13 @@ export function PageHero({
         <div className="absolute -right-24 top-0 h-72 w-72 rounded-full bg-primary-deep blur-3xl" />
       </div>
       <div className="relative mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+        {image && (
+          <img
+            src={image.src}
+            alt={image.alt}
+            className="pointer-events-none absolute right-0 top-1/2 hidden w-56 -translate-y-1/2 select-none drop-shadow-[0_12px_28px_rgba(0,0,0,0.35)] lg:block lg:w-64 xl:w-80"
+          />
+        )}
         {eyebrow && (
           <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-gold sm:text-base">
             <BreakableText text={eyebrow} />

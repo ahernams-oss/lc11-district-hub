@@ -165,7 +165,7 @@ function GrandesLeoes() {
                       )}
                       {fig.leonic_year && (
                         <div className="rounded-xl border border-gold/40 bg-gold/10 px-4 py-1.5 text-center">
-                          <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">Ano Leonístico</span>
+                          <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">Ano do Ingresso</span>
                           <p className="font-display text-sm font-bold text-foreground">{fig.leonic_year}</p>
                         </div>
                       )}

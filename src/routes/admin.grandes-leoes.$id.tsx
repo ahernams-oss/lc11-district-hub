@@ -296,7 +296,7 @@ function GrandeLeaoEditor() {
               </div>
 
               <div>
-                <label className="text-xs font-semibold text-muted-foreground uppercase">Ano Leonístico (exibido abaixo do card)</label>
+                <label className="text-xs font-semibold text-muted-foreground uppercase">Ano do Ingresso (exibido abaixo do card)</label>
                 <input
                   type="text"
                   value={form.leonic_year}

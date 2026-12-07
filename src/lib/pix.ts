@@ -1,6 +1,6 @@
 import QRCode from "qrcode";
 
-const PIX_KEY = "27784685000160";
+const PIX_KEY = "distritolc11.lcif@gmail.com";
 const PIX_MERCHANT_NAME = "Distrito LC-11";
 const PIX_MERCHANT_CITY = "Rio de Janeiro";
 

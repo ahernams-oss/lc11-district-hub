@@ -67,6 +67,22 @@ export function useLeader(id: string) {
   });
 }
 
+// Administrative reads use the authenticated client and panel-scoped RLS,
+// never the public view, so unpublished records remain editable.
+export function useAdminGrandesLeoes() {
+  return useQuery({
+    queryKey: ["leaders", "admin", "grande_leao"],
+    queryFn: async () => {
+      const { data, error } = await supabase.from("leaders").select("*")
+        .eq("category", "grande_leao")
+        .order("order_index", { ascending: true })
+        .order("created_at", { ascending: true });
+      if (error) throw error;
+      return data ?? [];
+    },
+  });
+}
+
 export function useLeaders(category: LeaderCategory) {
   return useQuery({
     queryKey: ["leaders", category],

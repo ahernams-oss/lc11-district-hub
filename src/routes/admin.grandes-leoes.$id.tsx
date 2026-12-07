@@ -6,8 +6,17 @@ import { uploadGrandeLeaoPhoto } from "@/lib/leaders";
 import { useQueryClient } from "@tanstack/react-query";
 import { ArrowLeft, Upload, Loader2, Save } from "lucide-react";
 import ImageCropModal from "@/components/ImageCropModal";
+import { Checkbox } from "@/components/ui/checkbox";
 
 export const Route = createFileRoute("/admin/grandes-leoes/$id")({
+  head: () => ({ meta: [
+    { title: "Editar Grande Leão — Painel LC-11" },
+    { name: "description", content: "Cadastro e publicação de Grandes Leões do Distrito LC-11." },
+    { property: "og:title", content: "Editar Grande Leão — Painel LC-11" },
+    { property: "og:description", content: "Cadastro e publicação de Grandes Leões do Distrito LC-11." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
   component: GrandeLeaoEditor,
 });
 
@@ -22,6 +31,7 @@ interface FormState {
   leonic_year: string;
   order_index: number;
   gallery_urls: string[];
+  published: boolean;
 }
 
 const EMPTY: FormState = {
@@ -35,6 +45,7 @@ const EMPTY: FormState = {
   leonic_year: "",
   order_index: 0,
   gallery_urls: [],
+  published: true,
 };
 
 function GrandeLeaoEditor() {
@@ -69,6 +80,7 @@ function GrandeLeaoEditor() {
             leonic_year: (data as any).leonic_year ?? "",
             order_index: data.order_index ?? 0,
             gallery_urls: ((data as any).gallery_urls ?? []) as string[],
+            published: data.published,
           });
         } else {
           setErrorMsg("Registro não encontrado.");
@@ -133,6 +145,7 @@ function GrandeLeaoEditor() {
       leonic_year: form.leonic_year.trim() || null,
       order_index: form.order_index,
       gallery_urls: form.gallery_urls,
+      published: form.published,
     };
 
     try {
@@ -142,8 +155,7 @@ function GrandeLeaoEditor() {
         .eq("id", id);
       if (error) throw error;
 
-      qc.invalidateQueries({ queryKey: ["leaders", "grande_leao"] });
-      qc.invalidateQueries({ queryKey: ["leaders", "all"] });
+      await qc.invalidateQueries({ queryKey: ["leaders"] });
       navigate({ to: "/admin/grandes-leoes" });
     } catch (err: any) {
       setErrorMsg(`Erro ao salvar: ${err.message}`);
@@ -218,6 +230,12 @@ function GrandeLeaoEditor() {
 
             {/* Inputs */}
             <div className="grid gap-4">
+              <div className="flex items-center gap-2">
+                <Checkbox id="publicar-grande-leao" checked={form.published}
+                  onCheckedChange={(checked) => setForm((f) => ({ ...f, published: checked === true }))} />
+                <label htmlFor="publicar-grande-leao" className="text-sm font-semibold text-foreground cursor-pointer">Publicar no site</label>
+                <span className="text-xs text-muted-foreground">{form.published ? "Publicado" : "Não publicado"}</span>
+              </div>
               <div className="grid sm:grid-cols-2 gap-4">
                 <div>
                   <label className="text-xs font-semibold text-muted-foreground uppercase">Nome *</label>

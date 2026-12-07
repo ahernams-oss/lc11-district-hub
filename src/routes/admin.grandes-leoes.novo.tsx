@@ -5,8 +5,17 @@ import { supabase } from "@/integrations/supabase/client";
 import { uploadGrandeLeaoPhoto } from "@/lib/leaders";
 import { useQueryClient } from "@tanstack/react-query";
 import { ArrowLeft, Plus, Trash2, Upload, Loader2, Save } from "lucide-react";
+import { Checkbox } from "@/components/ui/checkbox";
 
 export const Route = createFileRoute("/admin/grandes-leoes/novo")({
+  head: () => ({ meta: [
+    { title: "Adicionar Grandes Leões — Painel LC-11" },
+    { name: "description", content: "Cadastre Grandes Leões e defina sua publicação no Distrito LC-11." },
+    { property: "og:title", content: "Adicionar Grandes Leões — Painel LC-11" },
+    { property: "og:description", content: "Cadastre Grandes Leões e defina sua publicação no Distrito LC-11." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
   component: BulkAddGrandesLeoes,
 });
 
@@ -17,13 +26,14 @@ interface Entry {
   bio: string;
   photo_url: string;
   isUploading: boolean;
+  published: boolean;
 }
 
 function BulkAddGrandesLeoes() {
   const navigate = useNavigate();
   const qc = useQueryClient();
   const [entries, setEntries] = useState<Entry[]>([
-    { id: crypto.randomUUID(), name: "", role: "", bio: "", photo_url: "", isUploading: false },
+    { id: crypto.randomUUID(), name: "", role: "", bio: "", photo_url: "", isUploading: false, published: true },
   ]);
   const [saving, setSaving] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -31,7 +41,7 @@ function BulkAddGrandesLeoes() {
   function addRow() {
     setEntries([
       ...entries,
-      { id: crypto.randomUUID(), name: "", role: "", bio: "", photo_url: "", isUploading: false },
+      { id: crypto.randomUUID(), name: "", role: "", bio: "", photo_url: "", isUploading: false, published: true },
     ]);
   }
 
@@ -94,14 +104,14 @@ function BulkAddGrandesLeoes() {
       bio: entry.bio.trim() || null,
       photo_url: entry.photo_url.trim() || null,
       order_index: maxOrder + idx,
+      published: entry.published,
     }));
 
     try {
       const { error } = await supabase.from("leaders").insert(payload);
       if (error) throw error;
 
-      qc.invalidateQueries({ queryKey: ["leaders", "grande_leao"] });
-      qc.invalidateQueries({ queryKey: ["leaders", "all"] });
+      await qc.invalidateQueries({ queryKey: ["leaders"] });
       navigate({ to: "/admin/grandes-leoes" });
     } catch (err: any) {
       setErrorMsg(`Erro ao salvar: ${err.message}`);
@@ -195,6 +205,12 @@ function BulkAddGrandesLeoes() {
 
               {/* Campos de texto */}
               <div className="grid gap-4">
+                <div className="flex items-center gap-2">
+                  <Checkbox id={`publicar-${entry.id}`} checked={entry.published}
+                    onCheckedChange={(checked) => updateEntry(entry.id, "published", checked === true)} />
+                  <label htmlFor={`publicar-${entry.id}`} className="text-sm font-semibold text-foreground cursor-pointer">Publicar no site</label>
+                  <span className="text-xs text-muted-foreground">{entry.published ? "Publicado" : "Não publicado"}</span>
+                </div>
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div>
                     <label className="text-xs font-semibold text-muted-foreground uppercase">Nome *</label>

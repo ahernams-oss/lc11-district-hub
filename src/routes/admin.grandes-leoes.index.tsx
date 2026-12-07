@@ -1,15 +1,23 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useLeaders } from "@/lib/leaders";
+import { useAdminGrandesLeoes } from "@/lib/leaders";
 import { supabase } from "@/integrations/supabase/client";
 import { useQueryClient } from "@tanstack/react-query";
 import { Plus, Trash2, Edit, Award, ArrowLeft } from "lucide-react";
 
 export const Route = createFileRoute("/admin/grandes-leoes/")({
+  head: () => ({ meta: [
+    { title: "Grandes Leões — Painel LC-11" },
+    { name: "description", content: "Gerencie os cadastros publicados e não publicados de Grandes Leões." },
+    { property: "og:title", content: "Grandes Leões — Painel LC-11" },
+    { property: "og:description", content: "Gerencie os cadastros publicados e não publicados de Grandes Leões." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
   component: GrandesLeoesList,
 });
 
 function GrandesLeoesList() {
-  const { data: leaders = [], isLoading } = useLeaders("grande_leao");
+  const { data: leaders = [], isLoading } = useAdminGrandesLeoes();
   const qc = useQueryClient();
 
   async function handleDelete(id: string, name: string) {
@@ -18,8 +26,7 @@ function GrandesLeoesList() {
     if (error) {
       alert("Erro ao excluir: " + error.message);
     } else {
-      qc.invalidateQueries({ queryKey: ["leaders", "grande_leao"] });
-      qc.invalidateQueries({ queryKey: ["leaders", "all"] });
+      qc.invalidateQueries({ queryKey: ["leaders"] });
     }
   }
 
@@ -88,6 +95,7 @@ function GrandesLeoesList() {
                         )}
                       </div>
                       <p className="text-sm font-medium text-primary mt-0.5">{l.role || "Grande Leão"}</p>
+                      <p className="mt-1 text-xs font-semibold text-muted-foreground">{l.published ? "Publicado" : "Não publicado"}</p>
                       {l.bio && (
                         <p className="text-sm text-muted-foreground mt-2 line-clamp-2 leading-relaxed">
                           {l.bio}

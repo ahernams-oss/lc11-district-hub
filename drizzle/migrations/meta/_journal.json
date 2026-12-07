@@ -92,6 +92,13 @@
       "when": 1796344752617,
       "tag": "0012_hide_unpublished_news_and_protocol_drafts",
       "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1796615692106,
+      "tag": "0013_grandes_leoes_publicacao",
+      "breakpoints": true
     }
   ]
 }

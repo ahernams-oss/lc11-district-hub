@@ -2264,6 +2264,7 @@ export type Database = {
           pin_url: string | null
           public_email: string | null
           public_phone: string | null
+          published: boolean
           role: string | null
           updated_at: string
           year_label: string | null
@@ -2287,6 +2288,7 @@ export type Database = {
           pin_url?: string | null
           public_email?: never
           public_phone?: never
+          published?: boolean
           role?: string | null
           updated_at?: string
           year_label?: string | null
@@ -2309,6 +2311,7 @@ export type Database = {
           pin_url?: string | null
           public_email?: never
           public_phone?: never
+          published?: boolean
           role?: string | null
           updated_at?: string
           year_label?: string | null

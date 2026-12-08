@@ -24,7 +24,7 @@ function crc16Ccitt(payload: string): string {
   return crc.toString(16).toUpperCase().padStart(4, "0");
 }
 
-export function buildPixPayload(amountInCents?: number): string {
+export function buildPixPayload(amountInCents?: number, reference = "***"): string {
   const gui = buildField("00", "br.gov.bcb.pix");
   const key = buildField("01", PIX_KEY);
   const merchantAccount = buildField("26", `${gui}${key}`);
@@ -44,15 +44,15 @@ export function buildPixPayload(amountInCents?: number): string {
   payloadParts.push(buildField("58", "BR"));
   payloadParts.push(buildField("59", PIX_MERCHANT_NAME));
   payloadParts.push(buildField("60", PIX_MERCHANT_CITY));
-  payloadParts.push(buildField("62", buildField("05", "***")));
+  payloadParts.push(buildField("62", buildField("05", reference.replace(/[^A-Za-z0-9]/g, "").slice(0, 25) || "***")));
 
   const payloadWithoutCrc = payloadParts.join("");
   const crc = crc16Ccitt(`${payloadWithoutCrc}6304`);
   return `${payloadWithoutCrc}6304${crc}`;
 }
 
-export async function generatePixQrCode(amountInCents?: number): Promise<string> {
-  const payload = buildPixPayload(amountInCents);
+export async function generatePixQrCode(amountInCents?: number, reference?: string): Promise<string> {
+  const payload = buildPixPayload(amountInCents, reference);
   return QRCode.toDataURL(payload, {
     width: 256,
     margin: 2,
@@ -60,6 +60,6 @@ export async function generatePixQrCode(amountInCents?: number): Promise<string>
   });
 }
 
-export function getPixCopyPaste(amountInCents?: number): string {
-  return buildPixPayload(amountInCents);
+export function getPixCopyPaste(amountInCents?: number, reference?: string): string {
+  return buildPixPayload(amountInCents, reference);
 }

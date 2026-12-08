@@ -42,6 +42,7 @@ function Doar() {
   const [aba, setAba] = useState<Aba>("unica");
   const [valor, setValor] = useState<number | null>(100);
   const [custom, setCustom] = useState("");
+  const [destino, setDestino] = useState<"LCIF" | "LC11">("LC11");
   const [plano, setPlano] = useState("apoio_mensal_50");
   const [campanhaId, setCampanhaId] = useState<string>("");
   const [checkout, setCheckout] = useState<CheckoutConfig | null>(null);
@@ -183,6 +184,18 @@ function Doar() {
                       </div>
                     </div>
 
+                    <fieldset className="mt-6">
+                      <legend className="text-xs font-semibold uppercase tracking-wider opacity-80">Destino da doação</legend>
+                      <div className="mt-2 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                        {([["LC11", "Distrito LC-11"], ["LCIF", "LCIF"]] as const).map(([id, label]) => (
+                          <label key={id} className={`flex cursor-pointer items-center gap-3 rounded-lg border-2 px-4 py-3 font-semibold transition-colors ${destino === id ? "border-gold bg-primary-foreground/10" : "border-primary-foreground/30 hover:border-gold"}`}>
+                            <input type="checkbox" checked={destino === id} onChange={() => setDestino(id)} className="h-5 w-5 accent-[var(--gold)]" />
+                            Doação para {label}
+                          </label>
+                        ))}
+                      </div>
+                    </fieldset>
+
                     <Button
                       type="button"
                       onClick={() => setCheckout({ tipo: "doacao", amountInCents })}
@@ -194,7 +207,7 @@ function Doar() {
 
                     <p className="mt-2 text-xs opacity-80">Valor mínimo: R$ 5,00.</p>
                     <div className="mt-6">
-                      <PixQrCode amountInCents={amountInCents} title="Prefere pagar com PIX?" />
+                      <PixQrCode amountInCents={amountInCents} reference={destino} title="Prefere pagar com PIX?" />
                     </div>
                   </>
                 )}

@@ -5,23 +5,24 @@ import { Copy, Check, QrCode } from "lucide-react";
 interface PixQrCodeProps {
   amountInCents?: number;
   title?: string;
+  reference?: string;
 }
 
-export function PixQrCode({ amountInCents, title = "Pague com PIX" }: PixQrCodeProps) {
+export function PixQrCode({ amountInCents, title = "Pague com PIX", reference }: PixQrCodeProps) {
   const [qrCode, setQrCode] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
-    generatePixQrCode(amountInCents).then((url) => {
+    generatePixQrCode(amountInCents, reference).then((url) => {
       if (!cancelled) setQrCode(url);
     });
     return () => { cancelled = true; };
-  }, [amountInCents]);
+  }, [amountInCents, reference]);
 
   const handleCopy = async () => {
     try {
-      await navigator.clipboard.writeText(getPixCopyPaste(amountInCents));
+      await navigator.clipboard.writeText(getPixCopyPaste(amountInCents, reference));
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {

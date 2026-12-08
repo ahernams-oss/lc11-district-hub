@@ -40,3 +40,10 @@ test("PIX payload keeps a valid checksum and the requested amount", () => {
 test("copy-paste code is the same payload the QR code encodes", () => {
   assert.equal(getPixCopyPaste(5000), buildPixPayload(5000));
 });
+
+test("identificação do destino entra no campo de referência do PIX", () => {
+  const lcif = buildPixPayload(10000, "LCIF");
+  const lc11 = buildPixPayload(10000, "LC11");
+  assert.ok(lcif.includes("62080504LCIF"));
+  assert.ok(lc11.includes("62080504LC11"));
+});

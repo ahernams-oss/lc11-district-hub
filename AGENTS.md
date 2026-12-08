@@ -25,3 +25,4 @@
 - Persist protocol submenu removal in each topic's `site_content` row and filter it through the shared menu helper; restrict removal to catalogued topic slugs so overview and main navigation remain immutable.
 - Dólar Leonístico is read from the latest PDF on the Lions exchange-rates page via Firecrawl (the page blocks direct server fetches); refresh on visit at most every 6 h instead of a cron, and store each month by PDF URL.
 - Grandes Leões photos go to Google Drive when LOVABLE_API_KEY and GOOGLE_DRIVE_API_KEY exist; otherwise (self-hosted VPS) they are written to GRANDES_LEOES_UPLOAD_DIR (default ./uploads/grandes-leoes) and served by /api/public/uploads/grandes-leoes/$file.
+- PIX donations are self-reported by donors via a public server fn and land in fin_contas_receber as "pendente" with the destination in descricao; the treasury confirms against the bank statement because PIX has no payment webhook here.

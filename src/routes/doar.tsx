@@ -7,6 +7,7 @@ import { donationAmountInCents, isValidDonationAmount, formatDonationMoney } fro
 import { useQuery } from "@tanstack/react-query";
 import { StripeEmbeddedCheckout, type CheckoutConfig } from "@/components/StripeEmbeddedCheckout";
 import { PixQrCode } from "@/components/PixQrCode";
+import { InformarPixForm } from "@/components/InformarPixForm";
 import { getStripeEnvironment } from "@/lib/stripe";
 import { createSupporterPortalSession } from "@/utils/payments.functions";
 import { listCampanhas } from "@/lib/campanhas";
@@ -208,6 +209,7 @@ function Doar() {
                     <p className="mt-2 text-xs opacity-80">Valor mínimo: R$ 5,00.</p>
                     <div className="mt-6">
                       <PixQrCode amountInCents={amountInCents} reference={destino} title="Prefere pagar com PIX?" />
+                      <InformarPixForm destino={destino} amountInCents={amountInCents} />
                     </div>
                   </>
                 )}

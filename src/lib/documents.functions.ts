@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { z } from "zod";
+import { storagePathFromUrl, DOCUMENT_PREVIEW_TTL_SECONDS } from "@/lib/document-storage";
 
 // Stored links expire quickly; downloads request a fresh short-lived link via getDocumentDownloadUrl.
 const STORED_LINK_TTL = 60 * 60;
@@ -59,13 +60,28 @@ export const uploadDocumentFile = createServerFn({ method: "POST" })
     return { url: signed.signedUrl };
   });
 
-/** Extract the site-images object path from a stored storage URL. */
-function storagePathFromUrl(url: string): string | null {
-  try {
-    const m = new URL(url).pathname.match(/\/storage\/v1\/object\/(?:sign|public)\/site-images\/(.+)$/);
-    return m?.[1] ? decodeURIComponent(m[1]) : null;
-  } catch { return null; }
-}
+/** Includes uploaded files not yet saved; the same publication scope as uploads applies. */
+export const getDocumentPreviewUrl = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator(z.object({ fileUrl: z.string().url().max(10000) }))
+  .handler(async ({ data, context }) => {
+    const { data: canPublish, error: accessError } = await context.supabase.rpc("can_publish_content", { _user_id: context.userId });
+    if (accessError || !canPublish) throw new Error("Acesso negado: seu perfil não permite visualizar documentos no painel.");
+    const origin = new URL(data.fileUrl).origin;
+    const allowedOrigins = [process.env["SUPABASE_URL"], process.env["VITE_SUPABASE_URL"]]
+      .filter((url): url is string => Boolean(url))
+      .map((url) => new URL(url).origin);
+    const path = storagePathFromUrl(data.fileUrl);
+    if (!allowedOrigins.includes(origin) || !path?.startsWith("documentos/")) {
+      throw new Error("Arquivo de documento inválido.");
+    }
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { data: signed, error } = await supabaseAdmin.storage
+      .from("site-images")
+      .createSignedUrl(path, DOCUMENT_PREVIEW_TTL_SECONDS);
+    if (error || !signed?.signedUrl) throw new Error("Não foi possível preparar a visualização do arquivo.");
+    return { url: signed.signedUrl };
+  });
 
 /** Fresh short-lived download link, checked against the caller's document access (RLS). */
 export const getDocumentDownloadUrl = createServerFn({ method: "POST" })

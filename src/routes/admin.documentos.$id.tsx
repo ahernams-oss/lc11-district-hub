@@ -2,7 +2,7 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { BreakHint } from "@/components/BreakHint";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import { useQueryClient } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   DOCUMENT_CATEGORIES,
   useDocumentCategories,
@@ -11,12 +11,22 @@ import {
   categoryPathLabels,
   type DocumentItem,
 } from "@/lib/documents";
-import { uploadDocumentFile } from "@/lib/documents.functions";
+import { getDocumentPreviewUrl, uploadDocumentFile } from "@/lib/documents.functions";
+import { storagePathFromUrl, DOCUMENT_PREVIEW_REFRESH_MS } from "@/lib/document-storage";
+import { Button } from "@/components/ui/button";
 import { useServerFn } from "@tanstack/react-start";
 import { Upload, X, Eye, EyeOff, FileText, ExternalLink, Download, Maximize2, Sparkles, Lock, ShieldCheck } from "lucide-react";
 
 export const Route = createFileRoute("/admin/documentos/$id")({
   component: DocumentEdit,
+  head: () => ({ meta: [
+    { title: "Editar documento — Painel Distrito LC-11" },
+    { name: "description", content: "Cadastro e visualização de documentos no painel do Distrito LC-11." },
+    { property: "og:title", content: "Editar documento — Painel Distrito LC-11" },
+    { property: "og:description", content: "Administração de documentos do Distrito LC-11." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
 });
 
 function DocumentEdit() {
@@ -26,6 +36,7 @@ function DocumentEdit() {
   const qc = useQueryClient();
   const fileRef = useRef<HTMLInputElement>(null);
   const doUpload = useServerFn(uploadDocumentFile);
+  const preparePreview = useServerFn(getDocumentPreviewUrl);
   const { data: categories = [] } = useDocumentCategories();
   const categoryOptions = useMemo(
     () => flattenCategoryTree(buildCategoryTree(categories)),
@@ -59,6 +70,20 @@ function DocumentEdit() {
     is_restricted: false,
     required_role: "membro",
   });
+
+  const isStoredFile = Boolean(storagePathFromUrl(form.file_url));
+  const preview = useQuery({
+    queryKey: ["document-preview", form.file_url],
+    queryFn: () => preparePreview({ data: { fileUrl: form.file_url } }),
+    enabled: isStoredFile,
+    staleTime: 0,
+    gcTime: 0,
+    refetchInterval: DOCUMENT_PREVIEW_REFRESH_MS,
+    refetchOnWindowFocus: "always",
+    retry: false,
+  });
+  // Preview credentials are transient: never overwrite the persisted file reference.
+  const filePreviewUrl = isStoredFile ? preview.data?.url ?? "" : form.file_url;
 
   useEffect(() => {
     if (isNew) return;
@@ -123,7 +148,7 @@ function DocumentEdit() {
     categories.find((c) => c.slug === form.category)?.label ??
     form.category;
 
-  const docUrl = form.file_url || form.external_url;
+  const docUrl = form.file_url ? filePreviewUrl : form.external_url;
   const isImage = form.file_url && /\.(jpg|jpeg|png|webp|gif|svg)(\?.*)?$/i.test(form.file_url);
 
   return (
@@ -236,14 +261,14 @@ function DocumentEdit() {
               </button>
               {form.file_url && (
                 <>
-                  <a
-                    href={form.file_url}
+                  {filePreviewUrl && <a
+                    href={filePreviewUrl}
                     target="_blank"
                     rel="noreferrer"
                     className="truncate text-xs text-primary underline"
                   >
                     Visualizar
-                  </a>
+                  </a>}
                   <button
                     type="button"
                     onClick={() => setForm((p) => ({ ...p, file_url: "" }))}
@@ -394,7 +419,18 @@ function DocumentEdit() {
                 )}
               </div>
 
-              {!docUrl ? (
+              {isStoredFile && preview.isError ? (
+                <div className="flex h-64 flex-col items-center justify-center gap-3 rounded-lg border bg-card p-6 text-center">
+                  <p role="alert" className="text-sm text-destructive">Não foi possível carregar a visualização do arquivo.</p>
+                  <Button type="button" variant="outline" size="sm" disabled={preview.isFetching} onClick={() => void preview.refetch()}>
+                    <Eye className="h-4 w-4" /> Tentar novamente
+                  </Button>
+                </div>
+              ) : isStoredFile && !filePreviewUrl ? (
+                <div className="flex h-64 items-center justify-center rounded-lg border bg-card">
+                  <p className="text-sm text-muted-foreground">Preparando visualização...</p>
+                </div>
+              ) : !docUrl ? (
                 <div className="flex h-64 flex-col items-center justify-center gap-2 rounded-lg border border-dashed bg-card/60 p-6 text-center">
                   <FileText className="h-10 w-10 text-muted-foreground/30" />
                   <p className="text-xs text-muted-foreground">

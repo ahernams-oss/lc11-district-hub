@@ -3,6 +3,7 @@ import { BoldText, BreakableText, normalizeBreaks } from "@/components/Breakable
 import { ArrowLeft, Calendar, Pencil } from "lucide-react";
 import { useNewsItem } from "@/lib/news";
 import { useAuth } from "@/hooks/use-auth";
+import { NewsPhotoGallery } from "@/components/NewsPhotoGallery";
 
 export const Route = createFileRoute("/noticias/$id")({
   head: () => ({
@@ -85,6 +86,8 @@ function NewsDetail() {
           loading="lazy"
         />
       )}
+
+      <NewsPhotoGallery photos={item.gallery_urls ?? []} title={item.title} />
 
       {item.content && (
         <div className="mt-8 space-y-4 text-base leading-relaxed text-foreground">

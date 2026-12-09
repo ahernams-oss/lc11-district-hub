@@ -2324,6 +2324,7 @@ export type Database = {
           cover_url: string | null
           created_at: string
           excerpt: string | null
+          gallery_urls: string[]
           id: string
           published: boolean
           published_at: string
@@ -2338,6 +2339,7 @@ export type Database = {
           cover_url?: string | null
           created_at?: string
           excerpt?: string | null
+          gallery_urls?: string[]
           id?: string
           published?: boolean
           published_at?: string
@@ -2351,6 +2353,7 @@ export type Database = {
           cover_url?: string | null
           created_at?: string
           excerpt?: string | null
+          gallery_urls?: string[]
           id?: string
           published?: boolean
           published_at?: string

@@ -8,6 +8,7 @@ export interface NewsItem {
   excerpt: string | null;
   content: string | null;
   cover_url: string | null;
+  gallery_urls: string[];
   tag: string | null;
   published: boolean;
   published_at: string;
@@ -31,7 +32,8 @@ export function useNewsItem(id: string | undefined) {
     queryKey: ["news", id],
     enabled: !!id,
     queryFn: async () => {
-      const { data, error } = await supabase.from("news").select("*").eq("id", id!).maybeSingle();
+      if (!id) return null;
+      const { data, error } = await supabase.from("news").select("*").eq("id", id).maybeSingle();
       if (error) throw error;
       return data as NewsItem | null;
     },

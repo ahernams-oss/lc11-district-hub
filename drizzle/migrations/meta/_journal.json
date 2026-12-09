@@ -99,6 +99,13 @@
       "when": 1796615692106,
       "tag": "0013_grandes_leoes_publicacao",
       "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1796849779714,
+      "tag": "0014_news_photo_gallery",
+      "breakpoints": true
     }
   ]
 }

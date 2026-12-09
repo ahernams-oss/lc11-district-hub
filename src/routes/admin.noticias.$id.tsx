@@ -1,12 +1,22 @@
 import { createFileRoute, Link, useNavigate, useParams } from "@tanstack/react-router";
 import { BreakHint } from "@/components/BreakHint";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useQueryClient } from "@tanstack/react-query";
 import { uploadContentImage } from "@/lib/leaders";
-import { ArrowLeft, Upload } from "lucide-react";
+import { ArrowLeft, ArrowRight, Trash2, Upload } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { MAX_NEWS_PHOTOS, validateNewsPhotos } from "@/lib/news-gallery";
 
 export const Route = createFileRoute("/admin/noticias/$id")({
+  head: () => ({ meta: [
+    { title: "Editar notícia — Painel Distrito LC-11" },
+    { name: "description", content: "Cadastro e galeria de fotos das notícias do Distrito LC-11." },
+    { property: "og:title", content: "Editar notícia — Painel Distrito LC-11" },
+    { property: "og:description", content: "Administração das notícias do Distrito LC-11." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
   component: NewsEditor,
 });
 
@@ -16,6 +26,7 @@ interface Form {
   excerpt: string;
   content: string;
   cover_url: string;
+  gallery_urls: string[];
   published: boolean;
   published_at: string;
 }
@@ -31,12 +42,14 @@ function NewsEditor() {
     excerpt: "",
     content: "",
     cover_url: "",
+    gallery_urls: [],
     published: true,
     published_at: new Date().toISOString().slice(0, 10),
   });
   const [loading, setLoading] = useState(!isNew);
   const [saving, setSaving] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
+  const galleryInput = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     if (isNew) return;
@@ -53,6 +66,7 @@ function NewsEditor() {
             excerpt: data.excerpt ?? "",
             content: data.content ?? "",
             cover_url: data.cover_url ?? "",
+            gallery_urls: data.gallery_urls ?? [],
             published: data.published,
             published_at: data.published_at?.slice(0, 10) ?? "",
           });
@@ -65,6 +79,7 @@ function NewsEditor() {
     setSaving(true);
     setMsg(null);
     try {
+      validateNewsPhotos(form.gallery_urls);
       const payload = { ...form, published_at: new Date(form.published_at).toISOString() };
       if (isNew) {
         const { data, error } = await supabase.from("news").insert(payload).select().single();
@@ -89,9 +104,43 @@ function NewsEditor() {
     try {
       const url = await uploadContentImage(file, "news");
       setForm((f) => ({ ...f, cover_url: url }));
+    } catch (error) {
+      setMsg(error instanceof Error ? error.message : "Não foi possível enviar a capa.");
     } finally {
       setSaving(false);
     }
+  }
+
+  async function handleGallery(files: File[]) {
+    setMsg(null);
+    try {
+      validateNewsPhotos([...form.gallery_urls, ...files.map((file) => file.name)]);
+      if (files.some((file) => !file.type.startsWith("image/"))) throw new Error("Selecione apenas fotos.");
+    } catch (error) {
+      setMsg(error instanceof Error ? error.message : "Não foi possível adicionar as fotos.");
+      return;
+    }
+    setSaving(true);
+    try {
+      for (const file of files) {
+        const url = await uploadContentImage(file, "news");
+        setForm((current) => ({ ...current, gallery_urls: [...current.gallery_urls, url] }));
+      }
+    } catch (error) {
+      setMsg(error instanceof Error ? error.message : "Não foi possível enviar as fotos. Tente novamente.");
+    } finally { setSaving(false); }
+  }
+
+  function movePhoto(index: number, offset: number) {
+    setForm((current) => {
+      const photos = [...current.gallery_urls];
+      const photo = photos[index];
+      const other = photos[index + offset];
+      if (!photo || !other) return current;
+      photos[index] = other;
+      photos[index + offset] = photo;
+      return { ...current, gallery_urls: photos };
+    });
   }
 
   if (loading) return <p>Carregando...</p>;
@@ -128,6 +177,21 @@ function NewsEditor() {
             onChange={(e) => setForm({ ...form, title: e.target.value })}
             className="mt-1 w-full rounded-md border border-border bg-background px-3 py-2"
           />
+        </F>
+        <F label={`Galeria de fotos (${form.gallery_urls.length}/${MAX_NEWS_PHOTOS})`}>
+          <div className="mt-2 grid grid-cols-2 gap-3 sm:grid-cols-3">
+            {form.gallery_urls.map((url, index) => <div key={`${url}-${index}`} className="overflow-hidden rounded-md border border-border">
+              <img src={url} alt={`Foto ${index + 1}`} className="aspect-[4/3] w-full object-cover" />
+              <div className="flex items-center justify-between gap-1 p-1">
+                <Button variant="ghost" size="icon" title="Mover foto para antes" aria-label={`Mover foto ${index + 1} para antes`} disabled={saving || index === 0} onClick={() => movePhoto(index, -1)}><ArrowLeft /></Button>
+                <span className="text-xs text-muted-foreground">{index + 1}</span>
+                <Button variant="ghost" size="icon" title="Mover foto para depois" aria-label={`Mover foto ${index + 1} para depois`} disabled={saving || index === form.gallery_urls.length - 1} onClick={() => movePhoto(index, 1)}><ArrowRight /></Button>
+                <Button variant="ghost" size="icon" title="Remover foto" aria-label={`Remover foto ${index + 1}`} disabled={saving} onClick={() => setForm((current) => ({ ...current, gallery_urls: current.gallery_urls.filter((_, i) => i !== index) }))}><Trash2 /></Button>
+              </div>
+            </div>)}
+          </div>
+          <input ref={galleryInput} type="file" accept="image/*" multiple className="hidden" aria-label="Selecionar fotos da galeria" onChange={(event) => { const files = Array.from(event.target.files ?? []); event.target.value = ""; if (files.length) void handleGallery(files); }} />
+          <Button className="mt-3" variant="outline" disabled={saving || form.gallery_urls.length >= MAX_NEWS_PHOTOS} onClick={() => galleryInput.current?.click()}><Upload />{saving ? "Aguarde..." : "Adicionar fotos"}</Button>
         </F>
         <div className="grid gap-4 sm:grid-cols-2">
           <F label="Categoria / tag">
@@ -173,13 +237,13 @@ function NewsEditor() {
           Publicada (visível no site)
         </label>
         <div className="flex items-center gap-3 pt-2">
-          <button
+          <Button
             onClick={save}
             disabled={saving || !form.title}
             className="rounded-md bg-primary px-5 py-2 font-semibold text-primary-foreground disabled:opacity-60"
           >
             {saving ? "Salvando..." : "Salvar"}
-          </button>
+          </Button>
           {msg && <span className="text-sm text-muted-foreground">{msg}</span>}
         </div>
       </div>

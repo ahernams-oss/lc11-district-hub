@@ -1,4 +1,5 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { format } from "date-fns";
 import { BreakHint } from "@/components/BreakHint";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
@@ -13,9 +14,12 @@ import {
 } from "@/lib/documents";
 import { getDocumentPreviewUrl, uploadDocumentFile } from "@/lib/documents.functions";
 import { storagePathFromUrl, DOCUMENT_PREVIEW_REFRESH_MS } from "@/lib/document-storage";
+import { isValidDocumentDate, parseDocumentDate, formatDocumentDate } from "@/lib/document-date";
 import { Button } from "@/components/ui/button";
+import { Calendar } from "@/components/ui/calendar";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { useServerFn } from "@tanstack/react-start";
-import { Upload, X, Eye, EyeOff, FileText, ExternalLink, Download, Maximize2, Sparkles, Lock, ShieldCheck } from "lucide-react";
+import { Upload, X, Eye, EyeOff, FileText, ExternalLink, Download, Maximize2, Sparkles, Lock, ShieldCheck, CalendarIcon } from "lucide-react";
 
 export const Route = createFileRoute("/admin/documentos/$id")({
   component: DocumentEdit,
@@ -55,6 +59,7 @@ function DocumentEdit() {
     category: string;
     title: string;
     description: string;
+    document_date: string;
     file_url: string;
     external_url: string;
     sort_order: number;
@@ -64,6 +69,7 @@ function DocumentEdit() {
     category: DOCUMENT_CATEGORIES[0].slug,
     title: "",
     description: "",
+    document_date: "",
     file_url: "",
     external_url: "",
     sort_order: 0,
@@ -102,6 +108,7 @@ function DocumentEdit() {
         category: d.category,
         title: d.title,
         description: d.description ?? "",
+        document_date: d.document_date ?? "",
         file_url: d.file_url ?? "",
         external_url: d.external_url ?? "",
         sort_order: d.sort_order,
@@ -115,6 +122,7 @@ function DocumentEdit() {
   async function save(e: React.FormEvent) {
     e.preventDefault();
     if (!form.title.trim()) return alert("Título é obrigatório");
+    if (!isValidDocumentDate(form.document_date)) return alert("Informe a data do documento");
     if (!form.file_url && !form.external_url)
       return alert("Adicione um arquivo OU um link externo");
 
@@ -123,6 +131,7 @@ function DocumentEdit() {
       category: form.category,
       title: form.title.trim(),
       description: form.description.trim() || null,
+      document_date: form.document_date,
       file_url: form.file_url || null,
       external_url: form.external_url.trim() || null,
       sort_order: Number(form.sort_order) || 0,
@@ -217,6 +226,31 @@ function DocumentEdit() {
               placeholder="Breve resumo ou instruções sobre o documento..."
             />
             <BreakHint />
+          </div>
+
+          <div>
+            <label className={label}>Data do documento *</label>
+            <Popover>
+              <PopoverTrigger asChild>
+                <Button
+                  type="button"
+                  variant="outline"
+                  className={`${field} mt-1 justify-start text-left font-normal ${!form.document_date ? "text-muted-foreground" : ""}`}
+                >
+                  <CalendarIcon className="mr-2 h-4 w-4" />
+                  {form.document_date ? formatDocumentDate(form.document_date) : "Selecione a data"}
+                </Button>
+              </PopoverTrigger>
+              <PopoverContent className="w-auto p-0" align="start">
+                <Calendar
+                  mode="single"
+                  selected={parseDocumentDate(form.document_date)}
+                  onSelect={(date) => setForm({ ...form, document_date: date ? format(date, "yyyy-MM-dd") : "" })}
+                  initialFocus
+                  className="pointer-events-auto p-3"
+                />
+              </PopoverContent>
+            </Popover>
           </div>
 
           <div>
@@ -386,6 +420,9 @@ function DocumentEdit() {
                   <h3 className="mt-1 font-display text-base font-semibold text-foreground">
                     {form.title || "Título do Documento"}
                   </h3>
+                  {form.document_date && (
+                    <p className="mt-1 text-xs font-semibold text-foreground">Data do documento: {formatDocumentDate(form.document_date)}</p>
+                  )}
                   {form.description ? (
                     <p className="mt-1 whitespace-pre-line text-xs text-muted-foreground">
                       {form.description}

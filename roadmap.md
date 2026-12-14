@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Adicionar data obrigatória ao cadastro de documentos, exibi-la no painel, na pré-visualização, na listagem administrativa e no site; obrigatoriedade, calendário, salvamento, releitura e exibição pública verificados com conta temporária; documento de teste removido.
 - [x] Adicionar até 10 fotos por notícia, com envio múltiplo, remoção, ordenação e troca automática pública; limite, salvamento, reabertura, troca automática/manual e apresentação no celular verificados com conta temporária; notícia de teste removida.
 - [x] Adicionar e verificar publicação por checkbox nos cadastros de Grandes Leões; criação, publicação, retirada, persistência após recarregar, listagem administrativa e bloqueio da biografia pública conferidos com conta de teste no computador e celular; dados temporários removidos.
 - [x] Renomear Notícias para Mídias no menu principal, criar os quatro submenus e disponibilizar as novas páginas no Painel Admin; navegação pública, edição com sessão real, exibição imediata e limpeza do conteúdo temporário verificadas no computador e celular.

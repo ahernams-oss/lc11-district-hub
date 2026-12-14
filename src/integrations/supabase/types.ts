@@ -990,6 +990,7 @@ export type Database = {
           category: string
           created_at: string
           description: string | null
+          document_date: string | null
           external_url: string | null
           file_url: string | null
           id: string
@@ -1004,6 +1005,7 @@ export type Database = {
           category: string
           created_at?: string
           description?: string | null
+          document_date?: string | null
           external_url?: string | null
           file_url?: string | null
           id?: string
@@ -1017,6 +1019,7 @@ export type Database = {
           category?: string
           created_at?: string
           description?: string | null
+          document_date?: string | null
           external_url?: string | null
           file_url?: string | null
           id?: string

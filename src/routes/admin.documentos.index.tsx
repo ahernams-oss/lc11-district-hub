@@ -10,6 +10,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useQueryClient } from "@tanstack/react-query";
 import { Plus, Edit, Trash2, FileText, ExternalLink, ShieldCheck, Lock, Tag } from "lucide-react";
 import { useAuth } from "@/hooks/use-auth";
+import { formatDocumentDate } from "@/lib/document-date";
 
 
 export const Route = createFileRoute("/admin/documentos/")({
@@ -105,6 +106,7 @@ function DocumentsList() {
                         </div>
                         <div className="flex items-center gap-3 text-xs text-muted-foreground mt-0.5">
                           <span>#{d.sort_order}</span>
+                          {formatDocumentDate(d.document_date) && <span>Data: {formatDocumentDate(d.document_date)}</span>}
                           {d.file_url && <span>arquivo</span>}
                           {d.external_url && (
                             <span className="inline-flex items-center gap-1">

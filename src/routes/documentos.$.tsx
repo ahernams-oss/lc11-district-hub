@@ -6,6 +6,7 @@ import { useDocuments, RGD_YEARS, RGD_ITEMS } from "@/lib/documents";
 import { BreakableText } from "@/components/BreakableText";
 
 import { DocumentDownloadButton } from "@/components/DocumentDownloadButton";
+import { formatDocumentDate } from "@/lib/document-date";
 import { TREASURY_DOCUMENTS } from "@/lib/treasury-documents";
 
 type DocPageMeta = {
@@ -156,6 +157,9 @@ function DocumentoPage() {
                   <FileText className="h-6 w-6 shrink-0 text-primary" />
                   <div className="min-w-0 flex-1">
                     <h3 className="font-display text-lg font-semibold"><BreakableText text={d.title} /></h3>
+                    {formatDocumentDate(d.document_date) && (
+                      <p className="mt-1 text-xs font-semibold text-foreground">Data do documento: {formatDocumentDate(d.document_date)}</p>
+                    )}
                     {d.description && (
                       <p className="mt-1 whitespace-pre-line text-sm text-muted-foreground">
                         <BreakableText text={d.description} />

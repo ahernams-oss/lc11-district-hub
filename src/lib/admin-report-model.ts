@@ -44,7 +44,7 @@ export type AdminReportSection = { id: string; label: string; rows: ExportRecord
 const labels: Record<string, string> = {
   id: "Identificador", name: "Nome", title: "Título", key: "Página", data: "Conteúdo",
   description: "Descrição", bio: "Biografia", body: "Texto", content: "Conteúdo",
-  created_at: "Cadastro", updated_at: "Atualização", category: "Categoria", role: "Cargo / Perfil",
+  created_at: "Cadastro", updated_at: "Atualização", document_date: "Data do documento", category: "Categoria", role: "Cargo / Perfil",
   email: "E-mail", phone: "Telefone", club_name: "Clube", leonic_year: "Ano do Ingresso",
   year_label: "Ano / Selo", photo_url: "Link da foto", pin_url: "Link do PIN", gallery_urls: "Galeria",
   image_url: "Link da imagem", file_url: "Link do arquivo", external_url: "Link externo",

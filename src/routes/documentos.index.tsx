@@ -8,6 +8,7 @@ import { logDocumentAccess } from "@/lib/documents.audit";
 import { BreakableText } from "@/components/BreakableText";
 
 import { DocumentDownloadButton } from "@/components/DocumentDownloadButton";
+import { formatDocumentDate } from "@/lib/document-date";
 import { TREASURY_DOCUMENTS } from "@/lib/treasury-documents";
 
 export const Route = createFileRoute("/documentos/")({
@@ -295,6 +296,9 @@ function DocumentosIndex() {
                       <h3 className="mt-3 font-display text-base font-semibold text-foreground line-clamp-2">
                         {d.title}
                       </h3>
+                      {formatDocumentDate(d.document_date) && (
+                        <p className="mt-2 text-xs font-semibold text-foreground">Data do documento: {formatDocumentDate(d.document_date)}</p>
+                      )}
                       {d.description && (
                         <p className="mt-2 text-xs text-muted-foreground line-clamp-3">
                           {d.description}
@@ -341,6 +345,9 @@ function DocumentosIndex() {
                       )}
                     </div>
                     <h3 className="mt-1 font-display text-lg font-semibold"><BreakableText text={d.title} /></h3>
+                    {formatDocumentDate(d.document_date) && (
+                      <p className="mt-1 text-xs font-semibold text-foreground">Data do documento: {formatDocumentDate(d.document_date)}</p>
+                    )}
                     {d.description && (
                       <p className="mt-1 whitespace-pre-line text-sm text-muted-foreground"><BreakableText text={d.description} /></p>
                     )}

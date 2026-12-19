@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Permitir anexar PDF de até 25 MB à Revista Lion além da imagem; salvamento, reabertura, downloads idênticos no painel/site, remoção persistida, bloqueio de rascunhos e celular verificados; dados temporários removidos.
 - [x] Permitir várias publicações individuais em Revista Lion, Publicações das Assessorias e Informes, preservando apresentações e cadastros existentes; duas publicações por submenu, edição persistida, rascunhos ocultos, leitura pública e painel/site no celular verificados; registros temporários removidos, 16 testes passaram.
 - [x] Adicionar data obrigatória ao cadastro de documentos, exibi-la no painel, na pré-visualização, na listagem administrativa e no site; obrigatoriedade, calendário, salvamento, releitura e exibição pública verificados com conta temporária; documento de teste removido.
 - [x] Adicionar até 10 fotos por notícia, com envio múltiplo, remoção, ordenação e troca automática pública; limite, salvamento, reabertura, troca automática/manual e apresentação no celular verificados com conta temporária; notícia de teste removida.

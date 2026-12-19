@@ -1,4 +1,5 @@
 # Architecture
+- Store magazine PDF attachments as scoped storage paths on site_pages; sign downloads on demand after RLS reads so drafts remain private and saved attachments never expire.
 - Reuse site_pages with the catalogued Mídias submenu path as parent_key for individual media publications; share the scoped subpage editor and published-only paginated public list, preserving legacy site_content introductions and existing publication permissions.
 - Store news gallery URLs on the existing news row with a ten-photo database constraint; use the existing authenticated image upload scope and Embla for public automatic/manual slides so publication permissions remain unchanged.
 - Preserve original whitespace and a full line-height for empty lines in the shared public text formatter; normalize CMS break markers without consuming adjacent paragraph breaks so biographies keep their saved spacing.

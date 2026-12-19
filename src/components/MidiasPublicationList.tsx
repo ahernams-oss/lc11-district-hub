@@ -5,6 +5,8 @@ import { Button } from "./ui/button";
 import { midiasPublicationsOptions } from "@/lib/midias-publications";
 import type { MidiasContentKey } from "@/lib/midias";
 
+import { RevistaPdfDownloadButton } from "./RevistaPdfDownloadButton";
+
 export function MidiasPublicationList({ contentKey }: { contentKey: MidiasContentKey }) {
   const query = useSuspenseInfiniteQuery(midiasPublicationsOptions(contentKey));
   const publications = query.data.pages.flatMap((page) => page.items);
@@ -17,6 +19,7 @@ export function MidiasPublicationList({ contentKey }: { contentKey: MidiasConten
         <div className="space-y-4 p-6">
           <h3 className="break-words font-display text-xl font-bold"><BreakableText text={item.title} /></h3>
           {item.description && <p className="break-words text-muted-foreground"><BreakableText text={item.description} /></p>}
+          {item.pdf_path && <RevistaPdfDownloadButton id={item.id} />}
           <Link to="/paginas/$slug" params={{ slug: item.slug }} className="inline-flex rounded-md bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground">Ler publicação</Link>
         </div>
       </article>)}

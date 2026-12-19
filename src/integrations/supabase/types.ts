@@ -2559,6 +2559,7 @@ export type Database = {
           menu_key: string
           menu_label: string
           parent_key: string | null
+          pdf_path: string | null
           published: boolean
           slug: string
           sort_order: number
@@ -2575,6 +2576,7 @@ export type Database = {
           menu_key: string
           menu_label: string
           parent_key?: string | null
+          pdf_path?: string | null
           published?: boolean
           slug: string
           sort_order?: number
@@ -2590,6 +2592,7 @@ export type Database = {
           menu_key?: string
           menu_label?: string
           parent_key?: string | null
+          pdf_path?: string | null
           published?: boolean
           slug?: string
           sort_order?: number

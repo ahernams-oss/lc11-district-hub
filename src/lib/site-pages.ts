@@ -5,7 +5,7 @@ import { BUILTIN_PARENTS, PAGE_MENUS, type PageMenu } from './site-page-menu-cat
 export { PAGE_MENUS, BUILTIN_PARENTS, type PageMenu } from './site-page-menu-catalog';
 export interface SitePage {
   id: string; title: string; slug: string; menu_key: PageMenu; menu_label: string;
-  description: string; body: string; image_url: string; sort_order: number; published: boolean; parent_key?: string | null;
+  description: string; body: string; image_url: string; pdf_path?: string | null; sort_order: number; published: boolean; parent_key?: string | null;
 }
 export function pageSlug(title: string) {
   return title.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()

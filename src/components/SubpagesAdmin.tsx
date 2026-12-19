@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQuery, useQueryClient, useMutation } from "@tanstack/react-query";
 import { useState } from "react";
 import { Plus, Pencil, Trash2, Save, ArrowUp, ArrowDown, ExternalLink, X, Upload, ListTree, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -8,8 +8,13 @@ import { useAuth } from "@/hooks/use-auth";
 import { uploadContentImage } from "@/lib/leaders";
 import { PAGE_MENUS, pageSlug, placePageAtPosition, samePageGroup, parentOptions, pageMenuPath, filterSitePages, type SitePage, type PageMenu } from "@/lib/site-pages";
 
+import { useServerFn } from "@tanstack/react-start";
+import { uploadRevistaPdf } from "@/lib/revista-pdf.functions";
+import { validateRevistaPdf } from "@/lib/revista-pdf";
+import { RevistaPdfDownloadButton } from "./RevistaPdfDownloadButton";
+
 type Draft = Omit<SitePage, "id"> & { id?: string };
-const emptyPage = (): Draft => ({ title: "", slug: "", menu_key: "inicio", menu_label: "", description: "", body: "", image_url: "", sort_order: 0, published: false, parent_key: null });
+const emptyPage = (): Draft => ({ title: "", slug: "", menu_key: "inicio", menu_label: "", description: "", body: "", image_url: "", pdf_path: null, sort_order: 0, published: false, parent_key: null });
 const fieldClass = "mt-1 w-full rounded-md border border-input bg-background px-3 py-2 text-sm";
 
 export function SubpagesAdmin({ section }: { section?: { label: string; path: string } }) {
@@ -33,6 +38,11 @@ export function SubpagesAdmin({ section }: { section?: { label: string; path: st
     }
     return pages;
   } });
+  const uploadPdf = useServerFn(uploadRevistaPdf);
+  const pdfMutation = useMutation({ mutationFn: uploadPdf,
+    onSuccess: ({ path }) => { patch({ pdf_path: path }); setMessage("PDF anexado. Salve a publicação para confirmar."); },
+    onError: (error) => setMessage(error instanceof Error ? error.message : "Não foi possível enviar o PDF. Confira o arquivo e tente novamente."),
+  });
   const pages = query.data ?? [];
   function patch(values: Partial<Draft>) { setDraft((current) => current ? { ...current, ...values } : current); }
   async function perform(work: () => Promise<void>) {
@@ -42,7 +52,7 @@ export function SubpagesAdmin({ section }: { section?: { label: string; path: st
     finally { setBusy(false); }
   }
   async function save() {
-    if (!draft) return;
+    if (!draft || pdfMutation.isPending) return;
     const { id, ...values } = draft;
     if (!values.title.trim() || !values.slug.match(/^[a-z0-9]+(-[a-z0-9]+)*$/)) {
       setMessage("Preencha o título e um endereço válido (letras minúsculas, números e hífens)."); return;
@@ -89,7 +99,7 @@ export function SubpagesAdmin({ section }: { section?: { label: string; path: st
     {message && <p role="status" className="mt-4 rounded-md border border-border p-3 text-sm">{message}</p>}
     {!canEditContent && <p className="mt-4 text-muted-foreground">Sua conta não tem permissão para editar conteúdo.</p>}
     {draft && <form onSubmit={(event) => { event.preventDefault(); void save(); }} className="mt-6 space-y-5 border-y border-border py-6">
-      <div className="flex items-center justify-between"><h2 className="font-display text-xl font-bold">{draft.id ? (section ? "Editar publicação" : "Editar subpágina") : (section ? "Nova publicação" : "Nova subpágina")}</h2><Button type="button" variant="ghost" size="icon" title="Fechar edição" disabled={busy} onClick={() => setDraft(null)}><X /></Button></div>
+      <div className="flex items-center justify-between"><h2 className="font-display text-xl font-bold">{draft.id ? (section ? "Editar publicação" : "Editar subpágina") : (section ? "Nova publicação" : "Nova subpágina")}</h2><Button type="button" variant="ghost" size="icon" title="Fechar edição" disabled={busy || pdfMutation.isPending} onClick={() => setDraft(null)}><X /></Button></div>
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="text-sm font-medium">Título<input required className={fieldClass} value={draft.title} onChange={(event) => patch({ title: event.target.value, ...(!draft.id && draft.slug === pageSlug(draft.title) ? { slug: pageSlug(event.target.value) } : {}) })} /></label>
         {!section && <label className="text-sm font-medium">Menu principal<select aria-label="Menu principal" className={fieldClass} value={draft.menu_key} onChange={(event) => {
@@ -115,8 +125,18 @@ export function SubpagesAdmin({ section }: { section?: { label: string; path: st
         }} /></label>
         {draft.image_url && <><img src={draft.image_url} alt="Imagem da subpágina" className="h-20 w-32 rounded-md object-contain" /><Button type="button" variant="ghost" size="icon" title="Remover imagem" onClick={() => patch({ image_url: "" })}><Trash2 /></Button></>}
       </div>
+      {(section?.path === "/midias/revista-lion" || draft.pdf_path) && <div className="space-y-3 rounded-md border border-border p-4">
+        <h3 className="font-semibold">PDF da revista</h3>
+        <label className="inline-flex cursor-pointer items-center gap-2 rounded-md border border-input px-3 py-2 text-sm"><Upload className="h-4 w-4" />{pdfMutation.isPending ? "Enviando PDF..." : draft.pdf_path ? "Substituir PDF" : "Anexar PDF"}<input aria-label="PDF da revista" type="file" accept="application/pdf,.pdf" className="sr-only" disabled={busy || pdfMutation.isPending} onChange={(event) => {
+          const file = event.target.files?.[0]; event.target.value = ""; if (!file) return;
+          try { validateRevistaPdf(file); const data = new FormData(); data.set("file", file); setMessage(""); pdfMutation.mutate({ data }); }
+          catch (error) { setMessage(error instanceof Error ? error.message : "Arquivo inválido."); }
+        }} /></label>
+        <p className="text-xs text-muted-foreground">Um arquivo PDF de até 25 MB, além da imagem. Disponível no site quando a publicação estiver publicada.</p>
+        {draft.pdf_path && <div className="flex flex-wrap items-center gap-3"><p className="text-sm">PDF anexado</p>{draft.id && pages.find((page) => page.id === draft.id)?.pdf_path === draft.pdf_path && <RevistaPdfDownloadButton id={draft.id} />}<Button type="button" variant="outline" disabled={busy || pdfMutation.isPending} onClick={() => patch({ pdf_path: null })}>Remover PDF</Button></div>}
+      </div>}
       <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={draft.published} onChange={(event) => patch({ published: event.target.checked })} />Publicada</label>
-      <div className="flex gap-3"><Button type="submit" disabled={busy || !canEditContent}><Save />{busy ? "Salvando..." : section ? "Salvar publicação" : "Salvar página"}</Button><Button type="button" variant="outline" disabled={busy} onClick={() => setDraft(null)}>Cancelar</Button></div>
+      <div className="flex gap-3"><Button type="submit" disabled={busy || pdfMutation.isPending || !canEditContent}><Save />{busy ? "Salvando..." : section ? "Salvar publicação" : "Salvar página"}</Button><Button type="button" variant="outline" disabled={busy || pdfMutation.isPending} onClick={() => setDraft(null)}>Cancelar</Button></div>
     </form>}
     <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
       {!section && <label className="text-sm">Filtrar por menu<select aria-label="Filtrar por menu" className={fieldClass} value={filter} onChange={(event) => { setFilter(event.target.value); setParentFilter(''); }}><option value="">Todos os menus</option>{Object.entries(PAGE_MENUS).map(([key, label]) => <option key={key} value={key}>{label}</option>)}</select></label>}

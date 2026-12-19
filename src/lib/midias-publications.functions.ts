@@ -22,7 +22,7 @@ export const getMidiasPublications = createServerFn({ method: "GET" })
       } },
     });
     const { data: rows, error, count } = await client.from("site_pages")
-      .select("id,title,slug,menu_key,menu_label,description,body,image_url,sort_order,published,parent_key", { count: "exact" })
+      .select("id,title,slug,menu_key,menu_label,description,body,image_url,pdf_path,sort_order,published,parent_key", { count: "exact" })
       .eq("menu_key", "noticias").eq("parent_key", section.path).eq("published", true)
       .order("sort_order").order("id").range(data.offset, data.offset + 23);
     if (error) throw new Error("Não foi possível carregar as publicações");

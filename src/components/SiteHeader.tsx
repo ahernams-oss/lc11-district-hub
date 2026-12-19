@@ -135,7 +135,7 @@ function MidiasSubmenuItems({ mobile, onClick }: { mobile?: boolean; onClick?: (
     : "block px-4 py-2 text-sm text-foreground/80 hover:bg-surface hover:text-primary";
   return <>
     {MIDIAS_SUBMENU.map((item) => (
-      <BuiltinSubpageBranch key={item.to} parentKey={item.to} onClick={onClick}>
+      <BuiltinSubpageBranch key={item.to} parentKey={item.to} onClick={onClick} flyout={!mobile}>
         <Link to={item.to} onClick={onClick} className={className} activeProps={{ className: "text-primary bg-surface" }}>
           {item.label}
         </Link>

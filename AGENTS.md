@@ -1,4 +1,5 @@
 # Architecture
+- Reuse site_pages with the catalogued Mídias submenu path as parent_key for individual media publications; share the scoped subpage editor and published-only paginated public list, preserving legacy site_content introductions and existing publication permissions.
 - Store news gallery URLs on the existing news row with a ten-photo database constraint; use the existing authenticated image upload scope and Embla for public automatic/manual slides so publication permissions remain unchanged.
 - Preserve original whitespace and a full line-height for empty lines in the shared public text formatter; normalize CMS break markers without consuming adjacent paragraph breaks so biographies keep their saved spacing.
 - Keep Grandes Leões publication in leaders.published, filter that category in leaders_public for lists and direct biographies, and read drafts through the authenticated leaders table so the panel never loses unpublished records.

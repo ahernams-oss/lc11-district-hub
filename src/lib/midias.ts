@@ -30,3 +30,7 @@ export const MIDIAS_CONTENT_PAGES = [
 ] as const;
 
 export type MidiasContentKey = (typeof MIDIAS_CONTENT_PAGES)[number]["key"];
+
+export function midiasPublicationSection(key: string) {
+  return MIDIAS_CONTENT_PAGES.find((section) => section.key === key);
+}

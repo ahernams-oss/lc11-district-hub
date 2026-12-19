@@ -106,6 +106,7 @@ import { Route as AdminGrandesLeoesIdRouteImport } from './routes/admin.grandes-
 import { Route as AdminGrandesLeoesNovoRouteImport } from './routes/admin.grandes-leoes.novo'
 import { Route as AdminLideresIndexRouteImport } from './routes/admin.lideres.index'
 import { Route as AdminLideresIdRouteImport } from './routes/admin.lideres.$id'
+import { Route as AdminMidiasPublicacoesKeyRouteImport } from './routes/admin.midias-publicacoes.$key'
 import { Route as AdminNoticiasIndexRouteImport } from './routes/admin.noticias.index'
 import { Route as AdminNoticiasIdRouteImport } from './routes/admin.noticias.$id'
 import { Route as AdminPopupsIndexRouteImport } from './routes/admin.popups.index'
@@ -648,6 +649,12 @@ const AdminLideresIdRoute = AdminLideresIdRouteImport.update({
   path: '/lideres/$id',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminMidiasPublicacoesKeyRoute =
+  AdminMidiasPublicacoesKeyRouteImport.update({
+    id: '/midias-publicacoes/$key',
+    path: '/midias-publicacoes/$key',
+    getParentRoute: () => AdminRoute,
+  } as any)
 const AdminNoticiasIndexRoute = AdminNoticiasIndexRouteImport.update({
   id: '/noticias/',
   path: '/noticias/',
@@ -1014,6 +1021,7 @@ export interface FileRoutesByFullPath {
   '/admin/grandes-leoes/$id': typeof AdminGrandesLeoesIdRoute
   '/admin/grandes-leoes/novo': typeof AdminGrandesLeoesNovoRoute
   '/admin/lideres/$id': typeof AdminLideresIdRoute
+  '/admin/midias-publicacoes/$key': typeof AdminMidiasPublicacoesKeyRoute
   '/admin/noticias/$id': typeof AdminNoticiasIdRoute
   '/admin/popups/$id': typeof AdminPopupsIdRoute
   '/admin/projetos/$id': typeof AdminProjetosIdRoute
@@ -1157,6 +1165,7 @@ export interface FileRoutesByTo {
   '/admin/grandes-leoes/$id': typeof AdminGrandesLeoesIdRoute
   '/admin/grandes-leoes/novo': typeof AdminGrandesLeoesNovoRoute
   '/admin/lideres/$id': typeof AdminLideresIdRoute
+  '/admin/midias-publicacoes/$key': typeof AdminMidiasPublicacoesKeyRoute
   '/admin/noticias/$id': typeof AdminNoticiasIdRoute
   '/admin/popups/$id': typeof AdminPopupsIdRoute
   '/admin/projetos/$id': typeof AdminProjetosIdRoute
@@ -1307,6 +1316,7 @@ export interface FileRoutesById {
   '/admin/grandes-leoes/$id': typeof AdminGrandesLeoesIdRoute
   '/admin/grandes-leoes/novo': typeof AdminGrandesLeoesNovoRoute
   '/admin/lideres/$id': typeof AdminLideresIdRoute
+  '/admin/midias-publicacoes/$key': typeof AdminMidiasPublicacoesKeyRoute
   '/admin/noticias/$id': typeof AdminNoticiasIdRoute
   '/admin/popups/$id': typeof AdminPopupsIdRoute
   '/admin/projetos/$id': typeof AdminProjetosIdRoute
@@ -1458,6 +1468,7 @@ export interface FileRouteTypes {
     | '/admin/grandes-leoes/$id'
     | '/admin/grandes-leoes/novo'
     | '/admin/lideres/$id'
+    | '/admin/midias-publicacoes/$key'
     | '/admin/noticias/$id'
     | '/admin/popups/$id'
     | '/admin/projetos/$id'
@@ -1601,6 +1612,7 @@ export interface FileRouteTypes {
     | '/admin/grandes-leoes/$id'
     | '/admin/grandes-leoes/novo'
     | '/admin/lideres/$id'
+    | '/admin/midias-publicacoes/$key'
     | '/admin/noticias/$id'
     | '/admin/popups/$id'
     | '/admin/projetos/$id'
@@ -1750,6 +1762,7 @@ export interface FileRouteTypes {
     | '/admin/grandes-leoes/$id'
     | '/admin/grandes-leoes/novo'
     | '/admin/lideres/$id'
+    | '/admin/midias-publicacoes/$key'
     | '/admin/noticias/$id'
     | '/admin/popups/$id'
     | '/admin/projetos/$id'
@@ -2560,6 +2573,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminLideresIdRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/midias-publicacoes/$key': {
+      id: '/admin/midias-publicacoes/$key'
+      path: '/midias-publicacoes/$key'
+      fullPath: '/admin/midias-publicacoes/$key'
+      preLoaderRoute: typeof AdminMidiasPublicacoesKeyRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/noticias/': {
       id: '/admin/noticias/'
       path: '/noticias'
@@ -2962,6 +2982,7 @@ interface AdminRouteChildren {
   AdminGrandesLeoesIdRoute: typeof AdminGrandesLeoesIdRoute
   AdminGrandesLeoesNovoRoute: typeof AdminGrandesLeoesNovoRoute
   AdminLideresIdRoute: typeof AdminLideresIdRoute
+  AdminMidiasPublicacoesKeyRoute: typeof AdminMidiasPublicacoesKeyRoute
   AdminNoticiasIdRoute: typeof AdminNoticiasIdRoute
   AdminPopupsIdRoute: typeof AdminPopupsIdRoute
   AdminProjetosIdRoute: typeof AdminProjetosIdRoute
@@ -3002,6 +3023,7 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminGrandesLeoesIdRoute: AdminGrandesLeoesIdRoute,
   AdminGrandesLeoesNovoRoute: AdminGrandesLeoesNovoRoute,
   AdminLideresIdRoute: AdminLideresIdRoute,
+  AdminMidiasPublicacoesKeyRoute: AdminMidiasPublicacoesKeyRoute,
   AdminNoticiasIdRoute: AdminNoticiasIdRoute,
   AdminPopupsIdRoute: AdminPopupsIdRoute,
   AdminProjetosIdRoute: AdminProjetosIdRoute,

@@ -61,13 +61,13 @@ function AdminMidiasPage() {
         {MIDIAS_CONTENT_PAGES.map((page) => (
           <Link
             key={page.key}
-            to="/admin/conteudo/$key"
+            to="/admin/midias-publicacoes/$key"
             params={{ key: page.key }}
             className="flex items-center gap-4 rounded-md border border-border bg-card px-4 py-4 hover:border-primary"
           >
             <span className="min-w-0 flex-1">
               <span className="block font-semibold text-foreground">{page.label}</span>
-              <span className="block text-xs text-muted-foreground">{page.path} · Texto e imagem editáveis</span>
+              <span className="block text-xs text-muted-foreground">{page.path} · Várias publicações · Cadastro e edição</span>
             </span>
             <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground" />
           </Link>

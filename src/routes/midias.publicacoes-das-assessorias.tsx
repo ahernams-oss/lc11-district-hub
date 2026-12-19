@@ -1,7 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { midiasPublicationsOptions } from "@/lib/midias-publications";
 import { MidiasContentPage } from "@/components/MidiasContentPage";
 
 export const Route = createFileRoute("/midias/publicacoes-das-assessorias")({
+  loader: ({ context }) => context.queryClient.ensureInfiniteQueryData(midiasPublicationsOptions("midias-publicacoes-assessorias")),
+  errorComponent: () => <p role="alert" className="p-8">Não foi possível carregar as publicações. Atualize a página para tentar novamente.</p>,
+  notFoundComponent: () => <p className="p-8">Página não encontrada.</p>,
   head: () => ({
     meta: [
       { title: "Publicações das Assessorias — Mídias — Distrito LC-11" },

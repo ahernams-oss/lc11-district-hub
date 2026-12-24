@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Permitir escolher esquerda, centro ou direita para o texto de cada pop-up; salvamento e reabertura verificados com publicação temporária inativa, exibição dos três alinhamentos no site conferida com dados simulados e centralização no celular verificada; registro de teste removido.
 - [x] Permitir anexar PDF de até 25 MB à Revista Lion além da imagem; salvamento, reabertura, downloads idênticos no painel/site, remoção persistida, bloqueio de rascunhos e celular verificados; dados temporários removidos.
 - [x] Permitir várias publicações individuais em Revista Lion, Publicações das Assessorias e Informes, preservando apresentações e cadastros existentes; duas publicações por submenu, edição persistida, rascunhos ocultos, leitura pública e painel/site no celular verificados; registros temporários removidos, 16 testes passaram.
 - [x] Adicionar data obrigatória ao cadastro de documentos, exibi-la no painel, na pré-visualização, na listagem administrativa e no site; obrigatoriedade, calendário, salvamento, releitura e exibição pública verificados com conta temporária; documento de teste removido.

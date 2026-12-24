@@ -46,7 +46,7 @@ export function SitePopup() {
             />
           </div>
         )}
-        <div className="p-[25px]">
+        <div className="p-[25px]" style={{ textAlign: popup.text_align ?? "left" }}>
           <h2 className="font-display text-[25px] font-bold leading-snug"><BreakableText text={popup.title} /></h2>
           {popup.content && (
             <p className="mt-2 whitespace-pre-line text-[17px] text-muted-foreground">

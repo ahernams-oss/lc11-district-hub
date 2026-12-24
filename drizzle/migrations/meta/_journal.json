@@ -120,6 +120,13 @@
       "when": 1797713000646,
       "tag": "0016_revista_pdf_attachment",
       "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1798155230779,
+      "tag": "0017_popup_text_alignment",
+      "breakpoints": true
     }
   ]
 }

@@ -1,10 +1,13 @@
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 
+export type PopupTextAlign = "left" | "center" | "right";
+
 export type Popup = {
   id: string;
   title: string;
   content: string | null;
+  text_align: PopupTextAlign;
   image_url: string | null;
   link_url: string | null;
   link_label: string | null;

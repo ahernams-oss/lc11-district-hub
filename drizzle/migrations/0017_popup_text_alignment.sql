@@ -1,0 +1,1 @@
+ALTER TABLE public.popups ADD COLUMN text_align text NOT NULL DEFAULT 'left' CHECK (text_align IN ('left', 'center', 'right'));

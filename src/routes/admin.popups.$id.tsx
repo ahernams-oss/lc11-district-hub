@@ -3,7 +3,7 @@ import { BreakHint } from "@/components/BreakHint";
 import { useEffect, useRef, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useQueryClient } from "@tanstack/react-query";
-import type { Popup } from "@/lib/popups";
+import type { Popup, PopupTextAlign } from "@/lib/popups";
 import { uploadPopupImage } from "@/lib/popups.functions";
 import { useServerFn } from "@tanstack/react-start";
 import { Upload, X } from "lucide-react";
@@ -37,6 +37,7 @@ function PopupEdit() {
   const [form, setForm] = useState({
     title: "",
     content: "",
+    text_align: "left" as PopupTextAlign,
     image_url: "",
     link_url: "",
     link_label: "",
@@ -58,6 +59,7 @@ function PopupEdit() {
       setForm({
         title: p.title,
         content: p.content ?? "",
+        text_align: p.text_align ?? "left",
         image_url: p.image_url ?? "",
         link_url: p.link_url ?? "",
         link_label: p.link_label ?? "",
@@ -81,6 +83,7 @@ function PopupEdit() {
     const payload = {
       title: form.title.trim(),
       content: form.content.trim() || null,
+      text_align: form.text_align,
       image_url: form.image_url.trim() || null,
       link_url: form.link_url.trim() || null,
       link_label: form.link_label.trim() || null,
@@ -120,6 +123,20 @@ function PopupEdit() {
             onChange={(e) => setForm({ ...form, content: e.target.value })}
           />
           <BreakHint />
+        </div>
+        <div>
+          <label htmlFor="popup-text-align" className={label}>Alinhamento do texto</label>
+          <select
+            id="popup-text-align"
+            className={field}
+            value={form.text_align}
+            onChange={(e) => setForm({ ...form, text_align: e.target.value as PopupTextAlign })}
+          >
+            <option value="left">À esquerda</option>
+            <option value="center">Centralizado</option>
+            <option value="right">À direita</option>
+          </select>
+          <p className="mt-1 text-xs text-muted-foreground">Define a posição do título e da mensagem na exibição do pop-up.</p>
         </div>
         <div>
           <label className={label}>Imagem</label>

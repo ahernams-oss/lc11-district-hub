@@ -2379,6 +2379,7 @@ export type Database = {
           link_label: string | null
           link_url: string | null
           start_at: string
+          text_align: string
           title: string
           updated_at: string
         }
@@ -2394,6 +2395,7 @@ export type Database = {
           link_label?: string | null
           link_url?: string | null
           start_at: string
+          text_align?: string
           title: string
           updated_at?: string
         }
@@ -2408,6 +2410,7 @@ export type Database = {
           link_label?: string | null
           link_url?: string | null
           start_at?: string
+          text_align?: string
           title?: string
           updated_at?: string
         }

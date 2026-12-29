@@ -1,6 +1,7 @@
 import { Link } from '@tanstack/react-router';
 import { BreakableText } from '@/components/BreakableText';
 import { LeaderPin } from '@/components/LeaderPin';
+import { EnlargeablePhoto } from '@/components/EnlargeablePhoto';
 import { EmDesenvolvimento } from '@/components/EmDesenvolvimento';
 import { ArrowLeft, ChevronLeft, ChevronRight, User } from 'lucide-react';
 import { useLeader } from '@/lib/leaders';
@@ -48,9 +49,9 @@ export function InstitutionalLeaderBio({ id }: { id: string }) {
       <div className={`mt-6 grid gap-8 md:grid-cols-[180px_minmax(0,1fr)] ${pin ? 'lg:grid-cols-[180px_minmax(0,1fr)_280px]' : ''}`}>
         <div className="flex flex-col items-center text-center">
           {leader.photo_url ? (
-            <img
+            <EnlargeablePhoto
               src={leader.photo_url}
-              alt={leader.name}
+              name={leader.name}
               className="h-28 w-28 rounded-full object-cover shadow-elegant"
             />
           ) : (

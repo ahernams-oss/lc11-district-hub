@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHero } from "@/components/PageHero";
+import { EnlargeablePhoto } from "@/components/EnlargeablePhoto";
 import { LeaderPin } from "@/components/LeaderPin";
 import { Mail, Phone, Quote, ChevronLeft, ChevronRight } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -58,7 +59,7 @@ function Governador() {
         <div className={`grid gap-8 lg:items-start ${gov?.pin_url ? "lg:grid-cols-[minmax(0,280px)_minmax(0,1fr)_240px] xl:grid-cols-[minmax(0,320px)_minmax(0,1fr)_280px]" : "lg:grid-cols-[auto_1fr]"}`}>
           <div className="mx-auto w-full max-w-sm">
             <div className="overflow-hidden rounded-2xl border border-border shadow-elegant">
-              <img src={photo} alt={name} className="h-full w-full object-cover" />
+              <EnlargeablePhoto src={photo} name={name} className="h-full w-full object-cover" buttonClassName="block w-full" />
             </div>
             <div className="mt-6 rounded-xl bg-surface p-5 text-sm">
               <p className="font-semibold text-foreground">

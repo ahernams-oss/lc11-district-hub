@@ -8,7 +8,18 @@ export function plainPhotoName(name: string): string {
   return name.replace(/\s*\/\/\s*/g, " ").replace(/\*\*/g, "").trim();
 }
 
-export function EnlargeablePhoto({ src, name, className }: { src: string; name: string; className?: string }) {
+export function EnlargeablePhoto({
+  src,
+  name,
+  className,
+  buttonClassName = "shrink-0 rounded-full hover:scale-105",
+}: {
+  src: string;
+  name: string;
+  className?: string;
+  /** Shape and hover of the clickable area; defaults to the round portrait used in lists. */
+  buttonClassName?: string;
+}) {
   const [open, setOpen] = useState(false);
   const label = plainPhotoName(name);
 
@@ -19,7 +30,7 @@ export function EnlargeablePhoto({ src, name, className }: { src: string; name: 
         onClick={() => setOpen(true)}
         aria-label={`Ampliar foto de ${label}`}
         title="Clique para ampliar a foto"
-        className="shrink-0 cursor-zoom-in rounded-full transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        className={`cursor-zoom-in transition-transform focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${buttonClassName}`}
       >
         <img src={src} alt={label} className={className} />
       </button>
